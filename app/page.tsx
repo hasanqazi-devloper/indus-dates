@@ -28,6 +28,14 @@ export default function IndusDatesHomePage() {
 
       {/* Section 6: OEM & Private Label Solutions — Your Brand, Our Quality */}
       <OemSection />
+      {/* Section 12: Customer Testimonials */}
+      <TestimonialsSection />
+      {/* Section 13: News & Insights */}
+      <NewsInsightsSection />
+      {/* Section 11: Frequently Asked Questions (12-Item 2-Column Accordion) */}
+      <FaqSection />
+
+
 
       {/* Section 7: Registered & Compliant (SECP, FBR, IPO, KCCI, PSW, WeBOC) */}
       <ComplianceSection />
@@ -41,14 +49,11 @@ export default function IndusDatesHomePage() {
       {/* Section 10: Let's Do Business Together — Full-Width CTA Banner */}
       <CtaBanner />
 
-      {/* Section 11: Frequently Asked Questions (12-Item 2-Column Accordion) */}
-      <FaqSection />
 
-      {/* Section 12: Customer Testimonials */}
-      <TestimonialsSection />
-      
-      {/* Section 13: News & Insights */}
-      <NewsInsightsSection />
+
+
+
+
     </div>
   );
 }
