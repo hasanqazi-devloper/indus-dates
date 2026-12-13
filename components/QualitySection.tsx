@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -7,58 +8,46 @@ import {
   Globe,
   SlidersHorizontal,
   PackageCheck,
-  CheckCircle2,
-  Award,
-  FlaskConical,
+  Sprout,
+  ClipboardCheck,
+  Layers,
+  SearchCheck,
   Package,
 } from "lucide-react";
 
-const EXPORT_PNG_IMAGE = "/indus-packing.png";
-
-const mobileHighlights = [
-  {
-    icon: ShieldCheck,
-    label: "Quality Control",
-    circleBg: "bg-[#0F511E]",
-  },
-  {
-    icon: Award,
-    label: "Four Commercial Grades",
-    circleBg: "bg-[#19722A]",
-  },
-  {
-    icon: FlaskConical,
-    label: "Lab & Moisture Standards",
-    circleBg: "bg-[#438A2A]",
-  },
-  {
-    icon: Package,
-    label: "Custom Packaging",
-    circleBg: "bg-[#7FA127]",
-  },
-];
+const EXPORT_IMAGE = "/induspacking.png";
 
 const numberedSpecs = [
   {
     num: "01",
-    title: "Consistent Quality Specifications",
-    desc: "Products supplied to buyer specs & standards",
+    icon: ClipboardCheck,
+    title: "Consistent Quality Specs",
+    desc: "Supplied to buyer specs & export standards.",
   },
   {
     num: "02",
+    icon: Layers,
     title: "Four Commercial Grades",
-    desc: "(Select, GAQ, FAQ, Industrial)",
+    desc: "Select, GAQ, FAQ & Industrial grades.",
   },
   {
     num: "03",
-    title: "Quality Control & Inspection",
-    desc: "Sorting, cleaning, moisture, purity checks",
+    icon: SearchCheck,
+    title: "Quality & Inspection",
+    desc: "Checked for size, moisture & purity.",
   },
   {
     num: "04",
-    title: "Customized Packaging Solutions",
-    desc: "Retail 250g–1kg and Bulk 5kg–20kg",
+    icon: Package,
+    title: "Custom Packaging",
+    desc: "250g–1kg retail & 5kg–20kg bulk packs.",
   },
+];
+
+const bottomTrustItems = [
+  { icon: ShieldCheck, line1: "Premium", line2: "Quality" },
+  { icon: Sprout, line1: "Consistent", line2: "Supply" },
+  { icon: Globe, line1: "Global", line2: "Standards" },
 ];
 
 const rightBadges = [
@@ -72,156 +61,168 @@ export default function QualitySpecifications() {
   return (
     <section
       id="specifications"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-7 sm:py-12 lg:py-20"
+      className="relative w-full overflow-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] font-sans"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* ================= MOBILE VIEW (< lg) — Exact Match to Reference ================= */}
-        <div className="block lg:hidden">
-          <h2 className="text-center font-sans text-[19px] sm:text-[23px] font-extrabold tracking-[-0.015em] text-[#114E1D]">
-            Products Prepared to Your Requirements
-          </h2>
+      {/* Desktop (~46% Right Full-Bleed Image Layer) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-y-0 right-0 w-[46%] overflow-hidden"
+        style={{
+          clipPath: "polygon(6% 0, 100% 0, 100% 100%, 0% 100%)",
+        }}
+      >
+        <Image
+          src={EXPORT_IMAGE}
+          alt="Indus Dates export carton and wooden bowl of dates"
+          fill
+          sizes="46vw"
+          className="object-cover object-[92%_68%]"
+        />
 
-          <div className="mt-4 grid grid-cols-12 items-center gap-2 sm:gap-4">
-            {/* Left 4 Green Circle Check Items (6 cols) */}
-            <ul className="col-span-6 space-y-2.5 sm:space-y-3">
-              {mobileHighlights.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.label} className="flex items-center gap-2">
-                    <span
-                      className={`flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full ${item.circleBg} text-white shadow-2xs`}
-                    >
-                      <Icon strokeWidth={2.2} className="h-3 w-3" />
-                    </span>
-                    <span className="text-[11.5px] sm:text-[13px] font-semibold leading-tight text-[#1A4B23]">
-                      {item.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
+        {/* Angled Forest Green Accent Divider Strip */}
+        <div
+          className="absolute inset-y-0 left-0 w-3 bg-[#175C23]"
+          style={{ transform: "skewX(-2deg)" }}
+        />
+      </div>
 
-            {/* Right Transparent PNG Box + Dates Bowl (6 cols, Zero BG/Shadow) */}
-            <div className="col-span-6 flex items-center justify-center bg-transparent">
-              <img
-                src={EXPORT_PNG_IMAGE}
-                alt="Indus Dates export carton and wooden bowl of dates"
-                className="h-auto max-h-36 sm:max-h-48 w-full object-contain bg-transparent"
-              />
-            </div>
-          </div>
-
-          {/* Centered Bottom Pill Button */}
-          <div className="mt-4 flex justify-center">
-            <Link
-              href="/our-dates#specifications"
-              className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-b from-[#176124] to-[#0B3F16] px-7 py-2 text-[12px] font-bold tracking-[0.02em] text-white shadow-xs transition hover:brightness-105"
+      {/* Desktop 4 Light-Toned Stacked Badges on Right */}
+      {/* <div className="hidden lg:flex flex-col divide-y divide-[#E7E0CE] rounded-2xl border border-[#DFD6C2] bg-[#FAF7F0]/95 p-1 text-[#111814] shadow-md backdrop-blur-xs absolute right-5 top-1/2 -translate-y-1/2 z-20 w-[106px]">
+        {rightBadges.map((badge) => {
+          const Icon = badge.icon;
+          return (
+            <div
+              key={badge.line1}
+              className="flex flex-col items-center justify-center px-2 py-2.5 text-center"
             >
-              <span>View Specifications</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
+              <Icon
+                strokeWidth={1.9}
+                className="h-4.5 w-4.5 text-[#175C23] mb-1"
+              />
+              <span className="text-[9px] font-extrabold tracking-wider text-[#111814] uppercase leading-tight">
+                {badge.line1}
+              </span>
+              <span className="mt-0.5 text-[8px] font-bold tracking-wider text-[#5C4A32] uppercase leading-tight">
+                {badge.line2}
+              </span>
+            </div>
+          );
+        })}
+      </div> */}
 
-        {/* ================= DESKTOP / LAPTOP VIEW (>= lg) ================= */}
-        <div className="hidden lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:min-h-[430px]">
-          {/* Left Content & 4 Numbered Cards (7 cols) */}
-          <div className="lg:col-span-7 space-y-5 text-left">
+      {/* Foreground Content */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8 lg:py-10">
+        <div className="lg:w-[53%] lg:pr-6 space-y-3.5 text-left">
+          <div>
             <div className="flex items-center gap-2">
-              <span className="h-[1.5px] w-5 bg-[#175C23]" />
-              <span className="text-[11px] font-extrabold tracking-[0.16em] text-[#175C23] uppercase">
-                PRODUCTS PREPARED TO YOUR REQUIREMENTS
+              <span className="h-[2.5px] w-6 rounded-full bg-[#D9A136]" />
+              <span className="text-[10.5px] sm:text-[11px] font-extrabold tracking-[0.14em] text-[#0E4D1B] uppercase">
+                PRODUCT QUALITY &amp; SPECIFICATIONS
               </span>
             </div>
 
-            <h2 className="font-serif text-[36px] font-bold tracking-[-0.025em] text-[#111814] leading-[1.14]">
-              Consistent quality. Defined grades. Export-ready dates.
+            <h2 className="mt-1 font-sans text-[24px] sm:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.14]">
+              <span className="text-[#0E4D1B]">
+                Products Prepared to Your{" "}
+              </span>
+              <span className="text-[#8F3D19]">Requirements</span>
             </h2>
 
-            <p className="max-w-2xl text-[14px] leading-[1.6] text-[#3B473F]">
-              Through strict sorting, cleaning, moisture control and adherence
-              to international phytosanitary standards, we ensure the highest
-              quality dates.
+            <p className="mt-1 text-[13px] sm:text-[15px] font-bold text-[#141C17]">
+              Consistent quality. Defined grades. Export-ready dates.
             </p>
 
-            {/* 01 - 04 Cards Grid */}
-            <div className="grid grid-cols-4 gap-3 pt-1 text-left">
-              {numberedSpecs.map((item) => (
+            <p className="mt-1 max-w-xl text-[12px] sm:text-[13px] leading-[1.5] text-[#2B352E]">
+              Clear export grades, strict moisture and purity checks, and
+              flexible retail or bulk packaging for global buyers.
+            </p>
+          </div>
+
+          {/* 01 - 04 Cards Grid (2x2 on Mobile for Compact Height, 4-Col on xl) */}
+          <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-4 pt-0.5">
+            {numberedSpecs.map((item) => {
+              const Icon = item.icon;
+              return (
                 <div
                   key={item.num}
-                  className="flex min-h-[124px] flex-col justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white transition-colors duration-200 hover:border-[#175C23]"
+                  className="flex flex-col justify-between rounded-xl border border-[#EAE2D0] bg-[#FAF6EE]/95 p-3 transition-colors duration-200 hover:border-[#0E4D1B] hover:bg-white"
                 >
                   <div>
-                    <div className="bg-gradient-to-r from-[#DCEAD8] to-[#EEF5EC] px-3 py-1.5">
-                      <span className="text-[11.5px] font-extrabold text-[#175C23]">
-                        {item.num}
+                    <div className="flex justify-center pb-1.5">
+                      <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#E6EFE4] text-[#0E4D1B]">
+                        <Icon strokeWidth={1.9} className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
                       </span>
                     </div>
-                    <div className="px-3 pt-2.5 pb-1">
-                      <h3 className="text-[12px] font-extrabold leading-[1.3] text-[#111814]">
+
+                    <div className="flex items-start gap-1.5">
+                      <span className="inline-flex h-4.5 min-w-5.5 items-center justify-center rounded bg-[#0E4D1B] px-1 text-[10px] font-extrabold text-white">
+                        {item.num}
+                      </span>
+                      <h3 className="text-[11.5px] sm:text-[12px] font-extrabold leading-[1.25] text-[#111814]">
                         {item.title}
                       </h3>
                     </div>
                   </div>
 
-                  <p className="px-3 pb-3 text-[11px] leading-[1.4] text-[#5B685F]">
+                  <p className="mt-1.5 text-[10.5px] sm:text-[11px] leading-[1.38] text-[#3E4B42]">
                     {item.desc}
                   </p>
                 </div>
-              ))}
-            </div>
+              );
+            })}
+          </div>
 
-            {/* Bottom Green CTA Button */}
-            <div className="pt-2 flex justify-start">
-              <Link
-                href="/our-dates#specifications"
-                className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#176124] to-[#0E4619] px-5 py-2.5 text-[11px] font-extrabold tracking-[0.05em] text-white uppercase transition hover:brightness-105"
-              >
-                <span>VIEW PRODUCT SPECIFICATIONS</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
+          {/* Bottom Button + 3 Trust Badges */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-1">
+            <Link
+              href="/our-dates#specifications"
+              className="group inline-flex w-fit items-center gap-2 rounded-lg bg-[#0E4D1B] px-4 py-2 text-[10.5px] sm:text-[11px] font-extrabold tracking-[0.05em] text-white uppercase shadow-xs transition hover:bg-[#0A3A14]"
+            >
+              <span>VIEW PRODUCT SPECIFICATIONS</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+              {bottomTrustItems.map((trust) => {
+                const Icon = trust.icon;
+                return (
+                  <div
+                    key={trust.line1 + trust.line2}
+                    className="flex items-center gap-1.5 text-left"
+                  >
+                    <Icon
+                      strokeWidth={1.9}
+                      className="h-4.5 w-4.5 shrink-0 text-[#0E4D1B]"
+                    />
+                    <span className="text-[10.5px] sm:text-[11px] font-extrabold leading-[1.15] text-[#111814]">
+                      {trust.line1} {trust.line2}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Transparent PNG Carton + Bowl & 4 Stacked Badges (5 cols) */}
-          <div className="lg:col-span-5">
-            <div className="grid grid-cols-12 gap-3.5 items-center">
-              {/* Transparent PNG Slot — Zero background, zero border, zero shadow */}
-              <div className="col-span-9 flex items-center justify-center bg-transparent">
-                <img
-                  src={EXPORT_PNG_IMAGE}
-                  alt="Indus Dates export carton and wooden bowl of dates"
-                  className="h-auto max-h-80 w-full object-contain bg-transparent"
-                />
-              </div>
-
-              {/* 4 Stacked Vertical Badges */}
-              <div className="col-span-3 flex flex-col gap-2">
-                {rightBadges.map((badge) => {
-                  const Icon = badge.icon;
-                  return (
-                    <div
-                      key={badge.line1}
-                      className="flex flex-col items-center justify-center rounded-lg border border-[#E5DEC9] bg-[#F6F1E6] px-1.5 py-3 text-center transition-colors duration-200 hover:border-[#175C23] hover:bg-white"
-                    >
-                      <Icon
-                        strokeWidth={1.8}
-                        className="h-4.5 w-4.5 text-[#175C23] mb-1"
-                      />
-                      <span className="text-[9px] font-extrabold tracking-wide text-[#111814] uppercase leading-none">
-                        {badge.line1}
-                      </span>
-                      <span className="mt-1 text-[8.5px] font-bold tracking-wide text-[#3B473F] uppercase leading-none">
-                        {badge.line2}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+          {/* Mobile / Tablet Compact Image Below Content */}
+          <div className="lg:hidden pt-1">
+            <div className="relative h-48 sm:h-56 w-full overflow-hidden rounded-xl border border-[#E5DEC9]">
+              <Image
+                src={EXPORT_IMAGE}
+                alt="Indus Dates export carton and wooden bowl of dates"
+                fill
+                sizes="100vw"
+                className="object-cover object-[78%_62%]"
+              />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Subtle Bottom Green & Brown Accent Strip */}
+      {/* <div
+        aria-hidden="true"
+        className="h-1.5 w-full bg-gradient-to-r from-[#175C23] via-[#8F3D19] to-[#175C23]"
+      /> */}
     </section>
   );
 }

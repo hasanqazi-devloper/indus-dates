@@ -7,15 +7,15 @@ html {
 body {
   background-color: #FBF9F5;
   color: #1A241E;
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 @theme inline {
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
 
   /* Indus Dates Theme Palette */
   --color-palm-dark: #0A2912;

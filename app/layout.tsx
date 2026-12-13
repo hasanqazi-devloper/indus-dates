@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -55,8 +47,8 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Indus Dates — A Brand of JAK Gateway (Pvt.) Ltd.",
     url: "https://www.indusdates.com",
-    email: "export@indusdates.com",
-    telephone: "+92-300-1276820",
+    email: "enquiry@indusdates.com",
+    telephone: "+92-300-1276620",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Khairpur / Karachi",
@@ -65,12 +57,9 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${plusJakarta.variable} scroll-smooth`}
-    >
+    <html lang="en" className={`${plusJakarta.variable} scroll-smooth`}>
       <body
-        className={`${plusJakarta.className} bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#114E1D] selection:text-white`}
+        className={`${plusJakarta.className} font-sans bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#114E1D] selection:text-white`}
         suppressHydrationWarning={true}
       >
         <script

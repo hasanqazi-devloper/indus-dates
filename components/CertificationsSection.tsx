@@ -1,7 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Award,
+  Leaf,
+  BarChart3,
+  Handshake,
+} from "lucide-react";
 
 const certifications = [
   {
@@ -51,7 +59,7 @@ const certifications = [
     src: "/BRCGS.png",
     fallbackText: "BRCGS",
     badge: "BRC GLOBAL STANDARD",
-    title: "BRC Global Standard for Food Safety & Quality",
+    title: "BRC Global Standard for Food Safety",
   },
   {
     id: "usda",
@@ -70,11 +78,11 @@ const certifications = [
 ];
 
 const trustIndicators = [
-  "Food Safety Assured",
-  "International Compliance",
-  "Hygienic Processing",
-  "Market Acceptance",
-  "Trusted by Global Buyers",
+  { icon: ShieldCheck, line1: "Food Safety", line2: "Assured" },
+  { icon: Award, line1: "International", line2: "Compliance" },
+  { icon: Leaf, line1: "Hygienic", line2: "Processing" },
+  { icon: BarChart3, line1: "Market", line2: "Acceptance" },
+  { icon: Handshake, line1: "Trusted by", line2: "Global Buyers" },
 ];
 
 export default function CertificationsSection() {
@@ -83,7 +91,7 @@ export default function CertificationsSection() {
   return (
     <section
       id="certifications"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-10 sm:py-14"
+      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-9 sm:py-12 font-sans"
     >
       <style jsx>{`
         @keyframes certSliderScroll {
@@ -97,7 +105,7 @@ export default function CertificationsSection() {
         .cert-slider-track {
           display: flex;
           width: max-content;
-          animation: certSliderScroll 28s linear infinite;
+          animation: certSliderScroll 32s linear infinite;
         }
         .cert-slider-wrap:hover .cert-slider-track {
           animation-play-state: paused;
@@ -105,76 +113,94 @@ export default function CertificationsSection() {
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
-          {/* Left Content & CTA (4 cols) */}
-          <div className="lg:col-span-4 space-y-3 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-2">
-              <span className="h-[1.5px] w-4 bg-[#175C23]" />
-              <span className="text-[10.5px] font-extrabold tracking-[0.15em] text-[#175C23] uppercase">
-                OUR CERTIFICATIONS
-              </span>
-              <span className="h-[1.5px] w-4 bg-[#175C23]" />
-            </div>
+        {/* Centered Header Matching Reference */}
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
+            <span className="text-[11px] sm:text-[12px] font-extrabold tracking-[0.18em] text-[#111814] uppercase">
+              OUR CERTIFICATIONS
+            </span>
+            <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
+          </div>
 
-            <h2 className="font-serif text-[28px] sm:text-[34px] font-bold tracking-[-0.02em] text-[#111814] leading-[1.12]">
-              Internationally Certified Quality
-            </h2>
+          <h2 className="mt-1 font-sans text-[28px] sm:text-[40px] font-extrabold tracking-[-0.025em] leading-[1.12]">
+            <span className="text-[#0E4D1B]">Internationally Certified </span>
+            <span className="text-[#8F3D19]">Quality</span>
+          </h2>
 
-            <p className="mx-auto lg:mx-0 max-w-md text-[12.5px] sm:text-[13px] leading-[1.55] text-[#3B473F]">
-              Our dates are produced and processed under strict food safety
-              standards and are certified by internationally recognised bodies.
-            </p>
+          <p className="mx-auto mt-1.5 max-w-2xl text-[12.5px] sm:text-[14px] font-medium text-[#2B352E]">
+            Indus Dates is committed to global food safety, quality and
+            compliance standards, ensuring premium dates for international
+            markets.
+          </p>
+        </div>
 
-            <div className="pt-1 flex justify-center lg:justify-start">
-              <Link
-                href="/our-dates#certifications"
-                className="group inline-flex items-center gap-1.5 rounded-[6px] bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-[11.5px] font-bold text-white shadow-2xs transition hover:brightness-105"
+        {/* Continuous Cards Slider Matching Reference */}
+        <div className="cert-slider-wrap relative mt-7 w-full overflow-hidden py-1">
+          <div className="cert-slider-track items-stretch gap-3.5">
+            {sliderItems.map((item, idx) => (
+              <div
+                key={`${item.id}-${idx}`}
+                className="flex w-[162px] sm:w-[176px] shrink-0 flex-col items-center justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-3 py-4 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
               >
-                <span>View All Certifications</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          </div>
+                <div className="flex h-16 sm:h-[72px] w-full items-center justify-center">
+                  <Image
+                    src={item.src}
+                    alt={item.badge}
+                    width={96}
+                    height={72}
+                    className="h-14 sm:h-16 w-auto max-w-[96px] object-contain"
+                  />
+                </div>
 
-          {/* Right Large Logos Slider + Bottom Trust Strip (8 cols) */}
-          <div className="lg:col-span-8 flex flex-col justify-between min-h-[160px] sm:min-h-[190px]">
-            <div className="cert-slider-wrap relative w-full overflow-hidden py-2">
-              <div className="cert-slider-track items-center">
-                {sliderItems.map((item, idx) => (
-                  <div
-                    key={`${item.id}-${idx}`}
-                    title={`${item.badge} — ${item.title}`}
-                    className="mx-4 sm:mx-6 flex h-20 sm:h-24 w-24 sm:w-28 shrink-0 items-center justify-center bg-transparent"
-                  >
-                    <img
-                      src={item.src}
-                      alt={item.badge}
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                        const parent = e.currentTarget.parentElement;
-                        if (parent) {
-                          parent.innerHTML = `<span class="text-[11px] font-extrabold text-[#175C23] tracking-wide">${item.fallbackText}</span>`;
-                        }
-                      }}
-                      className="h-16 sm:h-20 md:h-[84px] w-auto max-w-[110px] object-contain bg-transparent transition-transform duration-200 hover:scale-105"
-                    />
-                  </div>
-                ))}
+                <div className="mt-2.5 w-full">
+                  <span className="inline-block rounded-full bg-[#0E4D1B] px-3 py-1 text-[9.5px] font-extrabold tracking-[0.04em] text-white uppercase">
+                    {item.badge}
+                  </span>
+                </div>
+
+                <p className="mt-2 text-[11px] font-semibold leading-[1.35] text-[#222B25]">
+                  {item.title}
+                </p>
               </div>
-            </div>
-
-            {/* Bottom Horizontal Trust Strip */}
-            <div className="mt-5 w-full flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10.5px] sm:text-[11.5px] font-bold text-[#1F2A23]">
-              {trustIndicators.map((text, index) => (
-                <span key={text} className="inline-flex items-center gap-2.5">
-                  <span>{text}</span>
-                  {index < trustIndicators.length - 1 && (
-                    <span className="text-[#B8B09E]">|</span>
-                  )}
-                </span>
-              ))}
-            </div>
+            ))}
           </div>
+        </div>
+
+        {/* Bottom 5-Item Trust Bar */}
+        <div className="mt-6 rounded-xl border border-[#EAE2D0] bg-[#F4EFE4] px-4 py-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[#DDD5C4]">
+            {trustIndicators.map((trust) => {
+              const Icon = trust.icon;
+              return (
+                <div
+                  key={trust.line1 + trust.line2}
+                  className="flex items-center justify-center gap-2 px-2 text-left"
+                >
+                  <Icon
+                    strokeWidth={2}
+                    className="h-5 w-5 shrink-0 text-[#0E4D1B]"
+                  />
+                  <span className="text-[11px] font-extrabold leading-[1.15] text-[#111814]">
+                    {trust.line1}
+                    <br />
+                    {trust.line2}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Centered CTA Button */}
+        <div className="mt-6 text-center">
+          <Link
+            href="/our-dates#certifications"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0E4D1B] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0A3A14]"
+          >
+            <span>View All Certifications</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
