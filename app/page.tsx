@@ -8,6 +8,8 @@ import CertificationsSection from "@/components/CertificationsSection";
 import QuoteSection from "@/components/QuoteSection";
 import CtaBanner from "@/components/CtaBanner";
 import FaqSection from "@/components/FaqSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import NewsInsightsSection from "@/components/NewsInsightsSection";
 
 export default function IndusDatesHomePage() {
   return (
@@ -41,6 +43,13 @@ export default function IndusDatesHomePage() {
 
       {/* Section 11: Frequently Asked Questions (12-Item 2-Column Accordion) */}
       <FaqSection />
+
+      {/* Section 12: Customer Testimonials */}
+      <TestimonialsSection />
+      
+      {/* Section 13: News & Insights */}
+      <NewsInsightsSection />
     </div>
   );
 }
+

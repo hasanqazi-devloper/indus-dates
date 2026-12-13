@@ -16,6 +16,13 @@ import {
   Headphones,
   Share2,
 } from "lucide-react";
+import {
+  FaLinkedinIn,
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaTiktok,
+} from "react-icons/fa6";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
@@ -55,82 +62,112 @@ export default function Footer() {
   const [logoError, setLogoError] = useState(false);
 
   return (
-    <footer className="relative w-full overflow-x-hidden bg-gradient-to-b from-[#0C4217] via-[#0B3A14] to-[#06240C] text-white font-sans">
-      {/* Subtle Ambient Glow */}
+    <footer
+      style={{
+        background:
+          "radial-gradient(ellipse at 50% 18%, #1F7A2F 0%, #0E5C1E 45%, #073B12 100%)",
+      }}
+      className="relative w-full overflow-hidden text-white font-sans"
+    >
+      {/* Top-Left Subtle Golden Corner Frame Accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/3 h-52 w-80 rounded-full bg-[#4AA329]/15 blur-3xl"
+        className="pointer-events-none absolute -top-10 -left-10 h-32 w-48 rounded-full border border-[#E5C158]/35 bg-[#248236]/25"
       />
 
-      {/* Main Footer Grid */}
-      <div className="relative z-10 mx-auto max-w-[1400px] px-4 pt-8 pb-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-white/15">
-          {/* Brand Column (3 cols) */}
+      {/* Top-Right Palm Leaf (Tucked Cleanly at Top-Right Corner) */}
+      <img
+        src="/footer-leaf.png"
+        alt=""
+        aria-hidden="true"
+        onError={(e) => (e.currentTarget.style.display = "none")}
+        className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-90 select-none"
+      />
+
+      {/* Bottom-Left World Map (Subtle on Mobile, Clear on Desktop Above Bottom Strip) */}
+      <img
+        src="/footer-map.png"
+        alt=""
+        aria-hidden="true"
+        onError={(e) => (e.currentTarget.style.display = "none")}
+        className="pointer-events-none absolute bottom-16 sm:bottom-12 left-3 sm:left-6 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-40 sm:opacity-75 select-none"
+      />
+
+      {/* Bottom-Right Dates Bowl (Balanced Size, Never Covering Text) */}
+      <img
+        src="/footer-dates.png"
+        alt=""
+        aria-hidden="true"
+        onError={(e) => (e.currentTarget.style.display = "none")}
+        className="pointer-events-none hidden md:block absolute bottom-12 right-3 lg:right-5 z-0 h-20 lg:h-24 w-auto object-contain opacity-95 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] select-none"
+      />
+
+      {/* Main Content Grid */}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-8 pb-6 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
+          {/* Left Brand Card & Description (3 cols) */}
           <div className="lg:col-span-3 lg:pr-5 space-y-3 text-left">
-            <div className="inline-flex flex-col items-start">
+            <div className="inline-flex flex-col items-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-white px-3 py-2 shadow-sm"
+                className="inline-flex items-center gap-2.5 rounded-t-[36px] rounded-b-[22px] bg-white px-4 py-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.28)]"
               >
                 {!logoError ? (
                   <img
                     src="/logo.png"
                     alt="Indus Dates"
                     onError={() => setLogoError(true)}
-                    className="h-10 w-auto object-contain"
+                    className="h-12 w-auto object-contain"
                   />
                 ) : (
-                  <Sprout className="h-8 w-8 text-[#0E4D1B]" />
+                  <Sprout className="h-10 w-10 text-[#0E5A1E]" />
                 )}
-                <div className="leading-none">
-                  {/* <div className="flex items-start text-[19px] font-black tracking-[-0.03em]">
-                    <span className="text-[#0E4D1B]">INDUS</span>
-                    <span className="ml-1 text-[#111814]">DATES</span>
-                    <span className="ml-0.5 text-[9px] font-bold text-[#0E4D1B]">
+
+                {/* <div className="leading-none text-left">
+                  <div className="flex items-start text-[21px] font-black tracking-[-0.03em]">
+                    <span className="text-[#0E5A1E]">INDUS</span>
+                    <span className="ml-1 text-[#5E1914]">DATES</span>
+                    <span className="ml-0.5 text-[9.5px] font-bold text-[#5E1914]">
                       ®
                     </span>
-                  </div> */}
-                  <div className="mt-1 flex items-center gap-1 text-[7.5px] font-extrabold tracking-[0.14em] text-[#1F2A23] uppercase">
-                    {/* <span>—</span>
-                    <span>PREMIUM BY NATURE</span>
-                    <span>—</span> */}
                   </div>
-                </div>
+                  <div className="mt-1 flex items-center gap-1 text-[8px] font-extrabold tracking-[0.14em] text-[#1A241E] uppercase">
+                    <span className="h-[1px] w-3 bg-[#1A241E]/60" />
+                    <span>PREMIUM BY NATURE</span>
+                    <span className="h-[1px] w-3 bg-[#1A241E]/60" />
+                  </div>
+                </div> */}
               </Link>
 
-              <span className="mt-2 inline-block rounded-full border border-[#C8963E]/60 bg-[#3A220D] px-3.5 py-1 text-[10px] font-extrabold text-white">
+              <span className="-mt-1.5 inline-block rounded-full border border-[#E5C158] bg-[#4A1C12] px-4 py-1 text-[10px] font-extrabold text-white shadow-sm">
                 A Brand of JAK Gateway (Pvt.) Ltd.
               </span>
             </div>
 
-            <p className="max-w-xs text-[11.5px] leading-[1.5] text-[#DCE8DF]">
+            <p className="max-w-[270px] text-[11.5px] leading-[1.52] text-[#E6F0E8]">
               Indus Dates is a brand owned and operated by JAK Gateway (Pvt.)
               Ltd., supplying premium Pakistani dates to global markets with
               trust, quality and consistency.
             </p>
           </div>
 
-          {/* Company (1.5 -> using custom 6-col inner split for exact balance) */}
-          <div className="lg:col-span-9 lg:pl-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-0 lg:divide-x lg:divide-white/15 text-left">
-            {/* Company */}
+          {/* Right 6 Columns with Vertical Dividers (9 cols) */}
+          <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-0 lg:divide-x lg:divide-white/20 text-left">
+            {/* 1. Company */}
             <div className="lg:px-3.5 space-y-2">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Company
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#DCE8DF]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <Layers className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">Company</h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                 {companyLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-white"
+                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
                     >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#D9A136] transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -138,25 +175,23 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Our Dates */}
+            {/* 2. Our Dates */}
             <div className="lg:px-3.5 space-y-2">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <Sprout className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Our Dates
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#DCE8DF]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <Sprout className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">
+                Our Dates
+              </h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                 {ourDatesLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-white"
+                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
                     >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#D9A136] transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -164,25 +199,23 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Dates Products */}
+            {/* 3. Dates Products */}
             <div className="lg:px-3.5 space-y-2">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <Package className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Dates Products
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#DCE8DF]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <Package className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">
+                Dates Products
+              </h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                 {productsLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-white"
+                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
                     >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#D9A136] transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -190,25 +223,23 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Resources */}
+            {/* 4. Resources */}
             <div className="lg:px-3.5 space-y-2">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <FileText className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Resources
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#DCE8DF]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <FileText className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">
+                Resources
+              </h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                 {resourceLinks.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-white"
+                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
                     >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#D9A136] transition-transform group-hover:translate-x-0.5" />
+                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -216,55 +247,54 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Contact Us (Full email & URL visible, no cut) */}
+            {/* 5. Contact Us */}
             <div className="lg:px-3.5 space-y-2 min-w-0">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <Headphones className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Contact Us
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
-              <ul className="space-y-2 pt-0.5 text-[10.5px] text-[#DCE8DF]">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <Headphones className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">
+                Contact Us
+              </h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+              <ul className="space-y-2 pt-0.5 text-[10.5px] text-[#E6F0E8]">
                 <li className="flex items-start gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8CC63F] mt-0.5" />
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white" />
                   <span>Khairpur / Karachi, Pakistan</span>
                 </li>
-                <li className="flex items-start gap-1.5">
-                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#8CC63F] mt-0.5" />
-                  <div className="space-y-0.5 whitespace-nowrap">
-                    <a
-                      href="tel:+923001276820"
-                      className="block hover:text-white"
-                    >
-                      +92 300 1276820
-                    </a>
-                    <a
-                      href="tel:+15125430558"
-                      className="block hover:text-white"
-                    >
-                      +1 512 543 0558
-                    </a>
-                  </div>
+                <li className="flex items-center gap-1.5">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-white" />
+                  <a
+                    href="tel:+923001276820"
+                    className="whitespace-nowrap hover:text-[#F2D16B]"
+                  >
+                    +92 300 1276820
+                  </a>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#8CC63F]" />
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-white" />
+                  <a
+                    href="tel:+15125430658"
+                    className="whitespace-nowrap hover:text-[#F2D16B]"
+                  >
+                    +1 512 543 0658
+                  </a>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-white" />
                   <a
                     href="mailto:export@indusdates.com"
-                    className="whitespace-nowrap hover:text-white"
+                    className="whitespace-nowrap hover:text-[#F2D16B]"
                   >
                     export@indusdates.com
                   </a>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-[#8CC63F]" />
+                  <Globe className="h-3.5 w-3.5 shrink-0 text-white" />
                   <a
                     href="https://www.indusdates.com"
                     target="_blank"
                     rel="noreferrer"
-                    className="whitespace-nowrap hover:text-white"
+                    className="whitespace-nowrap hover:text-[#F2D16B]"
                   >
                     www.indusdates.com
                   </a>
@@ -272,17 +302,15 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Follow Us & WhatsApp CTA */}
+            {/* 6. Follow Us + WhatsApp Pill */}
             <div className="lg:pl-3.5 space-y-2.5">
-              <div className="flex flex-col items-start gap-1.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#D9A136]/70 bg-[#145421] text-[#E5C158]">
-                  <Share2 className="h-4 w-4" />
-                </span>
-                <h3 className="text-[12.5px] font-extrabold text-white">
-                  Follow Us
-                </h3>
-              </div>
-              <span className="block h-[2px] w-6 rounded-full bg-[#D9A136]" />
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                <Share2 className="h-4 w-4" />
+              </span>
+              <h3 className="text-[13px] font-extrabold text-white">
+                Follow Us
+              </h3>
+              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
 
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                 <a
@@ -290,45 +318,45 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-6 w-6 items-center justify-center rounded-md bg-[#0A66C2] text-[10px] font-extrabold text-white transition hover:scale-105"
+                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0A66C2] text-white shadow-2xs transition hover:scale-105"
                 >
-                  in
+                  <FaLinkedinIn className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="https://facebook.com"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"
-                  className="flex h-6 w-6 items-center justify-center rounded-md bg-[#1877F2] text-[11px] font-extrabold text-white transition hover:scale-105"
+                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#1877F2] text-white shadow-2xs transition hover:scale-105"
                 >
-                  f
+                  <FaFacebookF className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
-                  className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-[9px] font-extrabold text-white transition hover:scale-105"
+                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-2xs transition hover:scale-105"
                 >
-                  IG
+                  <FaInstagram className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="https://youtube.com"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="YouTube"
-                  className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FF0000] text-[9px] font-extrabold text-white transition hover:scale-105"
+                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#FF0000] text-white shadow-2xs transition hover:scale-105"
                 >
-                  ▶
+                  <FaYoutube className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="https://tiktok.com"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="TikTok"
-                  className="flex h-6 w-6 items-center justify-center rounded-md bg-[#111111] text-[9px] font-extrabold text-white transition hover:scale-105"
+                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0B0B0B] border border-white/25 text-white shadow-2xs transition hover:scale-105"
                 >
-                  ♪
+                  <FaTiktok className="h-3 w-3" />
                 </a>
               </div>
 
@@ -336,18 +364,20 @@ export default function Footer() {
                 href="https://wa.me/923001276820"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/50 bg-gradient-to-r from-[#22C55E] to-[#15803D] px-3 py-1.5 text-left text-white shadow-sm transition hover:brightness-105"
+                className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] pl-2.5 pr-1.5 py-1.5 text-left text-white shadow-md transition hover:brightness-105"
               >
                 <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D]" />
                 <div className="leading-tight whitespace-nowrap">
-                  <span className="block text-[10.5px] font-extrabold">
+                  <span className="block text-[10px] font-extrabold">
                     Chat on WhatsApp
                   </span>
-                  <span className="block text-[8.5px] text-white/95">
+                  <span className="block text-[8px] text-white/95">
                     We are online 24/7
                   </span>
                 </div>
-                <ChevronRight className="h-3.5 w-3.5 text-white/90" />
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2D16B] text-[#0A3A15]">
+                  <ChevronRight className="h-3 w-3 stroke-[2.8]" />
+                </span>
               </a>
             </div>
           </div>
@@ -355,31 +385,38 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal & Copyright Strip */}
-      <div className="border-t border-white/15 bg-[#051E0A]">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[10.5px] text-[#DCE8DF] sm:flex-row sm:px-6 lg:px-8">
-          <p>
+      <div className="relative z-10 border-t border-[#E5C158]/70 bg-[#05290D]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[10.5px] text-[#E6F0E8] sm:flex-row sm:px-6 lg:px-10 lg:pr-36">
+          <p className="text-left">
             © 2026 Indus Dates – A Brand of JAK Gateway (Pvt.) Ltd. All Rights
             Reserved.
           </p>
 
-          <span className="font-serif italic text-[13px] font-bold text-[#E5C158]">
-            Premium By Nature.
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline-block h-6 w-[1px] bg-white/25" />
+            <div className="text-center">
+              <span className="block font-serif italic text-[14px] font-bold text-[#F2D16B]">
+                Premium By Nature.
+              </span>
+              <span className="mx-auto mt-0.5 block h-[2px] w-20 rounded-full bg-gradient-to-r from-transparent via-[#F2D16B] to-transparent" />
+            </div>
+            <span className="hidden sm:inline-block h-6 w-[1px] bg-white/25" />
+          </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <Link href="/privacy-policy" className="hover:text-white">
+            <Link href="/privacy-policy" className="hover:text-[#F2D16B]">
               Privacy Policy
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/terms" className="hover:text-[#F2D16B]">
               Terms &amp; Conditions
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/cookie-policy" className="hover:text-white">
+            <Link href="/cookie-policy" className="hover:text-[#F2D16B]">
               Cookie Policy
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/sitemap" className="hover:text-white">
+            <Link href="/sitemap" className="hover:text-[#F2D16B]">
               Sitemap
             </Link>
           </div>
