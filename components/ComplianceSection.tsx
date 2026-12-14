@@ -88,8 +88,7 @@ export default function RegisteredCompliant() {
               <strong className="font-extrabold text-[#111814]">
                 JAK Gateway (Pvt.) Ltd.
               </strong>
-              , a registered Pakistani company committed to business compliance
-              and regulatory requirements for international trade.
+              A duly registered Pakistani company committed to maintaining regulatory compliance and meeting the requirements of international trade.
             </p>
           </div>
         </div>

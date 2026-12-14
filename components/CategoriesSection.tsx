@@ -97,7 +97,7 @@ export default function DateCategories() {
 
           {/* Right Side: Generated PNG Map + Vertical Brown Accent + Label */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
-            <div className="relative h-20 w-44">
+            <div className="relative h-32 w-44">
               <Image
                 src="/map.png"
                 alt="Global export map from Pakistan"

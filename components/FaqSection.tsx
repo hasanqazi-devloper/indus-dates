@@ -145,11 +145,10 @@ function FaqCard({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border transition-colors ${
-        isOpen
-          ? "border-[#0E4D1B]/60 bg-[#FBF8F1]"
-          : "border-[#E6DEC9] bg-[#F7F3EA] hover:border-[#0E4D1B]/40"
-      }`}
+      className={`overflow-hidden rounded-lg border transition-colors ${isOpen
+          ? "border-[#0E4D1B]/50 bg-[#FBF8F1]"
+          : "border-[#E6DEC9] bg-[#F7F3EA] hover:border-[#0E4D1B]/35"
+        }`}
     >
       <button
         type="button"
@@ -157,41 +156,38 @@ function FaqCard({
         aria-expanded={isOpen}
         className="flex w-full items-stretch justify-between text-left cursor-pointer"
       >
-        {/* Left Slanted Green Number + Clean Icon + Vertical Divider */}
         <div className="flex shrink-0 items-center">
           <div
             style={{
               clipPath: "polygon(0% 0%, 100% 0%, 84% 100%, 0% 100%)",
             }}
-            className="flex h-full min-h-[68px] w-[62px] sm:w-[68px] items-center justify-center rounded-l-xl bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white"
+            className="flex h-full min-h-[44px] w-[46px] sm:w-[50px] items-center justify-center rounded-l-lg bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[13px] sm:text-[13.5px] font-medium tracking-tight text-white"
           >
             {item.num}
           </div>
 
-          <div className="flex w-11 sm:w-12 items-center justify-center px-1">
+          <div className="flex w-9 sm:w-10 items-center justify-center px-1">
             <Icon
-              strokeWidth={1.9}
-              className="h-6 w-6 sm:h-7 sm:w-7 text-[#0D4A1A]"
+              strokeWidth={1.35}
+              className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#0D4A1A]"
             />
           </div>
 
-          {/* Gold/Warm Vertical Divider */}
-          <div className="my-2.5 h-[calc(100%-20px)] w-[1.5px] bg-[#DFC884]" />
+          <div className="my-2 h-[calc(100%-16px)] w-[1px] bg-[#DFC884]" />
         </div>
 
-        {/* Right Question (Always Visible) + Answer (Only When Clicked) + Chevron */}
-        <div className="flex flex-1 items-center justify-between gap-2.5 px-3 py-2.5 min-w-0">
+        <div className="flex flex-1 items-center justify-between gap-2 px-2.5 py-1.5 min-w-0">
           <div className="min-w-0">
-            <h3 className="text-[12.5px] sm:text-[13.5px] font-extrabold leading-[1.32] text-[#111814]">
+            <h3 className="text-[12px] sm:text-[12.5px] font-normal leading-[1.32] text-[#111814]">
               {item.q}
             </h3>
 
             {isOpen && (
-              <div className="mt-1.5 space-y-1">
-                <p className="text-[11px] sm:text-[11.5px] font-medium leading-[1.45] text-[#2A342D]">
+              <div className="mt-1 space-y-0.5">
+                <p className="text-[11px] sm:text-[11.5px] font-normal leading-[1.45] text-[#2A342D]">
                   {item.a}
                 </p>
-                <p className="text-[10.5px] font-semibold leading-[1.38] text-[#0E4D1B]">
+                <p className="text-[10.5px] font-normal leading-[1.38] text-[#0E4D1B]">
                   {item.extra}
                 </p>
               </div>
@@ -199,11 +195,10 @@ function FaqCard({
           </div>
 
           <span
-            className={`shrink-0 text-[#2A342D] transition-transform duration-200 ${
-              isOpen ? "rotate-180 text-[#0E4D1B]" : ""
-            }`}
+            className={`shrink-0 text-[#2A342D] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#0E4D1B]" : ""
+              }`}
           >
-            <ChevronDown className="h-4 w-4" />
+            <ChevronDown strokeWidth={1.45} className="h-3.5 w-3.5" />
           </span>
         </div>
       </button>
@@ -224,7 +219,6 @@ export default function FaqSection() {
       className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Header */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
@@ -245,9 +239,8 @@ export default function FaqSection() {
           </p>
         </div>
 
-        {/* 2-Column Grid (01-06 Left, 07-12 Right) */}
-        <div className="mt-6 grid grid-cols-1 gap-2.5 lg:grid-cols-2 lg:gap-3.5">
-          <div className="space-y-2.5">
+        <div className="mt-6 grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-x-3.5 lg:gap-y-2">
+          <div className="space-y-2">
             {leftFaqs.map((item) => {
               const key = `left-${item.num}`;
               return (
@@ -261,7 +254,7 @@ export default function FaqSection() {
             })}
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {rightFaqs.map((item) => {
               const key = `right-${item.num}`;
               return (
@@ -276,32 +269,33 @@ export default function FaqSection() {
           </div>
         </div>
 
-        {/* Bottom Green Callout Strip */}
-        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-5 py-3.5 text-white shadow-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-5 py-3.5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3 text-left">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10">
-              <HelpCircle className="h-4 w-4 text-white" />
+              <HelpCircle strokeWidth={1.75} className="h-4 w-4 text-white" />
             </span>
 
-            <span className="text-[14px] sm:text-[16px] font-extrabold tracking-[-0.01em]">
+            <span className="text-[14px] sm:text-[15.5px] font-bold tracking-[-0.01em]">
               Still Have a Question?
             </span>
 
             <span className="hidden sm:inline-block h-5 w-[1px] bg-white/30" />
 
-            <span className="text-[11.5px] sm:text-[12.5px] text-white/90">
-              Our team is here to help with product details, pricing, orders and
-              export inquiries.
+            <span className="text-[11.5px] sm:text-[12.5px] font-normal text-white/90">
+              Our team is here to assist you with product specifications, pricing, orders, and international export inquiries.
             </span>
           </div>
 
           <Link
             href="/contact"
-            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-extrabold text-[#111814] shadow-xs transition hover:bg-white"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-bold text-[#111814] shadow-2xs transition hover:bg-white"
           >
-            <Mail className="h-3.5 w-3.5 text-[#0E4D1B]" />
+            <Mail strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0E4D1B]" />
             <span>Contact Our Team</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight
+              strokeWidth={1.75}
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </div>

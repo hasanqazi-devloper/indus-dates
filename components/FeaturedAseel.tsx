@@ -67,7 +67,7 @@ const varietySlides: VarietySlide[] = [
     origin: "Khairpur, Pakistan",
     packaging: "10 kg | 12.5 kg | 20 kg Bulk Cartons",
     moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/aseel-gaq.jpg",
+    image: "/aseel-grade.jpeg",
     href: "/our-dates#pakistani-dates",
   },
   {
@@ -167,7 +167,7 @@ const varietySlides: VarietySlide[] = [
     origin: "Pakistan",
     packaging: "25 kg | 50 kg PP Bags / Export Cartons",
     moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/dry-dates-brown.jpg",
+    image: "/brown-dry-dates.jpeg",
     href: "/our-dates#dried-chuhara",
   },
   {
@@ -192,7 +192,7 @@ const varietySlides: VarietySlide[] = [
     origin: "Pakistan",
     packaging: "25 kg | 50 kg PP Bags / Export Cartons",
     moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/dry-dates-yellow.jpg",
+    image: "/yellow-dry-dates.jpeg",
     href: "/our-dates#dried-chuhara",
   },
 ];

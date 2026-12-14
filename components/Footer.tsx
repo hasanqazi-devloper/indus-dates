@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   MapPin,
   Phone,
+  Printer,
   Mail,
   Globe,
   MessageCircle,
@@ -15,6 +16,8 @@ import {
   FileText,
   Headphones,
   Share2,
+  Building2,
+  Factory,
 } from "lucide-react";
 import {
   FaLinkedinIn,
@@ -75,7 +78,7 @@ export default function Footer() {
         className="pointer-events-none absolute -top-10 -left-10 h-32 w-48 rounded-full border border-[#E5C158]/35 bg-[#248236]/25"
       />
 
-      {/* Top-Right Palm Leaf (Tucked Cleanly at Top-Right Corner) */}
+      {/* Top-Right Palm Leaf */}
       <img
         src="/footer-leaf.png"
         alt=""
@@ -84,16 +87,16 @@ export default function Footer() {
         className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-90 select-none"
       />
 
-      {/* Bottom-Left World Map (Subtle on Mobile, Clear on Desktop Above Bottom Strip) */}
+      {/* Bottom-Left World Map */}
       <img
         src="/footer-map.png"
         alt=""
         aria-hidden="true"
         onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute bottom-16 sm:bottom-12 left-3 sm:left-6 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-40 sm:opacity-75 select-none"
+        className="pointer-events-none absolute bottom-14 sm:bottom-11 left-3 sm:left-6 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-30 sm:opacity-55 select-none"
       />
 
-      {/* Bottom-Right Dates Bowl (Balanced Size, Never Covering Text) */}
+      {/* Bottom-Right Dates Bowl */}
       <img
         src="/footer-dates.png"
         alt=""
@@ -103,282 +106,298 @@ export default function Footer() {
       />
 
       {/* Main Content Grid */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-8 pb-6 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
           {/* Left Brand Card & Description (3 cols) */}
-          <div className="lg:col-span-3 lg:pr-5 space-y-3 text-left">
+          <div className="lg:col-span-3 lg:pr-6 space-y-3 text-left">
             <div className="inline-flex flex-col items-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2.5 rounded-t-[36px] rounded-b-[22px] bg-white px-4 py-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.28)]"
+                className="inline-flex items-center justify-center rounded-2xl border border-[#E5C158]/50 bg-white px-5 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.3)] transition hover:border-[#E5C158]"
               >
                 {!logoError ? (
                   <img
-                    src="/logo.png"
+                    src="/footer-logo.png"
                     alt="Indus Dates"
                     onError={() => setLogoError(true)}
-                    className="h-12 w-auto object-contain"
+                    className="h-16 w-auto object-contain"
                   />
                 ) : (
-                  <Sprout className="h-10 w-10 text-[#0E5A1E]" />
+                  <Sprout className="h-9 w-9 text-[#0E5A1E]" />
                 )}
-
-                {/* <div className="leading-none text-left">
-                  <div className="flex items-start text-[21px] font-black tracking-[-0.03em]">
-                    <span className="text-[#0E5A1E]">INDUS</span>
-                    <span className="ml-1 text-[#5E1914]">DATES</span>
-                    <span className="ml-0.5 text-[9.5px] font-bold text-[#5E1914]">
-                      ®
-                    </span>
-                  </div>
-                  <div className="mt-1 flex items-center gap-1 text-[8px] font-extrabold tracking-[0.14em] text-[#1A241E] uppercase">
-                    <span className="h-[1px] w-3 bg-[#1A241E]/60" />
-                    <span>PREMIUM BY NATURE</span>
-                    <span className="h-[1px] w-3 bg-[#1A241E]/60" />
-                  </div>
-                </div> */}
               </Link>
 
-              <span className="-mt-1.5 inline-block rounded-full border border-[#E5C158] bg-[#4A1C12] px-4 py-1 text-[10px] font-extrabold text-white shadow-sm">
+              <span className="-mt-2 inline-block rounded-full border border-[#E5C158] bg-[#4A1C12] px-3.5 py-0.5 text-[10px] font-bold tracking-wide text-white shadow-sm">
                 A Brand of JAK Gateway (Pvt.) Ltd.
               </span>
             </div>
 
-            <p className="max-w-[270px] text-[11.5px] leading-[1.52] text-[#E6F0E8]">
+            <p className="max-w-[290px] text-[11px] leading-[1.5] text-[#E6F0E8]/95">
               Indus Dates is a brand owned and operated by JAK Gateway (Pvt.)
               Ltd., supplying premium Pakistani dates to global markets with
               trust, quality and consistency.
             </p>
           </div>
 
-          {/* Right 6 Columns with Vertical Dividers (9 cols) */}
-          <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-0 lg:divide-x lg:divide-white/20 text-left">
-            {/* 1. Company */}
-            <div className="lg:px-3.5 space-y-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <Layers className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">Company</h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
-                {companyLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
-                    >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 2. Our Dates */}
-            <div className="lg:px-3.5 space-y-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <Sprout className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">
-                Our Dates
-              </h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
-                {ourDatesLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
-                    >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 3. Dates Products */}
-            <div className="lg:px-3.5 space-y-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <Package className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">
-                Dates Products
-              </h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
-                {productsLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
-                    >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 4. Resources */}
-            <div className="lg:px-3.5 space-y-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <FileText className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">
-                Resources
-              </h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-              <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
-                {resourceLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
-                    >
-                      <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 5. Contact Us */}
-            <div className="lg:px-3.5 space-y-2 min-w-0">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <Headphones className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">
-                Contact Us
-              </h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-              <ul className="space-y-2 pt-0.5 text-[10.5px] text-[#E6F0E8]">
-                <li className="flex items-start gap-1.5">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white" />
-                  <span>Khairpur / Karachi, Pakistan</span>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 shrink-0 text-white" />
-                  <a
-                    href="tel:+923001276820"
-                    className="whitespace-nowrap hover:text-[#F2D16B]"
-                  >
-                    +92 300 1276820
-                  </a>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 shrink-0 text-white" />
-                  <a
-                    href="tel:+15125430658"
-                    className="whitespace-nowrap hover:text-[#F2D16B]"
-                  >
-                    +1 512 543 0658
-                  </a>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 shrink-0 text-white" />
-                  <a
-                    href="mailto:export@indusdates.com"
-                    className="whitespace-nowrap hover:text-[#F2D16B]"
-                  >
-                    export@indusdates.com
-                  </a>
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-white" />
-                  <a
-                    href="https://www.indusdates.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="whitespace-nowrap hover:text-[#F2D16B]"
-                  >
-                    www.indusdates.com
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* 6. Follow Us + WhatsApp Pill */}
-            <div className="lg:pl-3.5 space-y-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
-                <Share2 className="h-4 w-4" />
-              </span>
-              <h3 className="text-[13px] font-extrabold text-white">
-                Follow Us
-              </h3>
-              <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
-
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0A66C2] text-white shadow-2xs transition hover:scale-105"
-                >
-                  <FaLinkedinIn className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Facebook"
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#1877F2] text-white shadow-2xs transition hover:scale-105"
-                >
-                  <FaFacebookF className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-2xs transition hover:scale-105"
-                >
-                  <FaInstagram className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="YouTube"
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#FF0000] text-white shadow-2xs transition hover:scale-105"
-                >
-                  <FaYoutube className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="https://tiktok.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="TikTok"
-                  className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0B0B0B] border border-white/25 text-white shadow-2xs transition hover:scale-105"
-                >
-                  <FaTiktok className="h-3 w-3" />
-                </a>
+          {/* Right 6 Columns + Compact Side-by-Side Facilities Strip (9 cols) */}
+          <div className="lg:col-span-9 space-y-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-0 lg:divide-x lg:divide-white/20 text-left">
+              {/* 1. Company */}
+              <div className="lg:px-3.5 space-y-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <Layers className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">Company</h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
+                  {companyLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                      >
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <a
-                href="https://wa.me/923001276820"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] pl-2.5 pr-1.5 py-1.5 text-left text-white shadow-md transition hover:brightness-105"
-              >
-                <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D]" />
-                <div className="leading-tight whitespace-nowrap">
-                  <span className="block text-[10px] font-extrabold">
-                    Chat on WhatsApp
+              {/* 2. Our Dates */}
+              <div className="lg:px-3.5 space-y-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <Sprout className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">Our Dates</h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
+                  {ourDatesLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                      >
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 3. Dates Products */}
+              <div className="lg:px-3.5 space-y-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <Package className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">
+                  Dates Products
+                </h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
+                  {productsLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                      >
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 4. Resources */}
+              <div className="lg:px-3.5 space-y-2">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <FileText className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">Resources</h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
+                  {resourceLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                      >
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 5. Contact Us */}
+              <div className="lg:px-3.5 space-y-2 min-w-0">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <Headphones className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">Contact Us</h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <ul className="space-y-1.5 pt-0.5 text-[10.5px] text-[#E6F0E8]">
+                  <li className="flex items-start gap-1.5">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <span>Karachi &amp; Rohri (Sukkur), Sindh, Pakistan</span>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <a
+                      href="tel:+923001276620"
+                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                    >
+                      +92 300 1276620
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <a
+                      href="tel:+15126786123"
+                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                    >
+                      +1 512 678 6123
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Printer className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <span className="whitespace-nowrap">
+                      Fax: +1 737 727 4774
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <a
+                      href="mailto:inquiry@indusdates.com"
+                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                    >
+                      inquiry@indusdates.com
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <Globe className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                    <a
+                      href="https://www.indusdates.com"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                    >
+                      www.indusdates.com
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* 6. Follow Us + WhatsApp Pill */}
+              <div className="lg:pl-3.5 space-y-2.5">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+                  <Share2 className="h-4 w-4" />
+                </span>
+                <h3 className="text-[13px] font-bold text-white">Follow Us</h3>
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0A66C2] text-white shadow-2xs transition hover:scale-105"
+                  >
+                    <FaLinkedinIn className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Facebook"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#1877F2] text-white shadow-2xs transition hover:scale-105"
+                  >
+                    <FaFacebookF className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-2xs transition hover:scale-105"
+                  >
+                    <FaInstagram className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="YouTube"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#FF0000] text-white shadow-2xs transition hover:scale-105"
+                  >
+                    <FaYoutube className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="https://tiktok.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="TikTok"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0B0B0B] border border-white/25 text-white shadow-2xs transition hover:scale-105"
+                  >
+                    <FaTiktok className="h-3 w-3" />
+                  </a>
+                </div>
+
+                <a
+                  href="https://wa.me/923001276620"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] pl-2.5 pr-1.5 py-1.5 text-left text-white shadow-md transition hover:brightness-105"
+                >
+                  <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D]" />
+                  <div className="leading-tight whitespace-nowrap">
+                    <span className="block text-[10px] font-bold">
+                      Chat on WhatsApp
+                    </span>
+                    <span className="block text-[8px] text-white/95">
+                      We are online 24/7
+                    </span>
+                  </div>
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2D16B] text-[#0A3A15]">
+                    <ChevronRight className="h-3 w-3 stroke-[2.8]" />
                   </span>
-                  <span className="block text-[8px] text-white/95">
-                    We are online 24/7
+                </a>
+              </div>
+            </div>
+
+            {/* Compact Side-by-Side Head Office & Processing Plant Bar */}
+            <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E5C158]/25 bg-[#052B0E]/55 px-3.5 py-2.5 text-[10.5px] leading-[1.4] text-[#E6F0E8] md:grid-cols-2 md:divide-x md:divide-[#E5C158]/20">
+              <div className="flex items-start gap-2 md:pr-3">
+                <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                <div>
+                  <span className="font-bold text-[#F2D16B]">Head Office: </span>
+                  <span className="font-semibold text-white">
+                    JAK Gateway (Pvt) Ltd —{" "}
+                  </span>
+                  <span className="text-[#DCE8DE]">
+                    Flat # 15, 2nd Floor, Ilaco House, State Life Building No.5,
+                    Abdullah Haroon Road, Saddar, Karachi-74400, Sindh,
+                    Pakistan.
                   </span>
                 </div>
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2D16B] text-[#0A3A15]">
-                  <ChevronRight className="h-3 w-3 stroke-[2.8]" />
-                </span>
-              </a>
+              </div>
+
+              <div className="flex items-start gap-2 md:pl-3">
+                <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                <div>
+                  <span className="font-bold text-[#F2D16B]">
+                    Dates Processing Plant:{" "}
+                  </span>
+                  <span className="text-[#DCE8DE]">
+                    Near Asia’s Largest Dates &amp; Chuhara Market, Rohri -
+                    65170, District Sukkur, Sindh, Pakistan.
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

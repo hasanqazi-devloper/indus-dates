@@ -42,9 +42,8 @@ interface HeroSlide {
   desktopImage: string;
   mobileImage: string;
   imageAlt: string;
-  desktopObjectClass: string;
+  desktopImageClass: string;
   mobileObjectClass: string;
-  hasLeftFade: boolean;
 }
 
 const heroSlides: HeroSlide[] = [
@@ -83,9 +82,8 @@ const heroSlides: HeroSlide[] = [
     desktopImage: "/hero.jpeg",
     mobileImage: "/mobile-hero.jpeg",
     imageAlt: "Pakistani Aseel dates in wooden bowl with palm trees",
-    desktopObjectClass: "object-[76%_58%]",
+    desktopImageClass: "object-[76%_58%]",
     mobileObjectClass: "object-center",
-    hasLeftFade: false,
   },
   {
     id: "origin-palm-trees",
@@ -105,11 +103,10 @@ const heroSlides: HeroSlide[] = [
       href: "/our-dates",
     },
     desktopImage: "/sec-hero.png",
-    mobileImage: "/sec-hero.png",
+    mobileImage: "/sec-hero-mobile.png",
     imageAlt: "Date palm trees and harvest origin in Khairpur, Sindh, Pakistan",
-    desktopObjectClass: "object-[72%_52%]",
+    desktopImageClass: "object-[78%_54%] scale-[1.12] origin-right",
     mobileObjectClass: "object-[78%_55%]",
-    hasLeftFade: true,
   },
   {
     id: "factory-quality",
@@ -130,10 +127,10 @@ const heroSlides: HeroSlide[] = [
     },
     desktopImage: "/3rd-hero.png",
     mobileImage: "/3rd-hero-mobile.png",
-    imageAlt: "Indus Dates processing facility, quality inspection and export storage",
-    desktopObjectClass: "object-[76%_52%]",
+    imageAlt:
+      "Indus Dates processing facility, quality inspection and export storage",
+    desktopImageClass: "object-[80%_52%] scale-[1.1] origin-right",
     mobileObjectClass: "object-[50%_38%]",
-    hasLeftFade: true,
   },
   {
     id: "tailored-global-supply",
@@ -156,9 +153,8 @@ const heroSlides: HeroSlide[] = [
     desktopImage: "/4-hero.png",
     mobileImage: "/4-hero-mobile.png",
     imageAlt: "Global export supply chain and container transport from Pakistan",
-    desktopObjectClass: "object-[76%_55%]",
+    desktopImageClass: "object-[80%_55%] scale-[1.1] origin-right",
     mobileObjectClass: "object-[55%_58%]",
-    hasLeftFade: true,
   },
 ];
 
@@ -300,11 +296,11 @@ export default function Hero() {
     >
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
-        {/* Smooth Horizontal Image Track */}
+        {/* Smooth 3s Horizontal Image Track */}
         <div className="relative h-[225px] sm:h-[265px] w-full overflow-hidden bg-[#F4F1EA]">
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className="flex h-full w-full transition-transform duration-[3000ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           >
             {heroSlides.map((slide, idx) => (
               <div
@@ -347,11 +343,11 @@ export default function Hero() {
           </button>
         </div>
 
-        {/* Mobile Content Block with Smooth Transition */}
+        {/* Mobile Content Block */}
         <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
           <div
             key={`mob-content-${current.id}`}
-            className="transition-opacity duration-500 ease-out"
+            className="transition-opacity duration-[3000ms] ease-out"
           >
             <div className="inline-flex items-center justify-center gap-2">
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
@@ -461,10 +457,10 @@ export default function Hero() {
       {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
       <div className="hidden lg:block overflow-x-hidden">
         <div className="relative min-h-[455px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
-          {/* Smooth Horizontal Desktop Image Track */}
+          {/* Smooth 3s Horizontal Desktop Image Track */}
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            className="flex min-h-[455px] w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className="flex min-h-[455px] w-full transition-transform duration-[3000ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
           >
             {heroSlides.map((slide, idx) => (
               <div
@@ -477,29 +473,19 @@ export default function Hero() {
                   fill
                   priority={idx === 0}
                   sizes="100vw"
-                  className={`object-cover ${slide.desktopObjectClass}`}
+                  className={`object-cover ${slide.desktopImageClass}`}
                 />
-                {slide.hasLeftFade && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, rgba(251,249,245,0.92) 0%, rgba(251,249,245,0.68) 36%, rgba(251,249,245,0.12) 62%, rgba(251,249,245,0) 82%)",
-                    }}
-                  />
-                )}
               </div>
             ))}
           </div>
 
-          {/* Left White-Cream Fade for Crisp Typography Contrast */}
+          {/* Tight Left White Shade Only Where Text Sits */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[5]"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.14) 68%, rgba(255,255,255,0) 86%)",
+                "linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.74) 28%, rgba(255,255,255,0.18) 42%, rgba(255,255,255,0) 48%)",
             }}
           />
 
@@ -508,7 +494,7 @@ export default function Hero() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous hero slide"
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -516,87 +502,95 @@ export default function Hero() {
             type="button"
             onClick={handleNext}
             aria-label="Next hero slide"
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          {/* Foreground Left Content */}
-          <div className="pointer-events-none absolute inset-0 z-10 mx-auto flex min-h-[455px] max-w-7xl items-center px-12 pt-10 pb-12">
+          {/* Foreground Left Content (Same Vertical & Horizontal Anchor Across All 4 Slides) */}
+          <div className="pointer-events-none absolute inset-0 z-10 mx-auto max-w-7xl px-14 pt-9 pb-14">
             <div
               key={`desk-content-${current.id}`}
-              className="pointer-events-auto max-w-[545px] space-y-3 transition-opacity duration-500 ease-out"
+              className="pointer-events-auto flex min-h-[325px] max-w-[515px] flex-col justify-between transition-opacity duration-[3000ms] ease-out"
             >
-              <div className="flex items-center gap-2">
-                <span className="h-[2px] w-5 bg-[#E6A03C]" />
-                <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
-                  {current.eyebrow}
-                </span>
-              </div>
-
-              <h1 className="font-serif text-[41px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
-                <span className="text-[#114E1D]">{current.headingGreen}</span>
-                {current.headingBrown && (
-                  <span className="text-[#8F3D19]">{current.headingBrown}</span>
-                )}
-                <br />
-                <span className="text-[#0E4619]">{current.headingLine2Green}</span>
-                {current.headingLine2Brown && (
-                  <span className="text-[#8F3D19]">
-                    {current.headingLine2Brown}
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-[2px] w-5 bg-[#E6A03C]" />
+                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                    {current.eyebrow}
                   </span>
-                )}
-                {current.headingLine3Brown && (
-                  <>
-                    <br />
-                    <span className="text-[#8F3D19]">
-                      {current.headingLine3Brown}
-                    </span>
-                  </>
-                )}
-              </h1>
-
-              {current.pillBadge && (
-                <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-white shadow-2xs">
-                  {current.pillBadge}
                 </div>
-              )}
 
-              <p className="text-[13.5px] leading-[1.52] text-[#1C2620]">
-                {current.description}
-              </p>
+                <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
+                  <span className="text-[#114E1D]">{current.headingGreen}</span>
+                  {current.headingBrown && (
+                    <span className="text-[#8F3D19]">
+                      {current.headingBrown}
+                    </span>
+                  )}
+                  <br />
+                  <span className="text-[#0E4619]">
+                    {current.headingLine2Green}
+                  </span>
+                  {current.headingLine2Brown && (
+                    <span className="text-[#8F3D19]">
+                      {current.headingLine2Brown}
+                    </span>
+                  )}
+                  {current.headingLine3Brown && (
+                    <>
+                      <br />
+                      <span className="text-[#8F3D19]">
+                        {current.headingLine3Brown}
+                      </span>
+                    </>
+                  )}
+                </h1>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <ActionButton
-                  label={current.primaryCta.label}
-                  href={current.primaryCta.href}
-                  variant="primary"
-                  isExternalAnchor={current.primaryCta.isExternalAnchor}
-                />
-                <ActionButton
-                  label={current.secondaryCta.label}
-                  href={current.secondaryCta.href}
-                  variant="secondary"
-                  withDownloadIcon={current.secondaryCta.withDownloadIcon}
-                  isExternalAnchor={current.secondaryCta.isExternalAnchor}
-                />
+                {current.pillBadge && (
+                  <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-white shadow-2xs">
+                    {current.pillBadge}
+                  </div>
+                )}
+
+                <p className="text-[13.5px] leading-[1.52] text-[#1C2620]">
+                  {current.description}
+                </p>
               </div>
 
-              {/* Desktop Slide Dots */}
-              <div className="flex items-center gap-2 pt-1">
-                {heroSlides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activeIndex
-                        ? "w-6 bg-[#0E4D1B]"
-                        : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
-                    }`}
+              <div className="pt-3 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <ActionButton
+                    label={current.primaryCta.label}
+                    href={current.primaryCta.href}
+                    variant="primary"
+                    isExternalAnchor={current.primaryCta.isExternalAnchor}
                   />
-                ))}
+                  <ActionButton
+                    label={current.secondaryCta.label}
+                    href={current.secondaryCta.href}
+                    variant="secondary"
+                    withDownloadIcon={current.secondaryCta.withDownloadIcon}
+                    isExternalAnchor={current.secondaryCta.isExternalAnchor}
+                  />
+                </div>
+
+                {/* Desktop Slide Dots */}
+                <div className="flex items-center gap-2">
+                  {heroSlides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activeIndex
+                          ? "w-6 bg-[#0E4D1B]"
+                          : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>

@@ -172,11 +172,11 @@ export default function Navbar() {
             <span className="hidden sm:inline text-white/35">|</span>
 
             <a
-              href="mailto:enquiry@indusdates.com"
+              href="mailto:inquiry@indusdates.com"
               className="inline-flex items-center gap-1 whitespace-nowrap hover:text-[#F3C669] transition"
             >
               <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#A8D96C]" />
-              <span>enquiry@indusdates.com</span>
+              <span>inquiry@indusdates.com</span>
             </a>
 
             {/* <span className="hidden xl:inline text-white/35">|</span> */}

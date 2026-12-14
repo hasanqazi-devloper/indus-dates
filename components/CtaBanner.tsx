@@ -11,7 +11,7 @@ import {
   Headphones,
 } from "lucide-react";
 
-const CTA_DESKTOP_IMAGE = "/cta.jpeg";
+const CTA_DESKTOP_IMAGE = "/cta-banner.jpeg";
 const CTA_MOBILE_IMAGE = "/cta-mobile.jpeg";
 
 const highlights = [
@@ -30,13 +30,13 @@ export default function ExportCtaBanner() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)]">
           {/* Desktop Container Ship Image */}
-          <img
+     <img
             src={CTA_DESKTOP_IMAGE}
             alt="Global container ship export banner"
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
-            className="hidden lg:block absolute inset-0 h-full w-full object-cover object-right scale-[1.08] origin-bottom-right select-none"
+            className="hidden lg:block absolute top-0 right-0 h-full w-[62%] xl:w-[65%] object-cover object-right select-none"
           />
 
           {/* Mobile Subtle Background Image */}
