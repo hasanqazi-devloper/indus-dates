@@ -163,7 +163,7 @@ function FaqCard({
             style={{
               clipPath: "polygon(0% 0%, 100% 0%, 84% 100%, 0% 100%)",
             }}
-            className="flex h-full min-h-[76px] w-[62px] sm:w-[68px] items-center justify-center rounded-l-xl bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white"
+            className="flex h-full min-h-[68px] w-[62px] sm:w-[68px] items-center justify-center rounded-l-xl bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[16px] sm:text-[18px] font-extrabold tracking-tight text-white"
           >
             {item.num}
           </div>
@@ -175,28 +175,31 @@ function FaqCard({
             />
           </div>
 
-          {/* Gold/Warm Vertical Divider Matching Reference */}
+          {/* Gold/Warm Vertical Divider */}
           <div className="my-2.5 h-[calc(100%-20px)] w-[1.5px] bg-[#DFC884]" />
         </div>
 
-        {/* Right Question + Concise Answer + Chevron */}
-        <div className="flex flex-1 items-start justify-between gap-2.5 px-3 py-2.5 min-w-0">
+        {/* Right Question (Always Visible) + Answer (Only When Clicked) + Chevron */}
+        <div className="flex flex-1 items-center justify-between gap-2.5 px-3 py-2.5 min-w-0">
           <div className="min-w-0">
-            <h3 className="text-[12.5px] sm:text-[13px] font-extrabold leading-[1.28] text-[#111814]">
+            <h3 className="text-[12.5px] sm:text-[13.5px] font-extrabold leading-[1.32] text-[#111814]">
               {item.q}
             </h3>
-            <p className="mt-1 text-[11px] sm:text-[11.5px] font-medium leading-[1.42] text-[#2A342D]">
-              {item.a}
-            </p>
+
             {isOpen && (
-              <p className="mt-1.5 text-[10.5px] font-semibold leading-[1.35] text-[#0E4D1B]">
-                {item.extra}
-              </p>
+              <div className="mt-1.5 space-y-1">
+                <p className="text-[11px] sm:text-[11.5px] font-medium leading-[1.45] text-[#2A342D]">
+                  {item.a}
+                </p>
+                <p className="text-[10.5px] font-semibold leading-[1.38] text-[#0E4D1B]">
+                  {item.extra}
+                </p>
+              </div>
             )}
           </div>
 
           <span
-            className={`mt-1 shrink-0 text-[#2A342D] transition-transform duration-200 ${
+            className={`shrink-0 text-[#2A342D] transition-transform duration-200 ${
               isOpen ? "rotate-180 text-[#0E4D1B]" : ""
             }`}
           >

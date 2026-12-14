@@ -5,11 +5,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   Tags,
-  Palette,
-  PackageCheck,
-  Package,
-  Globe,
+  Layers,
   Box,
+  BadgeCheck,
+  Globe,
+  PackageCheck,
   PenTool,
   Award,
   Ship,
@@ -17,24 +17,27 @@ import {
 
 const PRIVATE_LABEL_PNG = "/private-label.png";
 
-const features = [
+const topRowFeatures = [
   {
     icon: Tags,
     title: "Private Label Packaging",
     desc: "Your brand, our premium quality dates.",
   },
   {
-    icon: Palette,
+    icon: Layers,
     title: "Custom Branding & Design",
     desc: "Packaging, logo, labels and artwork as per your brand.",
   },
   {
-    icon: PackageCheck,
+    icon: Box,
     title: "Retail & Bulk Packaging",
     desc: "Flexible packaging options for retail, wholesale and foodservice.",
   },
+];
+
+const bottomRowFeatures = [
   {
-    icon: Package,
+    icon: BadgeCheck,
     title: "Customized Cartons & Packaging Options",
     desc: "Pouches, boxes, cartons and bulk packs in various sizes (250 g – 25 kg+).",
   },
@@ -46,7 +49,7 @@ const features = [
 ];
 
 const trustBarItems = [
-  { icon: Box, line1: "Flexible", line2: "MOQs" },
+  { icon: PackageCheck, line1: "Flexible", line2: "MOQs" },
   { icon: PenTool, line1: "Custom", line2: "Designs" },
   { icon: Award, line1: "Premium", line2: "Quality" },
   { icon: Ship, line1: "Export", line2: "Ready" },
@@ -57,12 +60,12 @@ export default function PrivateLabelSection() {
   return (
     <section
       id="private-label"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] py-8 sm:py-11 font-sans border-b border-[#EAE4D7]"
+      className="w-full overflow-x-hidden bg-[#FBF9F5] py-7 sm:py-10 font-sans border-b border-[#EAE4D7]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-8">
-          {/* Left Column: Heading + Subheadings + 5 Cards + CTA Button (6 cols) */}
-          <div className="lg:col-span-6 space-y-4 text-left">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center lg:gap-6">
+          {/* Left Column: Heading + 3+2 Cards + CTA Button (6 cols) */}
+          <div className="lg:col-span-6 space-y-3.5 text-left">
             <div>
               <div className="flex items-center gap-2">
                 <span className="h-[2.5px] w-7 rounded-full bg-[#D9A136]" />
@@ -80,45 +83,67 @@ export default function PrivateLabelSection() {
                 Custom Packaging. Private Label. Global Supply.
               </p>
 
-              <p className="mt-1.5 max-w-2xl text-[12.5px] sm:text-[13.5px] leading-[1.55] text-[#3E4B42]">
+              <p className="mt-1.5 max-w-2xl text-[12.5px] sm:text-[13px] leading-[1.52] text-[#3E4B42]">
                 We offer complete OEM and private label solutions for dates with
                 custom branding, packaging and specifications tailored to your
                 market requirements.
               </p>
             </div>
 
-          {/* 5 Cards Grid */}
-<div className="grid grid-cols-2 gap-2 sm:gap-2.5 xl:grid-cols-3 pt-1">
-  {features.map((item, idx) => {
-    const Icon = item.icon;
-    const isLastOddOnMobile = idx === features.length - 1;
-    return (
-      <div
-        key={item.title}
-        className={`flex flex-col justify-between rounded-xl border border-[#EAE2D0] bg-[#FAF6EE]/90 p-2.5 sm:p-3 transition-colors duration-200 hover:border-[#0E4D1B] hover:bg-white ${
-          isLastOddOnMobile ? "col-span-2 sm:col-span-1" : ""
-        }`}
-      >
-        <div>
-          <div className="flex items-center gap-1.5 sm:gap-2 pb-1 sm:pb-1.5">
-            <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md bg-[#E6EFE4] text-[#0E4D1B]">
-              <Icon strokeWidth={2} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            </span>
-            <h3 className="text-[11px] sm:text-[11.5px] font-extrabold leading-[1.2] text-[#111814]">
-              {item.title}
-            </h3>
-          </div>
-          <p className="text-[10px] sm:text-[10.5px] leading-[1.35] sm:leading-[1.4] text-[#556358]">
-            {item.desc}
-          </p>
-        </div>
-      </div>
-    );
-  })}
-</div>
+            {/* Top Row: 3 Cards with Clean Naked Icons */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 pt-0.5">
+              {topRowFeatures.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="flex flex-col rounded-xl border border-[#EAE2D0] bg-[#FAF7F0] p-3 transition-colors duration-200 hover:border-[#0E4D1B]/50 hover:bg-white"
+                  >
+                    <div className="pb-1.5">
+                      <Icon
+                        strokeWidth={1.9}
+                        className="h-6 w-6 text-[#0E4D1B]"
+                      />
+                    </div>
+                    <h3 className="text-[12px] sm:text-[12.5px] font-extrabold leading-[1.2] text-[#111814]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[10.5px] sm:text-[11px] leading-[1.38] text-[#4A574D]">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Row: 2 Cards with Clean Naked Icons */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {bottomRowFeatures.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="flex flex-col rounded-xl border border-[#EAE2D0] bg-[#FAF7F0] p-3 transition-colors duration-200 hover:border-[#0E4D1B]/50 hover:bg-white"
+                  >
+                    <div className="pb-1.5">
+                      <Icon
+                        strokeWidth={1.9}
+                        className="h-6 w-6 text-[#0E4D1B]"
+                      />
+                    </div>
+                    <h3 className="text-[12px] sm:text-[12.5px] font-extrabold leading-[1.2] text-[#111814]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[10.5px] sm:text-[11px] leading-[1.38] text-[#4A574D]">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
 
             {/* CTA Button */}
-            <div className="pt-2">
+            <div className="pt-1">
               <Link
                 href="/contact-us#quote-form"
                 className="group inline-flex items-center gap-2 rounded-lg bg-[#0E4D1B] px-5 py-2.5 text-[11px] font-extrabold tracking-[0.05em] text-white uppercase shadow-xs transition hover:bg-[#0A3A14]"
@@ -129,9 +154,9 @@ export default function PrivateLabelSection() {
             </div>
           </div>
 
-          {/* Right Column: Pure Transparent PNG Image + Trust Bar Directly Below It (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center bg-transparent">
+          {/* Right Column: Packaging Lineup Image + 5-Item Trust Strip Directly Below (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div className="relative w-full h-[270px] sm:h-[330px] lg:h-[355px] overflow-hidden rounded-2xl bg-transparent">
               <Image
                 src={PRIVATE_LABEL_PNG}
                 alt="Your Brand custom private label dates packaging lineup including 10kg cartons, gift boxes, tubs, and pouches"
@@ -142,26 +167,28 @@ export default function PrivateLabelSection() {
               />
             </div>
 
-            {/* Trust Bar Directly Below Image Matching Reference */}
-            <div className="mt-3 w-full flex flex-wrap items-center justify-center sm:justify-between gap-y-2 border-t border-[#EAE4D7] pt-3 px-1">
-              {trustBarItems.map((item, index) => {
+            {/* Bottom 5 Trust Items Matching Reference */}
+            <div className="mt-3 w-full grid grid-cols-2 sm:grid-cols-5 gap-y-2.5 border-t border-[#EAE4D7] pt-3 sm:divide-x sm:divide-[#DDD5C4]">
+              {trustBarItems.map((item, idx) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.line1} className="flex items-center">
-                    <div className="flex items-center gap-1.5 px-2 text-left">
-                      <Icon
-                        strokeWidth={2}
-                        className="h-5 w-5 shrink-0 text-[#0E4D1B]"
-                      />
-                      <span className="text-[10.5px] font-extrabold leading-[1.15] text-[#111814]">
-                        {item.line1}
-                        <br />
-                        {item.line2}
-                      </span>
-                    </div>
-                    {index < trustBarItems.length - 1 && (
-                      <span className="hidden sm:inline-block h-6 w-[1px] bg-[#DDD5C4] ml-1" />
-                    )}
+                  <div
+                    key={item.line1}
+                    className={`flex items-center justify-start sm:justify-center gap-1.5 px-2 text-left ${
+                      idx === trustBarItems.length - 1
+                        ? "col-span-2 sm:col-span-1"
+                        : ""
+                    }`}
+                  >
+                    <Icon
+                      strokeWidth={1.9}
+                      className="h-5 w-5 shrink-0 text-[#0E4D1B]"
+                    />
+                    <span className="text-[10.5px] font-extrabold leading-[1.15] text-[#111814]">
+                      {item.line1}
+                      <br />
+                      {item.line2}
+                    </span>
                   </div>
                 );
               })}

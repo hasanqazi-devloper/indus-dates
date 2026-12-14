@@ -66,89 +66,6 @@ const categories: CategoryItem[] = [
   },
 ];
 
-function GlobalExportMap() {
-  return (
-    <svg
-      viewBox="0 0 260 105"
-      aria-hidden="true"
-      className="h-16 w-44 shrink-0 overflow-visible"
-    >
-      {/* Subtle Latitude Grid */}
-      <line
-        x1="6"
-        y1="32"
-        x2="254"
-        y2="32"
-        stroke="#E4DEC9"
-        strokeWidth="0.7"
-        strokeDasharray="2 3"
-      />
-      <line
-        x1="6"
-        y1="56"
-        x2="254"
-        y2="56"
-        stroke="#E4DEC9"
-        strokeWidth="0.7"
-        strokeDasharray="2 3"
-      />
-      <line
-        x1="6"
-        y1="80"
-        x2="254"
-        y2="80"
-        stroke="#E4DEC9"
-        strokeWidth="0.7"
-        strokeDasharray="2 3"
-      />
-
-      {/* Continents Silhouette */}
-      <g fill="#D5D0C3" stroke="#C8C1B1" strokeWidth="0.6">
-        {/* North America */}
-        <path d="M18,22 C28,15 52,15 66,22 C74,26 73,35 63,40 C56,43 53,48 48,51 L41,49 C37,43 26,41 18,35 C13,31 13,25 18,22 Z" />
-        {/* South America */}
-        <path d="M56,55 C64,55 73,59 76,66 C78,72 72,82 65,91 C61,96 58,97 56,92 C54,82 52,69 52,61 C52,57 54,55 56,55 Z" />
-        {/* Europe */}
-        <path d="M114,20 C123,17 136,18 143,23 C146,26 144,33 138,35 L125,35 C119,35 112,31 112,26 C112,23 113,21 114,20 Z" />
-        {/* Africa */}
-        <path d="M112,41 C121,39 133,41 139,48 C144,54 143,63 137,72 C132,79 127,84 123,84 C119,84 116,76 113,67 C109,58 107,45 112,41 Z" />
-        {/* Asia & Middle East */}
-        <path d="M145,21 C164,17 195,18 216,25 C225,28 228,36 221,43 C214,49 205,52 197,57 L191,66 C188,68 185,65 183,59 C179,52 171,52 165,50 C156,47 148,42 145,35 C143,30 143,24 145,21 Z" />
-        {/* Australia */}
-        <path d="M198,70 C208,68 219,71 223,77 C225,82 221,88 213,89 C204,90 196,86 195,80 C194,75 195,71 198,70 Z" />
-      </g>
-
-      {/* Origin Point (Pakistan / Khairpur) + Global Export Arc */}
-      <path
-        d="M174,44 Q132,16 64,29"
-        fill="none"
-        stroke="#9A4E1A"
-        strokeWidth="1.1"
-        strokeDasharray="2.5 2.5"
-        opacity="0.7"
-      />
-      <path
-        d="M174,44 Q154,28 128,27"
-        fill="none"
-        stroke="#175C23"
-        strokeWidth="1.1"
-        strokeDasharray="2.5 2.5"
-        opacity="0.7"
-      />
-      <circle cx="174" cy="44" r="3" fill="#9A4E1A" />
-      <circle
-        cx="174"
-        cy="44"
-        r="5.5"
-        fill="none"
-        stroke="#9A4E1A"
-        strokeWidth="0.9"
-        opacity="0.55"
-      />
-    </svg>
-  );
-}
-
 export default function DateCategories() {
   return (
     <section
@@ -178,9 +95,18 @@ export default function DateCategories() {
             </p>
           </div>
 
-          {/* Right Side Global Map + Vertical Brown Accent + QUALITY DATES GLOBAL MARKETS */}
-          <div className="hidden md:flex items-center gap-3.5 shrink-0">
-            <GlobalExportMap />
+          {/* Right Side: Generated PNG Map + Vertical Brown Accent + Label */}
+          <div className="hidden md:flex items-center gap-4 shrink-0">
+            <div className="relative h-20 w-44">
+              <Image
+                src="/map.png"
+                alt="Global export map from Pakistan"
+                fill
+                sizes="176px"
+                className="object-contain"
+                priority
+              />
+            </div>
 
             <div className="flex items-center gap-2.5 border-l-2 border-[#9A4E1A] pl-3 py-0.5 text-left">
               <div className="text-[11px] font-extrabold leading-[1.25] tracking-[0.04em] text-[#1E4627] uppercase">
@@ -209,7 +135,7 @@ export default function DateCategories() {
                     className="object-cover object-center transition duration-300 group-hover:scale-105"
                   />
 
-                  {/* Original Country Flag from FlagCDN */}
+                  {/* Country Flag from FlagCDN */}
                   {cat.flag && (
                     <span className="absolute left-3 top-3 z-10 overflow-hidden rounded-[4px] shadow-md ring-1 ring-black/15 bg-white">
                       <Image

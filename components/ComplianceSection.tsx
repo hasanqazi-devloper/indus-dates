@@ -6,44 +6,44 @@ const registeredBodies = [
   {
     id: "secp",
     name: "SECP",
-    src: "/SECP.png",
+    src: "/secp.png",
     alt: "SECP - Securities and Exchange Commission of Pakistan",
-    sizeClass: "h-14 sm:h-16 md:h-[72px] w-auto max-w-[115px]",
+    sizeClass: "h-20 sm:h-24 md:h-[98px] w-auto max-w-[165px]",
   },
   {
     id: "fbr",
     name: "FBR PAKISTAN",
-    src: "/FBR.png",
+    src: "/fbr.png",
     alt: "FBR - Federal Board of Revenue Pakistan",
-    sizeClass: "h-11 sm:h-12 md:h-[54px] w-auto max-w-[150px]",
+    sizeClass: "h-14 sm:h-16 md:h-[68px] w-auto max-w-[185px]",
   },
   {
     id: "ipo",
     name: "IPO PAKISTAN",
-    src: "/IPO.png",
+    src: "/ipo.png",
     alt: "IPO Pakistan - Intellectual Property Organization",
-    sizeClass: "h-10 sm:h-11 md:h-[48px] w-auto max-w-[140px]",
+    sizeClass: "h-18 sm:h-22 md:h-[90px] w-auto max-w-[235px]",
   },
   {
     id: "kcci",
     name: "KCCI",
-    src: "/KCCI.png",
+    src: "/kcci.png",
     alt: "KCCI - Karachi Chamber of Commerce and Industry",
-    sizeClass: "h-14 sm:h-16 md:h-[72px] w-auto max-w-[115px]",
+    sizeClass: "h-20 sm:h-24 md:h-[98px] w-auto max-w-[165px]",
   },
   {
     id: "psw",
     name: "PSW PAKISTAN SINGLE WINDOW",
-    src: "/Pakistan Single Window.png",
+    src: "/psw.png",
     alt: "PSW - Pakistan Single Window",
-    sizeClass: "h-10 sm:h-11 md:h-[48px] w-auto max-w-[160px]",
+    sizeClass: "h-18 sm:h-22 md:h-[90px] w-auto max-w-[240px]",
   },
   {
     id: "weboc",
     name: "WeBOC",
-    src: "/weBOC.png",
+    src: "/weboc.png",
     alt: "WeBOC - Web Based One Customs",
-    sizeClass: "h-9 sm:h-10 md:h-[44px] w-auto max-w-[160px]",
+    sizeClass: "h-13 sm:h-15 md:h-[64px] w-auto max-w-[195px]",
   },
 ];
 
@@ -66,20 +66,6 @@ export default function RegisteredCompliant() {
                 height={54}
                 className="h-12 w-auto object-contain"
               />
-              {/* <div className="text-left leading-none">
-                <div className="flex items-start font-sans text-[22px] sm:text-[25px] font-black tracking-[-0.03em] text-[#0E4D1B]">
-                  <span>INDUS</span>
-                  <span className="ml-1 text-[#8F3D19]">DATES</span>
-                  <span className="ml-0.5 text-[10px] font-bold text-[#0E4D1B]">
-                    ®
-                  </span>
-                </div>
-                <div className="mt-1 flex items-center gap-1.5 text-[8.5px] font-extrabold tracking-[0.14em] text-[#1A241E] uppercase">
-                  <span className="h-[1px] w-3.5 bg-[#1A241E]/50" />
-                  <span>PREMIUM BY NATURE</span>
-                  <span className="h-[1px] w-3.5 bg-[#1A241E]/50" />
-                </div>
-              </div> */}
             </div>
 
             <div className="mt-2.5 inline-flex items-center justify-center rounded-full bg-[#0E4D1B] px-4 py-1 text-[10.5px] sm:text-[11px] font-bold text-white shadow-2xs">
@@ -109,17 +95,17 @@ export default function RegisteredCompliant() {
         </div>
 
         {/* Bottom Row: 6 Regulatory & Trade Logos with Vertical Dividers */}
-        <div className="mt-6 grid grid-cols-2 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 items-center lg:divide-x lg:divide-[#DDD5C4]">
+        <div className="mt-6 grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-6 items-center lg:divide-x lg:divide-[#DDD5C4]">
           {registeredBodies.map((item) => (
             <div
               key={item.id}
-              className="flex h-16 sm:h-20 items-center justify-center px-3 sm:px-4 bg-transparent"
+              className="flex h-24 sm:h-28 items-center justify-center px-3 sm:px-4 bg-transparent"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
-                width={160}
-                height={76}
+                width={240}
+                height={105}
                 className={`${item.sizeClass} object-contain bg-transparent`}
               />
             </div>

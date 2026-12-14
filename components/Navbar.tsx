@@ -179,12 +179,12 @@ export default function Navbar() {
               <span>enquiry@indusdates.com</span>
             </a>
 
-            <span className="hidden xl:inline text-white/35">|</span>
+            {/* <span className="hidden xl:inline text-white/35">|</span> */}
 
-            <span className="hidden xl:inline-flex items-center gap-1 whitespace-nowrap text-white/95">
+            {/* <span className="hidden xl:inline-flex items-center gap-1 whitespace-nowrap text-white/95">
               <Clock className="h-3 w-3 shrink-0 text-[#A8D96C]" />
               <span>Mon – Sat: 9:00 AM – 6:00 PM (PKT)</span>
-            </span>
+            </span> */}
           </div>
 
           {/* Mobile Row 2 / Desktop Right: Social Icons + Language */}

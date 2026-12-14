@@ -1,10 +1,13 @@
 "use client";
 
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   Download,
+  ChevronLeft,
+  ChevronRight,
   Award,
   Sprout,
   ShieldCheck,
@@ -15,8 +18,149 @@ import {
   Layers,
 } from "lucide-react";
 
-const DESKTOP_HERO_IMAGE = "/hero.jpeg";
-const MOBILE_HERO_IMAGE = "/mobile-hero.jpeg";
+interface HeroSlide {
+  id: string;
+  eyebrow: string;
+  headingGreen: string;
+  headingBrown?: string;
+  headingLine2Green: string;
+  headingLine2Brown?: string;
+  headingLine3Brown?: string;
+  pillBadge?: string;
+  description: React.ReactNode;
+  primaryCta: {
+    label: string;
+    href: string;
+    isExternalAnchor?: boolean;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+    withDownloadIcon?: boolean;
+    isExternalAnchor?: boolean;
+  };
+  desktopImage: string;
+  mobileImage: string;
+  imageAlt: string;
+  desktopObjectClass: string;
+  mobileObjectClass: string;
+  hasLeftFade: boolean;
+}
+
+const heroSlides: HeroSlide[] = [
+  {
+    id: "product-dates",
+    eyebrow: "PREMIUM PAKISTANI DATES EXPORTER",
+    headingGreen: "Premium Pakistani",
+    headingLine2Green: "Aseel Dates,",
+    headingLine3Brown: "Delivered to the World.",
+    pillBadge: "Aseel Dates, Dried Dates & Date Products",
+    description: (
+      <>
+        <strong className="font-bold text-[#0A2912]">Indus Dates</strong>, a
+        premium Pakistani dates brand of{" "}
+        <strong className="font-bold text-[#0A2912]">
+          JAK Gateway (Pvt.) Ltd.
+        </strong>
+        , specializes in quality Aseel Dates from{" "}
+        <strong className="font-semibold text-[#0A2912]">
+          Khairpur, Sindh
+        </strong>
+        . We also supply selected Saudi and Iranian dates, offering multiple
+        grades, varieties and packaging solutions to international markets.
+      </>
+    ),
+    primaryCta: {
+      label: "Request a Quote",
+      href: "/contact-us#quote-form",
+    },
+    secondaryCta: {
+      label: "Download Product Catalog",
+      href: "#featured-aseel",
+      withDownloadIcon: true,
+      isExternalAnchor: true,
+    },
+    desktopImage: "/hero.jpeg",
+    mobileImage: "/mobile-hero.jpeg",
+    imageAlt: "Pakistani Aseel dates in wooden bowl with palm trees",
+    desktopObjectClass: "object-[76%_58%]",
+    mobileObjectClass: "object-center",
+    hasLeftFade: false,
+  },
+  {
+    id: "origin-palm-trees",
+    eyebrow: "ROOTED IN PAKISTAN. RICH IN NATURAL GOODNESS.",
+    headingGreen: "Premium Dates from",
+    headingLine2Green: "the Heart of ",
+    headingLine2Brown: "Sindh (Indus)",
+    description:
+      "Discover the rich agricultural heritage of Khairpur, Pakistan, renowned for its premium Aseel Dates and traditional date cultivation.",
+    primaryCta: {
+      label: "Explore Our Dates",
+      href: "#categories",
+      isExternalAnchor: true,
+    },
+    secondaryCta: {
+      label: "Our Origin",
+      href: "/our-dates",
+    },
+    desktopImage: "/sec-hero.png",
+    mobileImage: "/sec-hero.png",
+    imageAlt: "Date palm trees and harvest origin in Khairpur, Sindh, Pakistan",
+    desktopObjectClass: "object-[72%_52%]",
+    mobileObjectClass: "object-[78%_55%]",
+    hasLeftFade: true,
+  },
+  {
+    id: "factory-quality",
+    eyebrow: "QUALITY YOU CAN TRUST. CARE IN EVERY STEP.",
+    headingGreen: "Carefully Handled.",
+    headingLine2Green: "Professionally ",
+    headingLine2Brown: "Supplied.",
+    description:
+      "We focus on careful product handling, quality inspection and reliable storage solutions to maintain product quality and meet international buyer requirements.",
+    primaryCta: {
+      label: "Our Quality Standards",
+      href: "#specifications",
+      isExternalAnchor: true,
+    },
+    secondaryCta: {
+      label: "Request a Quote",
+      href: "/contact-us#quote-form",
+    },
+    desktopImage: "/3rd-hero.png",
+    mobileImage: "/3rd-hero-mobile.png",
+    imageAlt: "Indus Dates processing facility, quality inspection and export storage",
+    desktopObjectClass: "object-[76%_52%]",
+    mobileObjectClass: "object-[50%_38%]",
+    hasLeftFade: true,
+  },
+  {
+    id: "tailored-global-supply",
+    eyebrow: "FROM PAKISTAN TO THE WORLD.",
+    headingGreen: "Your Global ",
+    headingBrown: "Dates",
+    headingLine2Green: "Supply ",
+    headingLine2Brown: "Partner",
+    description:
+      "Connecting international buyers with premium Pakistani Aseel Dates, dried dates and selected international varieties through dependable export and supply solutions.",
+    primaryCta: {
+      label: "Explore Export Markets",
+      href: "#categories",
+      isExternalAnchor: true,
+    },
+    secondaryCta: {
+      label: "Partner With Us",
+      href: "/contact-us",
+    },
+    desktopImage: "/4-hero.png",
+    mobileImage: "/4-hero-mobile.png",
+    imageAlt: "Global export supply chain and container transport from Pakistan",
+    desktopObjectClass: "object-[76%_55%]",
+    mobileObjectClass: "object-[55%_58%]",
+    hasLeftFade: true,
+  },
+];
 
 const desktopHighlights = [
   {
@@ -74,86 +218,218 @@ const mobileHighlights = [
   },
 ];
 
-export default function Hero() {
+function ActionButton({
+  label,
+  href,
+  variant,
+  withDownloadIcon,
+  isExternalAnchor,
+}: {
+  label: string;
+  href: string;
+  variant: "primary" | "secondary";
+  withDownloadIcon?: boolean;
+  isExternalAnchor?: boolean;
+}) {
+  const baseClass =
+    variant === "primary"
+      ? "inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition duration-200"
+      : "inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] hover:bg-white transition duration-200";
+
+  const content = (
+    <>
+      {withDownloadIcon && (
+        <Download
+          className={`h-3.5 w-3.5 ${
+            variant === "primary" ? "text-white" : "text-[#7A3B12]"
+          }`}
+        />
+      )}
+      <span>{label}</span>
+      <ArrowRight
+        className={`h-3.5 w-3.5 ${
+          variant === "primary" ? "text-white" : "text-[#7A3B12]"
+        }`}
+      />
+    </>
+  );
+
+  if (isExternalAnchor) {
+    return (
+      <a href={href} className={baseClass}>
+        {content}
+      </a>
+    );
+  }
+
   return (
-    <section className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7">
+    <Link href={href} className={baseClass}>
+      {content}
+    </Link>
+  );
+}
+
+export default function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const current = heroSlides[activeIndex];
+
+  const handlePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setActiveIndex((prev) => (prev === heroSlides.length - 1 ? 0 : prev + 1));
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      handleNext();
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [isPaused, handleNext]);
+
+  return (
+    <section
+      id="hero"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
+    >
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
-        {/* Top Photo Frame */}
-        <div className="relative h-[215px] sm:h-[260px] w-full overflow-hidden bg-[#F4F1EA]">
-          <Image
-            src={MOBILE_HERO_IMAGE}
-            alt="Pakistani Aseel dates in wooden bowl with palm trees"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+        {/* Smooth Horizontal Image Track */}
+        <div className="relative h-[225px] sm:h-[265px] w-full overflow-hidden bg-[#F4F1EA]">
+          <div
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+            className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          >
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.id}
+                className="relative h-full w-full shrink-0 overflow-hidden"
+              >
+                <Image
+                  src={slide.mobileImage}
+                  alt={slide.imageAlt}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className={`object-cover ${slide.mobileObjectClass}`}
+                />
+              </div>
+            ))}
+          </div>
+
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
           />
+
+          {/* Mobile Prev / Next Arrows */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous hero slide"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs active:scale-95 transition"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next hero slide"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs active:scale-95 transition"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
 
-        {/* Mobile Content Block (Same Desktop Heading, Badge & Paragraph) */}
+        {/* Mobile Content Block with Smooth Transition */}
         <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
-          <div className="inline-flex items-center justify-center gap-2">
-            <span className="h-[2px] w-4 bg-[#E6A03C]" />
-            <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
-              PREMIUM PAKISTANI DATES EXPORTER
-            </span>
-            <span className="h-[2px] w-4 bg-[#E6A03C]" />
+          <div
+            key={`mob-content-${current.id}`}
+            className="transition-opacity duration-500 ease-out"
+          >
+            <div className="inline-flex items-center justify-center gap-2">
+              <span className="h-[2px] w-4 bg-[#E6A03C]" />
+              <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                {current.eyebrow}
+              </span>
+              <span className="h-[2px] w-4 bg-[#E6A03C]" />
+            </div>
+
+            <h1 className="mt-2 font-serif text-[27px] sm:text-[33px] font-bold tracking-[-0.025em] leading-[1.1]">
+              <span className="text-[#114E1D]">{current.headingGreen}</span>
+              {current.headingBrown && (
+                <span className="text-[#8F3D19]">{current.headingBrown}</span>
+              )}
+              <br />
+              <span className="text-[#0E4619]">{current.headingLine2Green}</span>
+              {current.headingLine2Brown && (
+                <span className="text-[#8F3D19]">
+                  {current.headingLine2Brown}
+                </span>
+              )}
+              {current.headingLine3Brown && (
+                <>
+                  <br />
+                  <span className="text-[#8F3D19]">
+                    {current.headingLine3Brown}
+                  </span>
+                </>
+              )}
+            </h1>
+
+            {current.pillBadge && (
+              <div className="mt-2.5 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold tracking-[0.01em] text-white shadow-2xs">
+                {current.pillBadge}
+              </div>
+            )}
+
+            <p className="mt-2.5 text-[12.5px] sm:text-[13px] leading-[1.52] text-[#1C2620]">
+              {current.description}
+            </p>
+
+            {/* Mobile Action Buttons */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <ActionButton
+                label={current.primaryCta.label}
+                href={current.primaryCta.href}
+                variant="primary"
+                isExternalAnchor={current.primaryCta.isExternalAnchor}
+              />
+              <ActionButton
+                label={current.secondaryCta.label}
+                href={current.secondaryCta.href}
+                variant="secondary"
+                withDownloadIcon={current.secondaryCta.withDownloadIcon}
+                isExternalAnchor={current.secondaryCta.isExternalAnchor}
+              />
+            </div>
           </div>
 
-          <h1 className="mt-2 font-serif text-[30px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#114E1D] leading-[1.08]">
-            Premium Pakistani
-            <br />
-            Aseel Dates,
-            <br />
-            <span className="text-[#0E4619]">Delivered to the World.</span>
-          </h1>
-
-          <div className="mt-2.5 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold tracking-[0.01em] text-white shadow-2xs">
-            Aseel Dates, Dried Dates &amp; Date Products
-          </div>
-
-          <p className="mt-2.5 text-[12.5px] sm:text-[13px] leading-[1.52] text-[#1C2620]">
-            <strong className="font-bold text-[#0A2912]">Indus Dates</strong>, a
-            premium Pakistani dates brand of{" "}
-            <strong className="font-bold text-[#0A2912]">
-              JAK Gateway (Pvt.) Ltd.
-            </strong>
-            , specializes in quality Aseel Dates from{" "}
-            <strong className="font-semibold text-[#0A2912]">
-              Khairpur, Sindh
-            </strong>
-            . We also supply selected Saudi and Iranian dates, offering
-            multiple grades, varieties and packaging solutions to international
-            markets.
-          </p>
-
-          {/* Mobile Action Buttons */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-            <Link
-              href="/contact-us#quote-form"
-              className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition"
-            >
-              <span>Request a Quote</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-
-            <a
-              href="#featured-aseel"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white px-3.5 py-2 text-xs font-bold text-[#7B3E16] hover:bg-[#FAF6EC] transition"
-            >
-              <Download className="h-3.5 w-3.5 text-[#7B3E12]" />
-              <span>Download Product Catalog</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#7B3E16]" />
-            </a>
+          {/* Mobile Slide Dots */}
+          <div className="mt-3.5 flex items-center justify-center gap-2">
+            {heroSlides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex
+                    ? "w-6 bg-[#0E4D1B]"
+                    : "w-2 bg-[#C8C3B8]"
+                }`}
+              />
+            ))}
           </div>
 
           {/* Mobile 2x2 Clean Highlights Grid */}
-          <div className="mt-5 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
             {mobileHighlights.map((item) => {
               const Icon = item.icon;
               return (
@@ -185,79 +461,142 @@ export default function Hero() {
       {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
       <div className="hidden lg:block overflow-x-hidden">
         <div className="relative min-h-[455px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
-          <Image
-            src={DESKTOP_HERO_IMAGE}
-            alt="Pakistani Aseel dates in wooden bowl with palm trees"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[76%_58%]"
-          />
+          {/* Smooth Horizontal Desktop Image Track */}
+          <div
+            style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+            className="flex min-h-[455px] w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          >
+            {heroSlides.map((slide, idx) => (
+              <div
+                key={slide.id}
+                className="relative min-h-[455px] w-full shrink-0 overflow-hidden"
+              >
+                <Image
+                  src={slide.desktopImage}
+                  alt={slide.imageAlt}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className={`object-cover ${slide.desktopObjectClass}`}
+                />
+                {slide.hasLeftFade && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, rgba(251,249,245,0.92) 0%, rgba(251,249,245,0.68) 36%, rgba(251,249,245,0.12) 62%, rgba(251,249,245,0) 82%)",
+                    }}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
 
           {/* Left White-Cream Fade for Crisp Typography Contrast */}
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0 z-[5]"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.88) 38%, rgba(255,255,255,0.14) 64%, rgba(255,255,255,0) 84%)",
+                "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.88) 42%, rgba(255,255,255,0.14) 68%, rgba(255,255,255,0) 86%)",
             }}
           />
 
-          {/* Foreground Left Content with Normal Top Padding */}
-          <div className="relative z-10 mx-auto flex min-h-[455px] max-w-7xl items-center px-8 pt-10 pb-12">
-            <div className="max-w-[515px] space-y-3">
+          {/* Desktop Left/Right Arrows */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous hero slide"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next hero slide"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+
+          {/* Foreground Left Content */}
+          <div className="pointer-events-none absolute inset-0 z-10 mx-auto flex min-h-[455px] max-w-7xl items-center px-12 pt-10 pb-12">
+            <div
+              key={`desk-content-${current.id}`}
+              className="pointer-events-auto max-w-[545px] space-y-3 transition-opacity duration-500 ease-out"
+            >
               <div className="flex items-center gap-2">
                 <span className="h-[2px] w-5 bg-[#E6A03C]" />
                 <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
-                  PREMIUM PAKISTANI DATES EXPORTER
+                  {current.eyebrow}
                 </span>
               </div>
 
-              <h1 className="font-serif text-[46px] font-bold tracking-[-0.025em] text-[#114E1D] leading-[1.08]">
-                Premium Pakistani
+              <h1 className="font-serif text-[41px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <span className="text-[#114E1D]">{current.headingGreen}</span>
+                {current.headingBrown && (
+                  <span className="text-[#8F3D19]">{current.headingBrown}</span>
+                )}
                 <br />
-                Aseel Dates,
-                <br />
-                <span className="text-[#0E4619]">Delivered to the World.</span>
+                <span className="text-[#0E4619]">{current.headingLine2Green}</span>
+                {current.headingLine2Brown && (
+                  <span className="text-[#8F3D19]">
+                    {current.headingLine2Brown}
+                  </span>
+                )}
+                {current.headingLine3Brown && (
+                  <>
+                    <br />
+                    <span className="text-[#8F3D19]">
+                      {current.headingLine3Brown}
+                    </span>
+                  </>
+                )}
               </h1>
 
-              <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-white shadow-2xs">
-                Aseel Dates, Dried Dates &amp; Date Products
-              </div>
+              {current.pillBadge && (
+                <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-white shadow-2xs">
+                  {current.pillBadge}
+                </div>
+              )}
 
               <p className="text-[13.5px] leading-[1.52] text-[#1C2620]">
-                <strong className="font-bold text-[#0A2912]">Indus Dates</strong>, a
-                premium Pakistani dates brand of{" "}
-                <strong className="font-bold text-[#0A2912]">
-                  JAK Gateway (Pvt.) Ltd.
-                </strong>
-                , specializes in quality Aseel Dates from{" "}
-                <strong className="font-semibold text-[#0A2912]">
-                  Khairpur, Sindh
-                </strong>
-                . We also supply selected Saudi and Iranian dates, offering
-                multiple grades, varieties and packaging solutions to international
-                markets.
+                {current.description}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href="/contact-us#quote-form"
-                  className="inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition"
-                >
-                  <span>Request a Quote</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                <ActionButton
+                  label={current.primaryCta.label}
+                  href={current.primaryCta.href}
+                  variant="primary"
+                  isExternalAnchor={current.primaryCta.isExternalAnchor}
+                />
+                <ActionButton
+                  label={current.secondaryCta.label}
+                  href={current.secondaryCta.href}
+                  variant="secondary"
+                  withDownloadIcon={current.secondaryCta.withDownloadIcon}
+                  isExternalAnchor={current.secondaryCta.isExternalAnchor}
+                />
+              </div>
 
-                <a
-                  href="#featured-aseel"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-[#FBF8F1] px-3.5 py-2 text-xs font-bold text-[#7A3B12] hover:bg-white transition"
-                >
-                  <Download className="h-3.5 w-3.5 text-[#7A3B12]" />
-                  <span>Download Product Catalog</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12]" />
-                </a>
+              {/* Desktop Slide Dots */}
+              <div className="flex items-center gap-2 pt-1">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeIndex
+                        ? "w-6 bg-[#0E4D1B]"
+                        : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
+                    }`}
+                  />
+                ))}
               </div>
             </div>
           </div>
