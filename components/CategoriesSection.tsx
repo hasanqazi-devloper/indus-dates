@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+const PRODUCTS_FOLDER = "/products";
+
 interface FlagData {
   src: string;
   alt: string;
@@ -17,13 +19,19 @@ interface CategoryItem {
   flag?: FlagData;
 }
 
+function getProductImageSrc(fileName: string): string {
+  return `${PRODUCTS_FOLDER}/${encodeURIComponent(fileName)}`;
+}
+
 const categories: CategoryItem[] = [
   {
     title: "PAKISTANI DATES",
     description:
       "Aseel, Begum Jungi, Turbat Mix and Organic Dates from Pakistan.",
     href: "/our-dates#pakistani-dates",
-    image: "/pakistani-dates.png",
+    image: getProductImageSrc(
+      "01.Our Core Products Pakistani Dates Indus Dates.png"
+    ),
     flag: {
       src: "https://flagcdn.com/w80/pk.png",
       alt: "Pakistan Flag",
@@ -33,7 +41,9 @@ const categories: CategoryItem[] = [
     title: "SAUDI DATES",
     description: "Premium varieties including Sukri, Medjool, Amber and Ajwa.",
     href: "/our-dates#saudi-dates",
-    image: "/saudi-dates.png",
+    image: getProductImageSrc(
+      "02.Our Core Product Royal Saudi Dates Indu Dates.png"
+    ),
     flag: {
       src: "https://flagcdn.com/w80/sa.png",
       alt: "Saudi Arabia Flag",
@@ -44,7 +54,9 @@ const categories: CategoryItem[] = [
     description:
       "Popular Iranian varieties such as Mazafati, Zahedi and Rabbi.",
     href: "/our-dates#irani-dates",
-    image: "/irani-dates.png",
+    image: getProductImageSrc(
+      "03.Our Core Products Iranian Dates Indus Dates.png"
+    ),
     flag: {
       src: "https://flagcdn.com/w80/ir.png",
       alt: "Iran Flag",
@@ -55,14 +67,18 @@ const categories: CategoryItem[] = [
     description:
       "Value-added date products like paste, diced, sliced, powder and syrup.",
     href: "/dates-products",
-    image: "/date-products.png",
+    image: getProductImageSrc(
+      "05.Our Core Products Dates Products Indus Dates.png"
+    ),
   },
   {
     title: "DRIED CHUHARA",
     description:
       "Naturally dried dates (Brown & Yellow) with long shelf life and high nutrition.",
     href: "/our-dates#dried-chuhara",
-    image: "/dry-dates.png",
+    image: getProductImageSrc(
+      "04.Our Core Products Dried Dates Indus Dates.png"
+    ),
   },
 ];
 

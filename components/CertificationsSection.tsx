@@ -128,14 +128,13 @@ const certifications: CertificationItem[] = [
     title: "National Metrology Institute of Pakistan",
     imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
-  {
+{
     id: "sgs",
     order: 14,
     fileName: "14.SGS.png",
     badge: "SGS",
     title: "SGS Global Inspection & Quality Assurance",
-    darkBg: true,
-    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-120",
+    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-110",
   },
 ];
 

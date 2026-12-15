@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Star,
   Handshake,
@@ -12,6 +13,8 @@ import {
 } from "lucide-react";
 import { US, AE, JP, SA, GB, CA, MY } from "country-flag-icons/react/3x2";
 
+const TESTIMONIALS_FOLDER = "/testimonials";
+
 type FlagCode = "US" | "AE" | "JP" | "EU" | "SA" | "GB" | "CA" | "MY";
 
 interface TestimonialItem {
@@ -20,26 +23,33 @@ interface TestimonialItem {
   company: string;
   country: string;
   flagCode: FlagCode;
-  photo?: string;
+  photoFile: string;
+  fallbackPhotoFile?: string;
   quote: string;
 }
 
+function getTestimonialImageSrc(fileName: string): string {
+  return `${TESTIMONIALS_FOLDER}/${encodeURIComponent(fileName)}`;
+}
+
 const testimonials: TestimonialItem[] = [
-  {
-    id: "jose",
-    name: "Jose Martinez",
-    company: "American Food Solutions LLC",
-    country: "USA",
-    flagCode: "US",
-    quote:
-      "Excellent quality Aseel dates with consistent size and taste. The team is professional and delivers on time.",
-  },
+  // {
+  //   id: "jose",
+  //   name: "Jose Martinez",
+  //   company: "American Food Solutions LLC",
+  //   country: "USA",
+  //   flagCode: "US",
+  //   photoFile: "Jose Martinez.jpg",
+  //   quote:
+  //     "Excellent quality Aseel dates with consistent size and taste. The team is professional and delivers on time.",
+  // },
   {
     id: "khalid",
     name: "Khalid Al Mansoori",
     company: "Al Noor Trading LLC",
     country: "UAE",
     flagCode: "AE",
+    photoFile: "Khalid Al Mansoori.jpeg",
     quote:
       "We have been importing Pakistani dates for our retail chain in the UAE. The quality, packaging and service are outstanding.",
   },
@@ -49,6 +59,8 @@ const testimonials: TestimonialItem[] = [
     company: "Tanaka Foods Co., Ltd.",
     country: "Japan",
     flagCode: "JP",
+    photoFile: "Hiroshi Tanaka.jpeg",
+    fallbackPhotoFile: "Hriosha Tanaka.jpeg",
     quote:
       "High quality dates with great shelf life and packaging. Indus Dates is a reliable and long-term supplier for our company.",
   },
@@ -58,6 +70,7 @@ const testimonials: TestimonialItem[] = [
     company: "Euro Food Import GmbH",
     country: "Europe",
     flagCode: "EU",
+    photoFile: "Thomas Becker.jpeg",
     quote:
       "The dates quality is exceptional and meets our European food safety standards. A very dependable export partner from Pakistan.",
   },
@@ -67,6 +80,7 @@ const testimonials: TestimonialItem[] = [
     company: "Gulf Harvest Provisions",
     country: "Saudi Arabia",
     flagCode: "SA",
+    photoFile: "Tariq Al Harbi.jpeg",
     quote:
       "Smooth export documentation, clean grading, and dependable container schedules across every seasonal order.",
   },
@@ -76,6 +90,7 @@ const testimonials: TestimonialItem[] = [
     company: "Atlantic Pantry Imports",
     country: "United Kingdom",
     flagCode: "GB",
+    photoFile: "Liam O'Connor.jpeg",
     quote:
       "Private-label and bulk carton standards match retail expectations cleanly, with responsive communication from quote to delivery.",
   },
@@ -85,6 +100,7 @@ const testimonials: TestimonialItem[] = [
     company: "Maple Leaf Fine Foods Inc.",
     country: "Canada",
     flagCode: "CA",
+    photoFile: "David Chen.jpeg",
     quote:
       "Date paste and diced Aseel batches arrive uniform and fresh for our bakery line. Consistent supply every single quarter.",
   },
@@ -94,6 +110,7 @@ const testimonials: TestimonialItem[] = [
     company: "Nusantara Dates & Spice Sdn. Bhd.",
     country: "Malaysia",
     flagCode: "MY",
+    photoFile: "Farah Rahman.jpeg",
     quote:
       "Strong seasonal readiness ahead of peak demand, clear grading specs, and reliable shipment coordination from start to finish.",
   },
@@ -185,6 +202,38 @@ function CountryFlagBadge({
   );
 }
 
+function BuyerPhoto({ item }: { item: TestimonialItem }) {
+  const [stage, setStage] = useState<"primary" | "fallback" | "missing">(
+    "primary"
+  );
+
+  const src =
+    stage === "fallback" && item.fallbackPhotoFile
+      ? getTestimonialImageSrc(item.fallbackPhotoFile)
+      : getTestimonialImageSrc(item.photoFile);
+
+  const handleError = () => {
+    if (stage === "primary" && item.fallbackPhotoFile) {
+      setStage("fallback");
+    } else {
+      setStage("missing");
+    }
+  };
+
+  if (stage === "missing") {
+    return <span>Photo</span>;
+  }
+
+  return (
+    <img
+      src={src}
+      alt={item.name}
+      onError={handleError}
+      className="h-full w-full object-cover object-top"
+    />
+  );
+}
+
 export default function TestimonialsSection() {
   const loopItems = [...testimonials, ...testimonials];
 
@@ -246,17 +295,8 @@ export default function TestimonialsSection() {
               >
                 <article className="flex h-full flex-col justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-3.5 shadow-[0_4px_14px_rgba(16,42,23,0.04)] text-left transition-colors duration-200 hover:border-[#0E4D1B]/45 hover:bg-white">
                   <div className="flex items-start gap-3">
-                    {/* Photo Slot Ready for Your Image */}
                     <div className="flex h-28 sm:h-32 w-20 sm:w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2D8C3] bg-[#EFE9DA] text-[10px] font-bold text-[#5A675E]">
-                      {item.photo ? (
-                        <img
-                          src={item.photo}
-                          alt={item.name}
-                          className="h-full w-full object-cover object-top"
-                        />
-                      ) : (
-                        <span>Photo</span>
-                      )}
+                      <BuyerPhoto item={item} />
                     </div>
 
                     <div className="min-w-0 flex-1">
