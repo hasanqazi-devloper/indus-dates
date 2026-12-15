@@ -16,8 +16,11 @@ import {
   MapPin,
   Package,
   Ship,
+  Container,
   Building2,
 } from "lucide-react";
+
+const FEATURE_FOLDER = "/featureSection";
 
 interface BadgeSpec {
   icon: typeof Leaf;
@@ -39,169 +42,200 @@ interface VarietySlide {
   badges: BadgeSpec[];
   origin: string;
   packaging: string;
+  loadingOptions: string;
   moq: string;
-  image: string;
+  fileBase: string;
   href: string;
 }
 
 const varietySlides: VarietySlide[] = [
   {
     id: "aseel-gaq",
-    eyebrow: "FEATURED PRODUCT",
-    headingGreen: "Commercial",
-    headingBrown: "Aseel GAQ",
+    eyebrow: "FEATURED PRODUCTS",
+    headingGreen: "Commercial Aseel Dates",
+    headingBrown: "- GAQ",
     categoryPill: "PAKISTANI DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
     flagAlt: "Pakistan Flag",
-    titleGreen: "Aseel Dates",
-    titleBrown: "– GAQ Grade",
+    titleGreen: "Premium Aseel Dates",
+    titleBrown: "- GAQ",
     description:
-      "Good Average Quality (GAQ) Pakistani Aseel dates prized for natural sweetness, firm texture, and uniform size. Ideal for wholesale distribution, retail repacking, and bulk export supply.",
+      "Good Average Quality (GAQ) Pakistani Aseel Dates, selected for their natural sweetness and firm texture. Ideal for bulk wholesale, food processing and commercial applications, carefully graded to ensure consistent quality for international buyers and global export markets.",
     badges: [
       { icon: Leaf, line1: "100%", line2: "Natural" },
-      { icon: Gem, line1: "Rich", line2: "Sweetness" },
-      { icon: Layers, line1: "Firm", line2: "Flesh" },
-      { icon: Droplets, line1: "Moisture", line2: "≤ 18%" },
-      { icon: Award, line1: "Export", line2: "Graded" },
+      { icon: Layers, line1: "Carefully", line2: "Graded" },
+      { icon: Gem, line1: "Quality", line2: "Assured" },
+      { icon: Droplets, line1: "Moisture", line2: "Controlled" },
+      { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
-    origin: "Khairpur, Pakistan",
-    packaging: "10 kg | 12.5 kg | 20 kg Bulk Cartons",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/aseel-grade.jpeg",
+    origin: "Khairpur, Sindh",
+    packaging:
+      "10 kg | 12.5kg | 20 kg Bulk Cartons (Subject to Buyer Requirements)",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 40-Foot Container (Standard MOQ) | 20-Foot Container (Available on Request)",
+    fileBase: "01.Featured Product Aseel Dates GAQ Indus Dates",
     href: "/our-dates#pakistani-dates",
   },
   {
     id: "aseel-faq",
-    eyebrow: "FEATURED PRODUCT",
-    headingGreen: "Industrial",
-    headingBrown: "Aseel FAQ",
+    eyebrow: "FEATURED PRODUCTS",
+    headingGreen: "Commercial Aseel Dates",
+    headingBrown: "- FAQ",
     categoryPill: "PAKISTANI DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
     flagAlt: "Pakistan Flag",
-    titleGreen: "Aseel Dates",
-    titleBrown: "– FAQ Grade",
+    titleGreen: "Premium Aseel Dates",
+    titleBrown: "– FAQ",
     description:
-      "Fair Average Quality (FAQ) Pakistani Aseel dates specifically sorted for food manufacturing, date paste, chopping, baking, and confectionery applications with high sugar content.",
+      "Fair Average Quality (FAQ) Pakistani Aseel Dates, selected for their natural sweetness and high sugar content. Ideal for bulk wholesale and food processing applications, carefully graded to ensure consistent quality for international buyers and global export markets.",
     badges: [
       { icon: Leaf, line1: "100%", line2: "Pure Fruit" },
-      { icon: Gem, line1: "High", line2: "Brix Value" },
-      { icon: Layers, line1: "Ideal for", line2: "Processing" },
-      { icon: Droplets, line1: "Moisture", line2: "≤ 16%" },
-      { icon: Award, line1: "Bulk", line2: "Supply" },
+      { icon: Layers, line1: "Carefully", line2: "Graded" },
+      { icon: Gem, line1: "Quality", line2: "Assured" },
+      { icon: Droplets, line1: "Moisture", line2: "Controlled" },
+      { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
-    origin: "Khairpur, Pakistan",
-    packaging: "12.5 kg | 20 kg | 25 kg Industrial Cartons",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/aseel-faq.jpg",
+    origin: "Khairpur, Sindh",
+    packaging:
+      "10 kg | 12.5kg | 20 kg Bulk Cartons (Subject to Buyer Requirements)",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 40-Foot Container (Standard MOQ) | 20-Foot Container (Available on Request)",
+    fileBase: "03.Featured Product Aseel Dates FAQ Indus Dates",
     href: "/our-dates#pakistani-dates",
   },
   {
     id: "saudi-dates",
-    eyebrow: "FEATURED PRODUCT",
+    eyebrow: "FEATURED PRODUCTS",
     headingGreen: "Royal",
     headingBrown: "Saudi Dates",
     categoryPill: "SAUDI DATES",
     flagUrl: "https://flagcdn.com/w80/sa.png",
     flagAlt: "Saudi Arabia Flag",
-    titleGreen: "Saudi Dates",
-    titleBrown: "– Sukri, Medjool & Ajwa",
+    titleGreen: "Premium",
+    titleBrown: "Saudi Dates",
     description:
-      "Curated Saudi date varieties including Sukri, Medjool, Amber, and Ajwa—sorted for generous caliber, intact skin, and premium retail or private-label gifting.",
+      "Premium Saudi Dates, including Ajwa, Amber, Sukri and Medjool varieties, carefully selected for their distinctive flavours, natural sweetness and premium quality. Ideal for bulk wholesale, retail repacking, food service and international export markets.",
     badges: [
-      { icon: Leaf, line1: "Premium", line2: "Cultivars" },
+      { icon: Leaf, line1: "Premium Saudi", line2: "Varieties" },
       { icon: Gem, line1: "Large", line2: "Caliber" },
       { icon: Layers, line1: "Rich", line2: "Caramel" },
       { icon: Droplets, line1: "Fresh", line2: "Harvest" },
-      { icon: Award, line1: "OEM", line2: "Ready" },
+      { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
-    origin: "Saudi Arabia",
-    packaging: "3 kg | 5 kg | 10 kg Gift & Bulk Cartons",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/saudi-dates.png",
+    origin: "Madinah, Buraydah, Saudi Arabia",
+    packaging:
+      "5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons (Subject to Buyer Requirements)",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 20-Foot Container (Standard MOQ)",
+    fileBase: "05.Featured Product Royal Saudi Dates Indus Dates",
     href: "/our-dates#saudi-dates",
   },
   {
     id: "irani-dates",
-    eyebrow: "FEATURED PRODUCT",
+    eyebrow: "FEATURED PRODUCTS",
     headingGreen: "Selected",
-    headingBrown: "Irani Dates",
-    categoryPill: "IRANI DATES",
+    headingBrown: "Iranian Dates",
+    categoryPill: "IRANIAN DATES",
     flagUrl: "https://flagcdn.com/w80/ir.png",
     flagAlt: "Iran Flag",
-    titleGreen: "Irani Dates",
-    titleBrown: "– Mazafati & Zahedi",
+    titleGreen: "Premium",
+    titleBrown: "Iranian Dates",
     description:
-      "Direct-sourced Iranian cultivars including soft dark Mazafati and golden semi-dry Zahedi & Rabbi dates, packed under strict cold-chain and hygiene controls.",
+      "Premium Iranian Dates, including Mazafati, Zahedi and Rabbi varieties, carefully selected for their distinctive flavours, natural sweetness and quality. Ideal for bulk wholesale, retail repacking, food service and international export markets.",
     badges: [
-      { icon: Leaf, line1: "Origin", line2: "Direct" },
+      { icon: Leaf, line1: "Direct", line2: "Origin" },
       { icon: Gem, line1: "Dark", line2: "Sweetness" },
-      { icon: Layers, line1: "Soft &", line2: "Semi-Dry" },
-      { icon: Droplets, line1: "Cold", line2: "Chain" },
+      { icon: Layers, line1: "Naturally", line2: "Sweet" },
+      { icon: Droplets, line1: "Carefully", line2: "Selected" },
       { icon: Award, line1: "Export", line2: "Ready" },
     ],
-    origin: "Iran",
-    packaging: "5 kg | 10 kg Master Cartons / Retail Boxes",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/irani-dates.png",
+    origin: "Bam, Bushehr, Sistan, Iran",
+    packaging:
+      "5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons (Subject to Buyer Requirements)",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 20-Foot Container (Standard MOQ)",
+    fileBase: "06.Featured Product Iranian Dates Indus Dates",
     href: "/our-dates#irani-dates",
   },
   {
     id: "dry-dates-brown",
-    eyebrow: "FEATURED PRODUCT",
+    eyebrow: "FEATURED PRODUCTS",
     headingGreen: "Natural",
     headingBrown: "Brown Chuhara",
-    categoryPill: "DRIED CHUHARA",
+    categoryPill: "DRIED CHUHARA DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
     flagAlt: "Pakistan Flag",
     titleGreen: "Dry Dates",
-    titleBrown: "– Brown Chuhara",
+    titleBrown: "- Brown Chuhara",
     description:
-      "Rich dark amber-brown dried dates packed with natural energy, dietary fiber, and minerals. Graded by size and cleanliness for global wholesale and commodity markets.",
+      "Rich dark amber-brown dried dates, naturally rich in energy, dietary fiber and essential minerals. Carefully graded for size and cleanliness to meet the quality expectations of global export, wholesale and commodity markets.",
     badges: [
-      { icon: Leaf, line1: "High", line2: "Nutrition" },
-      { icon: Gem, line1: "Rich", line2: "Amber" },
+      { icon: Leaf, line1: "High Nutritional", line2: "Value" },
+      { icon: Gem, line1: "Naturally", line2: "Dried" },
       { icon: Layers, line1: "Dense", line2: "Texture" },
-      { icon: Droplets, line1: "Moisture", line2: "≤ 12%" },
+      { icon: Droplets, line1: "Moisture:", line2: "12%" },
       { icon: Award, line1: "Export", line2: "Graded" },
     ],
-    origin: "Pakistan",
-    packaging: "25 kg | 50 kg PP Bags / Export Cartons",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/brown-dry-dates.jpeg",
+    origin: "Khairpur, Sindh",
+    packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 20-Foot Container (Standard MOQ)",
+    fileBase: "07.Featured Product Brown Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
   {
     id: "dry-dates-yellow",
-    eyebrow: "FEATURED PRODUCT",
-    headingGreen: "Sun-Dried",
+    eyebrow: "FEATURED PRODUCTS",
+    headingGreen: "Natural",
     headingBrown: "Yellow Chuhara",
-    categoryPill: "DRIED CHUHARA",
+    categoryPill: "DRIED CHUHARA DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
     flagAlt: "Pakistan Flag",
     titleGreen: "Dry Dates",
     titleBrown: "– Yellow Chuhara",
     description:
-      "Naturally cured golden-yellow dry dates with crisp bite, sweet caramel aroma, and extended ambient shelf life for international commodity and wholesale buyers.",
+      "Naturally cured golden-yellow dry dates, featuring a crisp bite, sweet caramel aroma and an extended ambient shelf life of 12 Months Plus. Carefully selected for bulk wholesale, international commodity markets and global export buyers.",
     badges: [
       { icon: Leaf, line1: "Sun", line2: "Cured" },
       { icon: Gem, line1: "Golden", line2: "Color" },
-      { icon: Layers, line1: "Crisp", line2: "Texture" },
-      { icon: Droplets, line1: "Moisture", line2: "≤ 12%" },
-      { icon: Award, line1: "12+ Mo", line2: "Shelf Life" },
+      { icon: Layers, line1: "Firm", line2: "Texture" },
+      { icon: Droplets, line1: "Moisture", line2: "12%" },
+      { icon: Award, line1: "Export", line2: "Graded" },
     ],
-    origin: "Pakistan",
-    packaging: "25 kg | 50 kg PP Bags / Export Cartons",
-    moq: "1 × 20-Foot Container (As per Buyer Requirement)",
-    image: "/yellow-dry-dates.jpeg",
+    origin: "Khairpur, Sindh",
+    packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
+    loadingOptions: "Palletized & Non-Palletized Loading",
+    moq: "1 × 20-Foot Container (Standard MOQ)",
+    fileBase: "08.Featured Product Yellow Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
 ];
 
+const EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp"];
+
+function getFeatureSrc(fileBase: string, extIndex = 0): string {
+  const ext = EXTENSIONS[extIndex] ?? ".png";
+  return `${FEATURE_FOLDER}/${encodeURIComponent(`${fileBase}${ext}`)}`;
+}
+
 export default function FeaturedAseel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [extMap, setExtMap] = useState<Record<string, number>>({});
+  const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
 
   const current = varietySlides[activeIndex];
+  const currentExtIdx = extMap[current.id] ?? 0;
+  const currentSrc = getFeatureSrc(current.fileBase, currentExtIdx);
+
+  const handleImgError = () => {
+    const nextIdx = currentExtIdx + 1;
+    if (nextIdx < EXTENSIONS.length) {
+      setExtMap((prev) => ({ ...prev, [current.id]: nextIdx }));
+    } else {
+      setImgFailed((prev) => ({ ...prev, [current.id]: true }));
+    }
+  };
 
   const handlePrev = () => {
     setActiveIndex((prev) =>
@@ -233,7 +267,6 @@ export default function FeaturedAseel() {
       className="relative w-full overflow-x-hidden bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Centered Eyebrow + Two-Tone Geometric Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
@@ -243,47 +276,48 @@ export default function FeaturedAseel() {
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
           </div>
 
-          <h2 className="mt-1 font-sans text-[30px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12]">
+          <h2 className="mt-1 font-sans text-[28px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12]">
             <span className="text-[#0E4D1B]">{current.headingGreen} </span>
             <span className="text-[#8F3D19]">{current.headingBrown}</span>
           </h2>
         </div>
 
-        {/* Main Content Grid with Side Navigation Arrows */}
-        <div className="relative mt-6 lg:px-6">
-          {/* Left Floating Circular Arrow (Desktop) */}
+        <div className="relative mt-6 lg:px-8">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Previous product slide"
-            className="hidden lg:flex absolute -left-2 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          {/* Right Floating Circular Arrow (Desktop) */}
           <button
             type="button"
             onClick={handleNext}
             aria-label="Next product slide"
-            className="hidden lg:flex absolute -right-2 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 lg:items-center">
-            {/* Left Rounded Image Frame (5 cols) */}
-            <div className="lg:col-span-5">
-              <div className="relative h-[260px] sm:h-[330px] lg:h-[345px] w-full overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#EFECE4] shadow-[0_8px_24px_rgba(16,42,23,0.08)]">
-                <Image
-                  src={current.image}
-                  alt={`${current.titleGreen} ${current.titleBrown}`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center transition duration-300"
-                />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center">
+            {/* Left Image Card (5 cols) */}
+            <div className="lg:col-span-5 min-w-0">
+              <div className="relative h-[300px] sm:h-[350px] lg:h-[365px] w-full overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)]">
+                {!imgFailed[current.id] ? (
+                  <img
+                    src={currentSrc}
+                    alt={`${current.titleGreen} ${current.titleBrown}`}
+                    onError={handleImgError}
+                    className="h-full w-full rounded-[16px] object-contain object-center transition duration-300"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-[#8F3D19]">
+                    Missing in {FEATURE_FOLDER}: {current.fileBase}
+                  </div>
+                )}
 
-                {/* Mobile Left/Right Arrows */}
                 <button
                   type="button"
                   onClick={handlePrev}
@@ -303,9 +337,8 @@ export default function FeaturedAseel() {
               </div>
             </div>
 
-            {/* Right Product Specs & Actions (7 cols) */}
-            <div className="lg:col-span-7 space-y-3.5 text-left">
-              {/* Category Pill + Country Flag */}
+            {/* Right Specs Column (7 cols) */}
+            <div className="lg:col-span-7 min-w-0 space-y-3 text-left">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F1E4] px-3 py-1 text-[11px] font-extrabold tracking-[0.06em] text-[#0E4D1B] uppercase">
                   <Building2 className="h-3.5 w-3.5 text-[#0E4D1B]" />
@@ -325,19 +358,16 @@ export default function FeaturedAseel() {
                 )}
               </div>
 
-              {/* Two-Tone Product Title */}
-              <h3 className="font-sans text-[24px] sm:text-[31px] font-extrabold tracking-[-0.02em] leading-[1.15]">
+              <h3 className="font-sans text-[24px] sm:text-[30px] font-extrabold tracking-[-0.02em] leading-[1.15]">
                 <span className="text-[#0E4D1B]">{current.titleGreen} </span>
                 <span className="text-[#8F3D19]">{current.titleBrown}</span>
               </h3>
 
-              {/* Description */}
-              <p className="max-w-2xl text-[13px] sm:text-[14px] font-medium leading-[1.55] text-[#1F2923]">
+              <p className="text-[13px] sm:text-[13.5px] font-medium leading-[1.55] text-[#1F2923]">
                 {current.description}
               </p>
 
-              {/* 5 Feature Icons Row */}
-              <div className="grid grid-cols-5 divide-x divide-[#E8E2D4] pt-1 pb-2">
+              <div className="grid grid-cols-5 divide-x divide-[#E8E2D4] pt-0.5 pb-1.5">
                 {current.badges.map((badge) => {
                   const Icon = badge.icon;
                   return (
@@ -347,12 +377,12 @@ export default function FeaturedAseel() {
                     >
                       <Icon
                         strokeWidth={1.9}
-                        className="h-6 w-6 sm:h-7 sm:w-7 text-[#0E4D1B]"
+                        className="h-6 w-6 text-[#0E4D1B]"
                       />
-                      <span className="mt-1.5 text-[10.5px] sm:text-[11.5px] font-extrabold leading-tight text-[#111814]">
+                      <span className="mt-1 text-[10.5px] sm:text-[11px] font-extrabold leading-tight text-[#111814]">
                         {badge.line1}
                       </span>
-                      <span className="text-[10.5px] sm:text-[11.5px] font-extrabold leading-tight text-[#111814]">
+                      <span className="text-[10.5px] sm:text-[11px] font-extrabold leading-tight text-[#111814]">
                         {badge.line2}
                       </span>
                     </div>
@@ -360,59 +390,72 @@ export default function FeaturedAseel() {
                 })}
               </div>
 
-              {/* Origin | Packaging | MOQ Soft Cream Box */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0]">
-                <div className="flex items-start gap-2.5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0]">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <MapPin
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
                   />
-                  <div className="leading-snug">
+                  <div className="leading-snug min-w-0">
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
                       Origin
                     </p>
-                    <p className="text-[11px] font-medium text-[#2B352E]">
+                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
                       {current.origin}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <Package
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
                   />
-                  <div className="leading-snug">
+                  <div className="leading-snug min-w-0">
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
                       Packaging
                     </p>
-                    <p className="text-[11px] font-medium text-[#2B352E]">
+                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
                       {current.packaging}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <Container
+                    strokeWidth={2}
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
+                  />
+                  <div className="leading-snug min-w-0">
+                    <p className="text-[11.5px] font-extrabold text-[#111814]">
+                      Loading Options
+                    </p>
+                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
+                      {current.loadingOptions}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 min-w-0">
                   <Ship
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
                   />
-                  <div className="leading-snug">
+                  <div className="leading-snug min-w-0">
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
-                      MOQ
+                      Minimum Order Quantity (MOQ)
                     </p>
-                    <p className="text-[11px] font-medium text-[#2B352E]">
+                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
                       {current.moq}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Bottom Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={current.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E4D1B] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0A3A14]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E4D1B] px-5 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0A3A14]"
                 >
                   <span>View Product Details</span>
                   <ArrowRight className="h-4 w-4" />
@@ -431,7 +474,6 @@ export default function FeaturedAseel() {
           </div>
         </div>
 
-        {/* Bottom 6 Pagination Dots */}
         <div className="mt-6 flex items-center justify-center gap-2">
           {varietySlides.map((slide, idx) => {
             const active = idx === activeIndex;
