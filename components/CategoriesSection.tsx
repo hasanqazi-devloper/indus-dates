@@ -70,13 +70,13 @@ export default function DateCategories() {
   return (
     <section
       id="categories"
-      className="relative w-full overflow-x-hidden bg-[#FBF9F5] py-7 sm:py-9"
+      className="relative w-full overflow-x-hidden bg-[#FBF9F5] pt-0 pb-7 sm:pb-9"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Left-Aligned Heading + Right Global Map & Tagline */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           {/* Left Side Heading */}
-          <div className="text-left">
+          <div className="text-left pt-1">
             <div className="flex items-center gap-2">
               <span className="h-[3px] w-7 rounded-full bg-[#E5A93B]" />
               <span className="text-[11px] font-extrabold tracking-[0.08em] text-[#175C23] uppercase">
@@ -84,7 +84,7 @@ export default function DateCategories() {
               </span>
             </div>
 
-            <h2 className="mt-1 text-[28px] sm:text-[36px] font-extrabold tracking-[-0.02em] leading-[1.12]">
+            <h2 className="mt-0.5 text-[28px] sm:text-[36px] font-extrabold tracking-[-0.02em] leading-[1.12]">
               <span className="text-[#175C23]">Our Date </span>
               <span className="text-[#9A4E1A]">Categories</span>
             </h2>
@@ -95,14 +95,14 @@ export default function DateCategories() {
             </p>
           </div>
 
-          {/* Right Side: Generated PNG Map + Vertical Brown Accent + Label */}
+          {/* Right Side: Map (Same Size) + Vertical Brown Accent + Label */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
-            <div className="relative h-32 w-44">
+            <div className="relative h-40 w-64">
               <Image
-                src="/map.png"
+                src="/footer-map.png"
                 alt="Global export map from Pakistan"
                 fill
-                sizes="176px"
+                sizes="256px"
                 className="object-contain"
                 priority
               />
@@ -118,7 +118,7 @@ export default function DateCategories() {
         </div>
 
         {/* 5-Card Categories Grid with Curved Image Bottom */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {categories.map((cat) => (
             <div
               key={cat.title}

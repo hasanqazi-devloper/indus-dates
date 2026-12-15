@@ -135,31 +135,31 @@ export default function CertificationsSection() {
           </p>
         </div>
 
-        {/* Continuous Cards Slider Matching Reference */}
+        {/* Continuous Cards Slider with Larger Logos Filling Card Space */}
         <div className="cert-slider-wrap relative mt-7 w-full overflow-hidden py-1">
           <div className="cert-slider-track items-stretch gap-3.5">
             {sliderItems.map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="flex w-[162px] sm:w-[176px] shrink-0 flex-col items-center justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-3 py-4 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
+                className="flex w-[176px] sm:w-[192px] shrink-0 flex-col items-center justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 py-3 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
               >
-                <div className="flex h-16 sm:h-[72px] w-full items-center justify-center">
+                <div className="flex h-24 sm:h-28 w-full items-center justify-center overflow-hidden">
                   <Image
                     src={item.src}
                     alt={item.badge}
-                    width={96}
-                    height={72}
-                    className="h-14 sm:h-16 w-auto max-w-[96px] object-contain"
+                    width={168}
+                    height={112}
+                    className="h-22 sm:h-26 w-full scale-110 object-contain transition-transform duration-200 hover:scale-115"
                   />
                 </div>
 
-                <div className="mt-2.5 w-full">
+                <div className="mt-1.5 w-full">
                   <span className="inline-block rounded-full bg-[#0E4D1B] px-3 py-1 text-[9.5px] font-extrabold tracking-[0.04em] text-white uppercase">
                     {item.badge}
                   </span>
                 </div>
 
-                <p className="mt-2 text-[11px] font-semibold leading-[1.35] text-[#222B25]">
+                <p className="mt-1.5 text-[11px] font-semibold leading-[1.32] text-[#222B25]">
                   {item.title}
                 </p>
               </div>

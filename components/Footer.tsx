@@ -70,7 +70,7 @@ export default function Footer() {
         background:
           "radial-gradient(ellipse at 50% 18%, #1F7A2F 0%, #0E5C1E 45%, #073B12 100%)",
       }}
-      className="relative w-full overflow-hidden text-white font-sans"
+      className="relative w-full overflow-hidden font-sans text-white"
     >
       {/* Top-Left Subtle Golden Corner Frame Accent */}
       <div
@@ -84,7 +84,7 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-90 select-none"
+        className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 w-auto select-none object-contain opacity-90 sm:h-24 lg:h-28"
       />
 
       {/* Bottom-Left World Map */}
@@ -93,7 +93,7 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute bottom-14 sm:bottom-11 left-3 sm:left-6 z-0 h-16 sm:h-24 lg:h-28 w-auto object-contain opacity-30 sm:opacity-55 select-none"
+        className="pointer-events-none absolute bottom-12 left-3 z-0 h-20 w-auto select-none object-contain opacity-45 sm:bottom-11 sm:left-6 sm:h-24 lg:h-28 lg:opacity-60"
       />
 
       {/* Bottom-Right Dates Bowl */}
@@ -102,48 +102,48 @@ export default function Footer() {
         alt=""
         aria-hidden="true"
         onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none hidden md:block absolute bottom-12 right-3 lg:right-5 z-0 h-20 lg:h-24 w-auto object-contain opacity-95 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] select-none"
+        className="pointer-events-none absolute right-3 bottom-12 z-0 hidden h-20 w-auto select-none object-contain opacity-95 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] md:block lg:right-5 lg:h-24"
       />
 
       {/* Main Content Grid */}
-      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-6 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
-          {/* Left Brand Card & Description (3 cols) */}
-          <div className="lg:col-span-3 lg:pr-6 space-y-3 text-left">
-            <div className="inline-flex flex-col items-center">
+          {/* Left Compact Brand & Logo Column (2 cols, tight height & equal badge) */}
+          <div className="space-y-3 text-left lg:col-span-2 lg:pr-3">
+            <div className="inline-flex w-[195px] max-w-full flex-col items-center">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center rounded-2xl border border-[#E5C158]/50 bg-white px-5 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.3)] transition hover:border-[#E5C158]"
+                className="flex w-full items-center justify-center rounded-2xl border border-[#E5C158]/70 bg-[#FAF6EE] px-3 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition hover:border-[#FFD800] hover:bg-white"
               >
                 {!logoError ? (
                   <img
                     src="/footer-logo.png"
-                    alt="Indus Dates"
+                    alt="Indus Dates – Premium by Nature"
                     onError={() => setLogoError(true)}
-                    className="h-16 w-auto object-contain"
+                    className="h-32 w-auto object-contain"
                   />
                 ) : (
-                  <Sprout className="h-9 w-9 text-[#0E5A1E]" />
+                  <Sprout className="h-12 w-12 text-[#0E5A1E]" />
                 )}
               </Link>
 
-              <span className="-mt-2 inline-block rounded-full border border-[#E5C158] bg-[#4A1C12] px-3.5 py-0.5 text-[10px] font-bold tracking-wide text-white shadow-sm">
-                A Brand of JAK Gateway (Pvt.) Ltd.
+              <span className="-mt-2.5 inline-flex w-full items-center justify-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-2.5 py-0.5 text-center text-[9.5px] font-bold tracking-wide text-white shadow-sm">
+                A Brand of JAK Gateway (Pvt) Ltd.
               </span>
             </div>
 
-            <p className="max-w-[290px] text-[11px] leading-[1.5] text-[#E6F0E8]/95">
+            <p className="max-w-[205px] text-[10.5px] leading-[1.5] text-[#E6F0E8]/95">
               Indus Dates is a brand owned and operated by JAK Gateway (Pvt.)
               Ltd., supplying premium Pakistani dates to global markets with
               trust, quality and consistency.
             </p>
           </div>
 
-          {/* Right 6 Columns + Compact Side-by-Side Facilities Strip (9 cols) */}
-          <div className="lg:col-span-9 space-y-5">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-0 lg:divide-x lg:divide-white/20 text-left">
+          {/* Right 6 Columns + Clean Address Row (10 cols) */}
+          <div className="space-y-5 lg:col-span-10 lg:pl-2">
+            <div className="grid grid-cols-2 gap-6 text-left sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-white/20">
               {/* 1. Company */}
-              <div className="lg:px-3.5 space-y-2">
+              <div className="space-y-2 lg:px-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <Layers className="h-4 w-4" />
                 </span>
@@ -154,7 +154,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                        className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
                         <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
@@ -165,7 +165,7 @@ export default function Footer() {
               </div>
 
               {/* 2. Our Dates */}
-              <div className="lg:px-3.5 space-y-2">
+              <div className="space-y-2 lg:px-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <Sprout className="h-4 w-4" />
                 </span>
@@ -176,7 +176,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                        className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
                         <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
@@ -187,7 +187,7 @@ export default function Footer() {
               </div>
 
               {/* 3. Dates Products */}
-              <div className="lg:px-3.5 space-y-2">
+              <div className="space-y-2 lg:px-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <Package className="h-4 w-4" />
                 </span>
@@ -200,7 +200,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                        className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
                         <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
@@ -211,7 +211,7 @@ export default function Footer() {
               </div>
 
               {/* 4. Resources */}
-              <div className="lg:px-3.5 space-y-2">
+              <div className="space-y-2 lg:px-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <FileText className="h-4 w-4" />
                 </span>
@@ -222,7 +222,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-start gap-1 transition hover:text-[#F2D16B]"
+                        className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
                         <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
@@ -233,7 +233,7 @@ export default function Footer() {
               </div>
 
               {/* 5. Contact Us */}
-              <div className="lg:px-3.5 space-y-2 min-w-0">
+              <div className="min-w-0 space-y-2 lg:px-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <Headphones className="h-4 w-4" />
                 </span>
@@ -292,7 +292,7 @@ export default function Footer() {
               </div>
 
               {/* 6. Follow Us + WhatsApp Pill */}
-              <div className="lg:pl-3.5 space-y-2.5">
+              <div className="space-y-2.5 lg:pl-4">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
                   <Share2 className="h-4 w-4" />
                 </span>
@@ -341,7 +341,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="TikTok"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0B0B0B] border border-white/25 text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] border border-white/25 bg-[#0B0B0B] text-white shadow-2xs transition hover:scale-105"
                   >
                     <FaTiktok className="h-3 w-3" />
                   </a>
@@ -351,10 +351,10 @@ export default function Footer() {
                   href="https://wa.me/923001276620"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] pl-2.5 pr-1.5 py-1.5 text-left text-white shadow-md transition hover:brightness-105"
+                  className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] py-1.5 pr-1.5 pl-2.5 text-left text-white shadow-md transition hover:brightness-105"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D]" />
-                  <div className="leading-tight whitespace-nowrap">
+                  <div className="whitespace-nowrap leading-tight">
                     <span className="block text-[10px] font-bold">
                       Chat on WhatsApp
                     </span>
@@ -369,9 +369,9 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Compact Side-by-Side Head Office & Processing Plant Bar */}
-            <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E5C158]/25 bg-[#052B0E]/55 px-3.5 py-2.5 text-[10.5px] leading-[1.4] text-[#E6F0E8] md:grid-cols-2 md:divide-x md:divide-[#E5C158]/20">
-              <div className="flex items-start gap-2 md:pr-3">
+            {/* Clean Address Row Without Card Box */}
+            <div className="grid grid-cols-1 gap-3 border-t border-white/20 pt-3 text-[10.5px] leading-[1.45] text-[#E6F0E8] md:grid-cols-2 md:divide-x md:divide-white/20 lg:mx-4">
+              <div className="flex items-start gap-2 md:pr-4">
                 <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                 <div>
                   <span className="font-bold text-[#F2D16B]">Head Office: </span>
@@ -386,15 +386,16 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 md:pl-3">
+              <div className="flex items-start gap-2 md:pl-4">
                 <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                 <div>
                   <span className="font-bold text-[#F2D16B]">
                     Dates Processing Plant:{" "}
                   </span>
                   <span className="text-[#DCE8DE]">
-                    Near Asia’s Largest Dates &amp; Chuhara Market, Rohri -
-                    65170, District Sukkur, Sindh, Pakistan.
+                    Near Asia’s Largest Dates &amp; Chuhara Market,<br />
+                    Rohri - 65170, District Sukkur, Sindh, Pakistan.
+                  
                   </span>
                 </div>
               </div>
@@ -405,21 +406,21 @@ export default function Footer() {
 
       {/* Bottom Legal & Copyright Strip */}
       <div className="relative z-10 border-t border-[#E5C158]/70 bg-[#05290D]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[10.5px] text-[#E6F0E8] sm:flex-row sm:px-6 lg:px-10 lg:pr-36">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[10.5px] text-[#E6F0E8] sm:flex-row sm:px-6 lg:px-8 lg:pr-36">
           <p className="text-left">
             © 2026 Indus Dates – A Brand of JAK Gateway (Pvt.) Ltd. All Rights
             Reserved.
           </p>
 
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-block h-6 w-[1px] bg-white/25" />
+            <span className="hidden h-6 w-[1px] bg-white/25 sm:inline-block" />
             <div className="text-center">
-              <span className="block font-serif italic text-[14px] font-bold text-[#F2D16B]">
+              <span className="block font-serif text-[14px] font-bold italic text-[#F2D16B]">
                 Premium By Nature.
               </span>
               <span className="mx-auto mt-0.5 block h-[2px] w-20 rounded-full bg-gradient-to-r from-transparent via-[#F2D16B] to-transparent" />
             </div>
-            <span className="hidden sm:inline-block h-6 w-[1px] bg-white/25" />
+            <span className="hidden h-6 w-[1px] bg-white/25 sm:inline-block" />
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">

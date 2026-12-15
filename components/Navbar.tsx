@@ -136,84 +136,77 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white shadow-xs border-b border-[#E5DEC9]">
       {/* Top Bar — Clean Mobile & Desktop Layout */}
-      <div className="bg-[#175C23] text-white text-[10px] sm:text-[11px]">
+    <div className="bg-[#0B3D16] border-b border-[#E5C158]/35 text-[#F4B41A] text-[10px] sm:text-[11px]">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-3 py-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2 sm:px-6 sm:py-1.5 lg:px-8">
-          {/* Mobile Row 1 / Desktop Left: Numbers, Fax, Email, Hours */}
+          {/* Mobile Row 1 / Desktop Left: Numbers, Fax, Email */}
           <div className="flex items-center justify-between gap-x-2 sm:justify-start sm:flex-wrap sm:gap-x-2.5 sm:gap-y-1 font-medium overflow-x-auto no-scrollbar">
             <a
               href="tel:+923001276620"
-              className="inline-flex items-center gap-1 whitespace-nowrap hover:text-[#F3C669] transition"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
             >
-              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#A8D96C]" />
+              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
               <span>+92 300 1276620</span>
             </a>
 
-            <span className="text-white/35">|</span>
+            <span className="text-[#F4B41A]/35">|</span>
 
             <a
               href="tel:+15126786123"
-              className="hidden xs:inline-flex sm:inline-flex items-center gap-1 whitespace-nowrap hover:text-[#F3C669] transition"
+              className="hidden xs:inline-flex sm:inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
             >
-              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#A8D96C]" />
+              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
               <span>+1 512 678 6123</span>
             </a>
 
-            <span className="hidden md:inline text-white/35">|</span>
+            <span className="hidden md:inline text-[#F4B41A]/35">|</span>
 
             <a
               href="tel:+17377274774"
               title="US Fax"
-              className="hidden md:inline-flex items-center gap-1 whitespace-nowrap hover:text-[#F3C669] transition"
+              className="hidden md:inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
             >
-              <Printer className="h-3 w-3 shrink-0 text-[#A8D96C]" />
+              <Printer className="h-3 w-3 shrink-0 text-[#F4B41A]" />
               <span>Fax: +1 737 727 4774</span>
             </a>
 
-            <span className="hidden sm:inline text-white/35">|</span>
+            <span className="hidden sm:inline text-[#F4B41A]/35">|</span>
 
             <a
               href="mailto:inquiry@indusdates.com"
-              className="inline-flex items-center gap-1 whitespace-nowrap hover:text-[#F3C669] transition"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
             >
-              <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#A8D96C]" />
+              <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
               <span>inquiry@indusdates.com</span>
             </a>
-
-            {/* <span className="hidden xl:inline text-white/35">|</span> */}
-
-            {/* <span className="hidden xl:inline-flex items-center gap-1 whitespace-nowrap text-white/95">
-              <Clock className="h-3 w-3 shrink-0 text-[#A8D96C]" />
-              <span>Mon – Sat: 9:00 AM – 6:00 PM (PKT)</span>
-            </span> */}
           </div>
 
           {/* Mobile Row 2 / Desktop Right: Social Icons + Language */}
-          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 whitespace-nowrap border-t border-white/10 pt-1 sm:border-t-0 sm:pt-0">
+          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 whitespace-nowrap border-t border-[#F4B41A]/15 pt-1 sm:border-t-0 sm:pt-0">
             <div className="flex items-center gap-1.5">
-              <span className="hidden lg:inline text-[10.5px] text-white/90">
+              <span className="hidden lg:inline text-[10.5px] font-medium text-[#F4B41A]/90">
                 Follow Us:
               </span>
               <SocialIconsBar />
             </div>
 
-            <span className="hidden sm:inline text-white/35">|</span>
+            <span className="hidden sm:inline text-[#F4B41A]/35">|</span>
 
             <div className="relative inline-flex items-center">
-              <Globe className="mr-1 h-2.5 w-2.5 sm:h-3 sm:w-3 text-[#E6A03C]" />
+              <Globe className="mr-1 h-2.5 w-2.5 sm:h-3 sm:w-3 text-[#F4B41A]" />
               <select
                 aria-label="Select Language"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="appearance-none bg-transparent pr-3.5 text-[10px] sm:text-[11px] font-medium text-white focus:outline-none cursor-pointer"
+                className="appearance-none bg-transparent pr-3.5 text-[10px] sm:text-[11px] font-medium text-[#F4B41A] hover:text-[#FFE082] focus:outline-none cursor-pointer"
               >
-                <option value="English" className="text-[#0A2912]">
+                <option value="English" className="bg-[#0B3D16] text-[#F4B41A]">
                   English
                 </option>
-                <option value="Arabic" className="text-[#0A2912]">
+                <option value="Arabic" className="bg-[#0B3D16] text-[#F4B41A]">
                   العربية
                 </option>
               </select>
-              <ChevronDown className="pointer-events-none -ml-3 h-2.5 w-2.5 sm:h-3 sm:w-3 text-white/85" />
+              <ChevronDown className="pointer-events-none -ml-3 h-2.5 w-2.5 sm:h-3 sm:w-3 text-[#F4B41A]" />
             </div>
           </div>
         </div>

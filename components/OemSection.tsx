@@ -154,9 +154,9 @@ export default function PrivateLabelSection() {
             </div>
           </div>
 
-          {/* Right Column: Packaging Lineup Image + 5-Item Trust Strip Directly Below (6 cols) */}
+          {/* Right Column: Packaging Lineup Image + Clean Normal Trust Cards Below (6 cols) */}
           <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="relative w-full h-[270px] sm:h-[330px] lg:h-[355px] overflow-hidden rounded-2xl bg-transparent">
+            <div className="relative w-full h-[265px] sm:h-[320px] lg:h-[345px] overflow-hidden rounded-2xl bg-transparent">
               <Image
                 src={PRIVATE_LABEL_PNG}
                 alt="Your Brand custom private label dates packaging lineup including 10kg cartons, gift boxes, tubs, and pouches"
@@ -167,27 +167,28 @@ export default function PrivateLabelSection() {
               />
             </div>
 
-            {/* Bottom 5 Trust Items Matching Reference */}
-            <div className="mt-3 w-full grid grid-cols-2 sm:grid-cols-5 gap-y-2.5 border-t border-[#EAE4D7] pt-3 sm:divide-x sm:divide-[#DDD5C4]">
+            {/* Bottom 5 Clean & Balanced Trust Cards */}
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
               {trustBarItems.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.line1}
-                    className={`flex items-center justify-start sm:justify-center gap-1.5 px-2 text-left ${
+                    className={`flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-[#FAF7F0] px-2 py-2.5 text-center transition-colors duration-200 hover:border-[#0E4D1B]/45 hover:bg-white ${
                       idx === trustBarItems.length - 1
                         ? "col-span-2 sm:col-span-1"
                         : ""
                     }`}
                   >
                     <Icon
-                      strokeWidth={1.9}
-                      className="h-5 w-5 shrink-0 text-[#0E4D1B]"
+                      strokeWidth={2}
+                      className="h-8 w-7 text-[#0E4D1B]"
                     />
-                    <span className="text-[10.5px] font-extrabold leading-[1.15] text-[#111814]">
-                      {item.line1}
-                      <br />
-                      {item.line2}
+                    <span className="mt-1.5 text-[12.5px] font-extrabold leading-[1.2] text-[#111814]">
+                      {item.line1}{" "}
+                      <span className="block text-[#3E4B42] font-bold">
+                        {item.line2}
+                      </span>
                     </span>
                   </div>
                 );

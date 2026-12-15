@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useCallback, type FormEvent } from "react";
 import Image from "next/image";
 import {
   User,
@@ -21,6 +21,7 @@ import {
   Award,
   Ship,
   ShieldCheck,
+  RefreshCw,
 } from "lucide-react";
 
 const LEFT_DATES_IMAGE = "/mobile-hero.jpeg";
@@ -32,91 +33,108 @@ const leftBadges = [
   { icon: ShieldCheck, line1: "Reliable", line2: "Export Partner" },
 ];
 
+function generateCaptchaCode(): string {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 5; i += 1) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
 export default function ExportQuotationSection() {
   const [fileName, setFileName] = useState<string>("");
+  const [captchaCode, setCaptchaCode] = useState<string>(() =>
+    generateCaptchaCode()
+  );
+  const [captchaInput, setCaptchaInput] = useState<string>("");
+  const [captchaError, setCaptchaError] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
+
+  const refreshCaptcha = useCallback(() => {
+    setCaptchaCode(generateCaptchaCode());
+    setCaptchaInput("");
+    setCaptchaError("");
+  }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (captchaInput.trim().toUpperCase() !== captchaCode) {
+      setCaptchaError("Captcha code match nahi kar raha, dobara try karein.");
+      return;
+    }
+    setCaptchaError("");
     setSubmitted(true);
   };
 
   return (
     <section
       id="quotation"
-      className="relative w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
+      className="relative w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
-          {/* LEFT COLUMN (~38% / 5 cols): Brand Header + Heading + 4 Icons + Bottom Dates Image */}
-          <div className="lg:col-span-5 flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6]">
-            <div className="p-5 sm:p-6 space-y-4 text-left">
-              {/* Top Brand + EXPORT INQUIRY Lockup */}
-              <div className="flex items-center gap-3">
+          {/* LEFT COLUMN (5 cols): Expanded Content & Cards + Bottom Dates Image */}
+          <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] lg:col-span-5">
+            <div className="space-y-5 p-6 text-left sm:p-7">
+              {/* Top Brand (Same Logo Size) + EXPORT INQUIRY Lockup */}
+              <div className="flex items-center gap-3.5">
                 <div className="flex items-center gap-2">
                   <Image
                     src="/logo.png"
                     alt="Indus Dates Logo"
                     width={38}
                     height={38}
-                    className="h-9 w-auto object-contain"
+                    className="h-9 w-auto object-contain sm:h-10"
                   />
-                  {/* <div className="leading-tight">
-                    <p className="text-[14px] sm:text-[15px] font-black tracking-[-0.02em] text-[#0E4D1B]">
-                      INDUS DATES
-                    </p>
-                    <p className="text-[9.5px] font-bold text-[#8F3D19]">
-                      Premium by Nature
-                    </p>
-                  </div> */}
                 </div>
 
-                <span className="h-8 w-[1.5px] bg-[#D8D0BE]" />
+                <span className="h-9 w-[1.5px] bg-[#D8D0BE]" />
 
                 <div className="flex items-center gap-2 text-[#111814]">
-                  <Globe strokeWidth={1.8} className="h-6 w-6 text-[#0E4D1B]" />
-                  <div className="text-[11px] font-extrabold leading-[1.15] tracking-[0.04em] uppercase">
+                  <Globe strokeWidth={1.9} className="h-6 w-6 text-[#0E4D1B]" />
+                  <div className="text-[11.5px] font-extrabold uppercase leading-[1.2] tracking-[0.05em]">
                     <span className="block">EXPORT</span>
                     <span className="block">INQUIRY</span>
                   </div>
                 </div>
               </div>
 
-              {/* Eyebrow + Two-Tone Main Heading */}
-              <div className="pt-1">
+              {/* Eyebrow + Bigger Two-Tone Main Heading + Fuller Copy */}
+              <div className="pt-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-[2.5px] w-6 rounded-full bg-[#B91C1C]" />
-                  <span className="text-[11px] font-extrabold tracking-[0.14em] text-[#991B1B] uppercase">
+                  <span className="h-[3px] w-7 rounded-full bg-[#B91C1C]" />
+                  <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#991B1B]">
                     REQUEST A QUOTE
                   </span>
                 </div>
 
-                <h2 className="mt-1.5 font-sans text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] leading-[1.1]">
+                <h2 className="mt-2 font-sans text-[32px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[38px]">
                   <span className="block text-[#0E4D1B]">Request Your</span>
                   <span className="block text-[#8F1E1C]">Export Quotation</span>
                 </h2>
 
-                <p className="mt-2.5 text-[12.5px] sm:text-[13.5px] font-medium leading-[1.55] text-[#1F2923]">
+                <p className="mt-3 text-[13.5px] font-medium leading-[1.62] text-[#1F2923] sm:text-[14.5px]">
                   Fill in the form and our export team will get back to you
-                  with the best offer, product details and shipping options for
-                  your requirement.
+                  with competitive pricing, grade specifications, packaging
+                  options, and shipping schedules tailored to your market.
                 </p>
               </div>
 
-              {/* 4 Trust Icons Row */}
-              <div className="grid grid-cols-4 gap-2 pt-1">
+              {/* 4 Bigger Trust Cards Filling Left Space */}
+              <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
                 {leftBadges.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.line1 + item.line2}
-                      className="flex flex-col items-center text-center"
+                      className="flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-white/90 px-2 py-3.5 text-center shadow-2xs"
                     >
                       <Icon
-                        strokeWidth={1.9}
+                        strokeWidth={1.95}
                         className="h-6 w-6 text-[#0E4D1B]"
                       />
-                      <span className="mt-1.5 text-[10px] sm:text-[10.5px] font-extrabold leading-[1.2] text-[#111814]">
+                      <span className="mt-2 text-[11px] font-extrabold leading-[1.25] text-[#111814]">
                         {item.line1}
                         <br />
                         {item.line2}
@@ -128,7 +146,7 @@ export default function ExportQuotationSection() {
             </div>
 
             {/* Bottom Dates Bowl & Palm Grove Visual */}
-            <div className="relative h-48 sm:h-56 lg:h-60 w-full mt-auto overflow-hidden">
+            <div className="relative mt-auto h-48 w-full overflow-hidden sm:h-52 lg:h-56">
               <Image
                 src={LEFT_DATES_IMAGE}
                 alt="Premium Pakistani Aseel Dates in wooden bowl"
@@ -143,22 +161,22 @@ export default function ExportQuotationSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (~62% / 7 cols): Labeled Export Quotation Form Card */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#E5DEC9] bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(16,42,23,0.05)] flex flex-col justify-between text-left">
+          {/* RIGHT COLUMN (7 cols): Labeled Export Quotation Form Card */}
+          <div className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-5 text-left shadow-[0_8px_24px_rgba(16,42,23,0.05)] sm:p-6 lg:col-span-7">
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {/* Row 1: Full Name & Company Name */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                     Full Name <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <input
                       type="text"
                       required
                       placeholder="Enter your full name"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -168,29 +186,29 @@ export default function ExportQuotationSection() {
                     Company Name <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <Building2 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Building2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <input
                       type="text"
                       required
                       placeholder="Enter your company name"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Row 2: Country & Email Address */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                     Country <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <Globe className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Globe className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-8 py-2 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select your country
@@ -211,29 +229,29 @@ export default function ExportQuotationSection() {
                     Email Address <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <input
                       type="email"
                       required
                       placeholder="Enter your email address"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Row 3: Product of Interest & Estimated Quantity */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                     Product of Interest <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <Package className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Package className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-8 py-2 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select product
@@ -264,29 +282,29 @@ export default function ExportQuotationSection() {
                     Estimated Quantity <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <Scale className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Scale className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <input
                       type="text"
                       required
                       placeholder="e.g. 1 MT, 5 MT, 20 MT, 1 Container"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Row 4: Preferred Port / Destination & Preferred Incoterm */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                     Preferred Port / Destination
                   </label>
                   <div className="relative">
-                    <Anchor className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Anchor className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <input
                       type="text"
                       placeholder="e.g. Karachi, Jeddah, Dubai, Hamburg"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -296,11 +314,11 @@ export default function ExportQuotationSection() {
                     Preferred Incoterm <span className="text-[#B91C1C]">*</span>
                   </label>
                   <div className="relative">
-                    <FileText className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <FileText className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-8 py-2 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select Incoterm (e.g. FOB, CIF, CNF)
@@ -317,16 +335,16 @@ export default function ExportQuotationSection() {
               </div>
 
               {/* Row 5: Packaging Requirements & Payment Terms */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                     Packaging Requirements
                   </label>
                   <div className="relative">
-                    <Box className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <Box className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-8 py-2 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select packaging
@@ -353,10 +371,10 @@ export default function ExportQuotationSection() {
                     Payment Terms
                   </label>
                   <div className="relative">
-                    <CreditCard className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B5850]" />
+                    <CreditCard className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-8 py-2 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select payment term
@@ -380,7 +398,7 @@ export default function ExportQuotationSection() {
                   <textarea
                     rows={2}
                     placeholder="Type your message or any specific requirements (e.g. grade, pitted/un-pitted, private label, etc.)"
-                    className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] pl-9 pr-3 py-2 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none resize-none"
+                    className="w-full resize-none rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -411,34 +429,76 @@ export default function ExportQuotationSection() {
                 </label>
               </div>
 
-              {/* Bottom Submit Button + Security Note Row */}
-              <div className="pt-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <button
-                  type="submit"
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#C81D1A] to-[#991513] px-6 py-2.5 text-[12px] font-extrabold tracking-[0.04em] text-white uppercase shadow-xs transition hover:brightness-105 cursor-pointer sm:min-w-[235px]"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>SUBMIT INQUIRY</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
-
-                {submitted ? (
-                  <p className="text-[11px] font-bold text-[#0E4D1B]">
-                    Thank you! Our export team will respond shortly.
-                  </p>
-                ) : (
-                  <div className="flex items-center gap-2 text-left text-[10.5px] leading-[1.35] text-[#2B352E]">
-                    <Lock
-                      strokeWidth={2}
-                      className="h-4 w-4 shrink-0 text-[#111814]"
-                    />
-                    <span>
-                      Your information is 100% secure
-                      <br />
-                      and will only be used for business communication.
-                    </span>
+              {/* Captcha + Submit Button + Security Note */}
+              <div className="space-y-2.5 pt-1">
+                <div className="flex flex-col gap-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F0] p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      aria-label="Captcha code"
+                      className="select-none rounded-lg border border-[#0E4D1B]/25 bg-white px-3.5 py-1.5 font-mono text-[14px] font-extrabold tracking-[0.25em] text-[#0E4D1B] shadow-2xs"
+                    >
+                      {captchaCode}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={refreshCaptcha}
+                      aria-label="Refresh captcha"
+                      title="Refresh Captcha"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCD4C3] bg-white text-[#111814] transition hover:border-[#0E4D1B] hover:text-[#0E4D1B] cursor-pointer"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                    </button>
                   </div>
+
+                  <div className="flex-1 sm:max-w-[240px]">
+                    <input
+                      type="text"
+                      required
+                      value={captchaInput}
+                      onChange={(e) => {
+                        setCaptchaInput(e.target.value);
+                        if (captchaError) setCaptchaError("");
+                      }}
+                      placeholder="Enter captcha code *"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#111814] placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                {captchaError && (
+                  <p className="text-[11px] font-bold text-[#B91C1C]">
+                    {captchaError}
+                  </p>
                 )}
+
+                <div className="flex flex-col gap-3 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#C81D1A] to-[#991513] px-6 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.04em] text-white shadow-xs transition hover:brightness-105 cursor-pointer sm:min-w-[235px]"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    <span>SUBMIT INQUIRY</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </button>
+
+                  {submitted ? (
+                    <p className="text-[11px] font-bold text-[#0E4D1B]">
+                      Thank you! Our export team will respond shortly.
+                    </p>
+                  ) : (
+                    <div className="flex items-center gap-2 text-left text-[10.5px] leading-[1.35] text-[#2B352E]">
+                      <Lock
+                        strokeWidth={2}
+                        className="h-4 w-4 shrink-0 text-[#111814]"
+                      />
+                      <span>
+                        Your information is 100% secure
+                        <br />
+                        and will only be used for business communication.
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             </form>
           </div>
