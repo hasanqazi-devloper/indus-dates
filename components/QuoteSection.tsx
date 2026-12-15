@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, type FormEvent } from "react";
+import { useState, useCallback, useEffect, type FormEvent } from "react";
 import Image from "next/image";
 import {
   User,
@@ -44,9 +44,7 @@ function generateCaptchaCode(): string {
 
 export default function ExportQuotationSection() {
   const [fileName, setFileName] = useState<string>("");
-  const [captchaCode, setCaptchaCode] = useState<string>(() =>
-    generateCaptchaCode()
-  );
+  const [captchaCode, setCaptchaCode] = useState<string>("A7K9M");
   const [captchaInput, setCaptchaInput] = useState<string>("");
   const [captchaError, setCaptchaError] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
@@ -55,6 +53,10 @@ export default function ExportQuotationSection() {
     setCaptchaCode(generateCaptchaCode());
     setCaptchaInput("");
     setCaptchaError("");
+  }, []);
+
+  useEffect(() => {
+    setCaptchaCode(generateCaptchaCode());
   }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -74,10 +76,9 @@ export default function ExportQuotationSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
-          {/* LEFT COLUMN (5 cols): Expanded Content & Cards + Bottom Dates Image */}
+          {/* LEFT COLUMN (5 cols) */}
           <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] lg:col-span-5">
             <div className="space-y-5 p-6 text-left sm:p-7">
-              {/* Top Brand (Same Logo Size) + EXPORT INQUIRY Lockup */}
               <div className="flex items-center gap-3.5">
                 <div className="flex items-center gap-2">
                   <Image
@@ -100,7 +101,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Eyebrow + Bigger Two-Tone Main Heading + Fuller Copy */}
               <div className="pt-0.5">
                 <div className="flex items-center gap-2">
                   <span className="h-[3px] w-7 rounded-full bg-[#B91C1C]" />
@@ -121,7 +121,6 @@ export default function ExportQuotationSection() {
                 </p>
               </div>
 
-              {/* 4 Bigger Trust Cards Filling Left Space */}
               <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
                 {leftBadges.map((item) => {
                   const Icon = item.icon;
@@ -145,7 +144,6 @@ export default function ExportQuotationSection() {
               </div>
             </div>
 
-            {/* Bottom Dates Bowl & Palm Grove Visual */}
             <div className="relative mt-auto h-48 w-full overflow-hidden sm:h-52 lg:h-56">
               <Image
                 src={LEFT_DATES_IMAGE}
@@ -161,10 +159,9 @@ export default function ExportQuotationSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (7 cols): Labeled Export Quotation Form Card */}
+          {/* RIGHT COLUMN (7 cols) */}
           <div className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-5 text-left shadow-[0_8px_24px_rgba(16,42,23,0.05)] sm:p-6 lg:col-span-7">
             <form onSubmit={handleSubmit} className="space-y-3.5">
-              {/* Row 1: Full Name & Company Name */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
@@ -197,7 +194,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Row 2: Country & Email Address */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
@@ -240,7 +236,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Row 3: Product of Interest & Estimated Quantity */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
@@ -293,7 +288,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Row 4: Preferred Port / Destination & Preferred Incoterm */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
@@ -334,7 +328,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Row 5: Packaging Requirements & Payment Terms */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
@@ -388,7 +381,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Message / Special Requirements */}
               <div>
                 <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                   Message / Special Requirements
@@ -403,7 +395,6 @@ export default function ExportQuotationSection() {
                 </div>
               </div>
 
-              {/* Upload File (Optional) */}
               <div>
                 <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                   Upload File (Optional)
@@ -429,7 +420,6 @@ export default function ExportQuotationSection() {
                 </label>
               </div>
 
-              {/* Captcha + Submit Button + Security Note */}
               <div className="space-y-2.5 pt-1">
                 <div className="flex flex-col gap-2.5 rounded-xl border border-[#E5DEC9] bg-[#FAF7F0] p-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2.5">

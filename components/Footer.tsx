@@ -31,7 +31,7 @@ const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Our Story", href: "/about#story" },
   { label: "Why Indus Dates?", href: "/about#why-us" },
-  { label: "JAK Gateway (Pvt.) Ltd.", href: "/about#company" },
+  { label: "JAK Gateway (Pvt) Ltd.", href: "/about#company" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -408,7 +408,7 @@ export default function Footer() {
       <div className="relative z-10 border-t border-[#E5C158]/70 bg-[#05290D]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[10.5px] text-[#E6F0E8] sm:flex-row sm:px-6 lg:px-8 lg:pr-36">
           <p className="text-left">
-            © 2026 Indus Dates – A Brand of JAK Gateway (Pvt.) Ltd. All Rights
+            © 2026 Indus Dates – A Brand of JAK Gateway (Pvt) Ltd. All Rights
             Reserved.
           </p>
 

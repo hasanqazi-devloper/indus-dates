@@ -2,50 +2,92 @@
 
 import Image from "next/image";
 
-const registeredBodies = [
+const DEPARTMENT_FOLDER = "/deparmental";
+
+interface RegisteredBodyItem {
+  id: string;
+  name: string;
+  fileName: string;
+  alt: string;
+  imgClass: string;
+}
+
+const registeredBodies: RegisteredBodyItem[] = [
   {
     id: "secp",
     name: "SECP",
-    src: "/secp.png",
+    fileName: "1.SECP.png",
     alt: "SECP - Securities and Exchange Commission of Pakistan",
-    sizeClass: "h-20 sm:h-24 md:h-[96px] w-auto max-w-[165px]",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "fbr",
     name: "FBR PAKISTAN",
-    src: "/fbr.png",
+    fileName: "2.FBR.png",
     alt: "FBR - Federal Board of Revenue Pakistan",
-    sizeClass: "h-14 sm:h-16 md:h-[68px] w-auto max-w-[185px]",
-  },
-  {
-    id: "ipo",
-    name: "IPO PAKISTAN",
-    src: "/ipo.png",
-    alt: "IPO Pakistan - Intellectual Property Organization",
-    sizeClass: "h-18 sm:h-22 md:h-[88px] w-auto max-w-[230px]",
+    imgClass: "h-[116px] w-auto max-w-[96%] scale-135",
   },
   {
     id: "kcci",
     name: "KCCI",
-    src: "/kcci.png",
+    fileName: "3.KCCI.png",
     alt: "KCCI - Karachi Chamber of Commerce and Industry",
-    sizeClass: "h-20 sm:h-24 md:h-[96px] w-auto max-w-[165px]",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "psw",
     name: "PSW PAKISTAN SINGLE WINDOW",
-    src: "/psw.png",
+    fileName: "4.PSW.png",
     alt: "PSW - Pakistan Single Window",
-    sizeClass: "h-18 sm:h-22 md:h-[88px] w-auto max-w-[235px]",
+    imgClass: "h-[118px] w-auto max-w-[94%] scale-115",
+  },
+  {
+    id: "ipo",
+    name: "IPO PAKISTAN",
+    fileName: "5.IPO.png",
+    alt: "IPO Pakistan - Intellectual Property Organization",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
+  },
+  {
+    id: "pakistan-customs",
+    name: "PAKISTAN CUSTOMS",
+    fileName: "6.PAKISTAN CUSTOMS.png",
+    alt: "Pakistan Customs",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "weboc",
     name: "WeBOC",
-    src: "/weboc.png",
+    fileName: "7.WeBOC.png",
     alt: "WeBOC - Web Based One Customs",
-    sizeClass: "h-13 sm:h-15 md:h-[64px] w-auto max-w-[195px]",
+    imgClass: "h-[116px] w-auto max-w-[96%] scale-135",
+  },
+  {
+    id: "smeda",
+    name: "SMEDA",
+    fileName: "8.SMEDA.png",
+    alt: "SMEDA - Small and Medium Enterprises Development Authority",
+    imgClass: "h-[118px] w-auto max-w-[94%] scale-125",
+  },
+  {
+    id: "tdap",
+    name: "TDAP",
+    fileName: "9.TDAP.png",
+    alt: "TDAP - Trade Development Authority of Pakistan",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
+  },
+  {
+    id: "fpcci",
+    name: "FPCCI",
+    fileName: "10.FPCCI.png",
+    alt: "FPCCI - Federation of Pakistan Chambers of Commerce and Industry",
+    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
 ];
+
+function getDepartmentImageSrc(fileName: string): string {
+  return `${DEPARTMENT_FOLDER}/${encodeURIComponent(fileName)}`;
+}
 
 export default function RegisteredCompliant() {
   return (
@@ -56,8 +98,7 @@ export default function RegisteredCompliant() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Left Brand Lockup | Vertical Divider | Right Registered & Compliant */}
         <div className="flex flex-col items-center justify-between gap-6 border-b border-[#EAE4D7] pb-7 md:flex-row">
-          {/* Left: Original Clean Logo + Equal-Width Badge Directly Below */}
-          <div className="flex w-fit shrink-0 flex-col items-center gap-1.5 md:items-start md:pr-8 md:border-r md:border-[#DDD5C4]">
+          <div className="flex w-fit shrink-0 flex-col items-center gap-1.5 md:items-start md:border-r md:border-[#DDD5C4] md:pr-8">
             <Image
               src="/logo.png"
               alt="Indus Dates Logo"
@@ -71,7 +112,6 @@ export default function RegisteredCompliant() {
             </div>
           </div>
 
-          {/* Right: Heading & Compliance Description */}
           <div className="flex-1 text-center md:pl-2 md:text-left">
             <div className="flex items-center justify-center gap-2.5 md:justify-start">
               <span className="h-[3px] w-6 rounded-full bg-[#D9A136]" />
@@ -93,20 +133,24 @@ export default function RegisteredCompliant() {
           </div>
         </div>
 
-        {/* Bottom Row: 6 Regulatory & Trade Logos with Vertical Dividers */}
-        <div className="mt-6 grid grid-cols-2 items-center gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[#DDD5C4]">
+        {/* Bottom Grid: Full-Height Logos Filling Cards (5x2 on Desktop) */}
+        <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {registeredBodies.map((item) => (
             <div
               key={item.id}
-              className="group flex h-24 items-center justify-center bg-transparent px-3 sm:h-28 sm:px-4"
+              className="group flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white px-2 pt-2 pb-2.5 shadow-[0_2px_10px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]/35 hover:shadow-[0_8px_20px_rgba(14,77,27,0.08)]"
             >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={240}
-                height={105}
-                className={`${item.sizeClass} bg-transparent object-contain transition-transform duration-200 group-hover:scale-105`}
-              />
+              <div className="flex h-[122px] w-full items-center justify-center overflow-hidden">
+                <img
+                  src={getDepartmentImageSrc(item.fileName)}
+                  alt={item.alt}
+                  className={`${item.imgClass} object-contain transition-transform duration-200 group-hover:scale-110`}
+                />
+              </div>
+
+              <span className="mt-1.5 w-full border-t border-[#F0ECE1] pt-1.5 text-center text-[10.5px] font-extrabold leading-tight tracking-wide text-[#1F2923]">
+                {item.name}
+              </span>
             </div>
           ))}
         </div>

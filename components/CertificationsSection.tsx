@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,71 +11,137 @@ import {
   Handshake,
 } from "lucide-react";
 
-const certifications = [
-  {
-    id: "haccp",
-    src: "/haccp.png",
-    fallbackText: "HACCP",
-    badge: "HACCP",
-    title: "Food Safety Management System",
-  },
-  {
-    id: "iso22000",
-    src: "/iso.png",
-    fallbackText: "ISO 22000",
-    badge: "ISO 22000",
-    title: "Food Safety Management System",
-  },
+const CERTIFICATION_FOLDER = "/certification";
+
+interface CertificationItem {
+  id: string;
+  order: number;
+  fileName: string;
+  badge: string;
+  title: string;
+  darkBg?: boolean;
+  imgClass?: string;
+}
+
+const certifications: CertificationItem[] = [
   {
     id: "halal",
-    src: "/halal.png",
-    fallbackText: "HALAL",
-    badge: "HALAL",
+    order: 1,
+    fileName: "1.HALAL.png",
+    badge: "1.HALAL",
     title: "Halal Certified Processing & Handling",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "kosher",
-    src: "/k.png",
-    fallbackText: "KOSHER",
-    badge: "KOSHER",
+    order: 2,
+    fileName: "2.KOSHER.png",
+    badge: "2.KOSHER",
     title: "Kosher Certified for Global Markets",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
-    id: "fda",
-    src: "/fda.png",
-    fallbackText: "FDA",
-    badge: "FDA",
-    title: "U.S. FDA Food Facility Registered",
+    id: "iso22000",
+    order: 3,
+    fileName: "3.ISO 22000.png",
+    badge: "3.ISO 22000",
+    title: "Food Safety Management System",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
-    id: "gmp",
-    src: "/gmp.png",
-    fallbackText: "GMP",
-    badge: "GMP",
-    title: "Good Manufacturing Practice",
+    id: "haccp",
+    order: 4,
+    fileName: "4.HACCP.png",
+    badge: "4.HACCP",
+    title: "Hazard Analysis & Critical Control Points",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "brcgs",
-    src: "/brgs.png",
-    fallbackText: "BRCGS",
-    badge: "BRC GLOBAL STANDARD",
+    order: 5,
+    fileName: "5.BRCGS.png",
+    badge: "5.BRCGS",
     title: "BRC Global Standard for Food Safety",
+    imgClass: "h-[98px] sm:h-[106px] w-auto max-w-[96%] scale-115",
   },
   {
-    id: "usda",
-    src: "/usda.png",
-    fallbackText: "USDA ORGANIC",
-    badge: "USDA ORGANIC",
-    title: "Certified Organic (USDA)",
+    id: "fda",
+    order: 6,
+    fileName: "6.FDA.png",
+    badge: "6.FDA",
+    title: "U.S. FDA Food Facility Registered",
+    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-120",
+  },
+  {
+    id: "ocs",
+    order: 7,
+    fileName: "7.ORGANIC CONTENT STANDARD.png",
+    badge: "7.ORGANIC CONTENT STANDARD",
+    title: "Verified Organic Content Standard",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
+  },
+  {
+    id: "phytosanitary",
+    order: 8,
+    fileName: "8.PHYTOSANITARY CERTIFICATE.png",
+    badge: "8.PHYTOSANITARY CERTIFICATE",
+    title: "Export Phytosanitary Compliance",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
+  },
+  {
+    id: "plant-protection",
+    order: 9,
+    fileName: "9.DEPARTMENT OF PLANT PROTECTION.png",
+    badge: "9.DEPARTMENT OF PLANT PROTECTION",
+    title: "Department of Plant Protection Approved",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
+  },
+  {
+    id: "gmp",
+    order: 10,
+    fileName: "10.GOOD MANUFACTURING PRACTICE.png",
+    badge: "10.GOOD MANUFACTURING PRACTICE",
+    title: "Good Manufacturing Practice",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "fssc22000",
-    src: "/FSSC.png",
-    fallbackText: "FSSC 22000",
-    badge: "FSSC 22000",
+    order: 11,
+    fileName: "11.FSSC 22000.png",
+    badge: "11.FSSC 22000",
     title: "Food Safety System Certification",
+    imgClass: "h-[98px] sm:h-[106px] w-auto max-w-[96%] scale-115",
+  },
+  {
+    id: "pcsir",
+    order: 12,
+    fileName: "12.PCSIR.png",
+    badge: "12.PCSIR",
+    title: "Pakistan Council of Scientific & Industrial Research",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
+  },
+  {
+    id: "nmip",
+    order: 13,
+    fileName: "13.NMIP.png",
+    badge: "13.NMIP",
+    title: "National Metrology Institute of Pakistan",
+    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
+  },
+  {
+    id: "sgs",
+    order: 14,
+    fileName: "14.SGS.png",
+    badge: "14.SGS",
+    title: "SGS Global Inspection & Quality Assurance",
+    darkBg: true,
+    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-120",
   },
 ];
+
+function getCertificationImageSrc(fileName: string): string {
+  return `${CERTIFICATION_FOLDER}/${encodeURIComponent(fileName)}`;
+}
 
 const trustIndicators = [
   { icon: ShieldCheck, line1: "Food Safety", line2: "Assured" },
@@ -86,12 +152,13 @@ const trustIndicators = [
 ];
 
 export default function CertificationsSection() {
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
   const sliderItems = [...certifications, ...certifications];
 
   return (
     <section
       id="certifications"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-9 sm:py-12 font-sans"
+      className="w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-12 font-sans"
     >
       <style jsx>{`
         @keyframes certSliderScroll {
@@ -105,7 +172,7 @@ export default function CertificationsSection() {
         .cert-slider-track {
           display: flex;
           width: max-content;
-          animation: certSliderScroll 32s linear infinite;
+          animation: certSliderScroll 38s linear infinite;
         }
         .cert-slider-wrap:hover .cert-slider-track {
           animation-play-state: paused;
@@ -113,7 +180,7 @@ export default function CertificationsSection() {
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Header Matching Reference */}
+        {/* Centered Header */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
@@ -135,35 +202,55 @@ export default function CertificationsSection() {
           </p>
         </div>
 
-        {/* Continuous Cards Slider with Larger Logos Filling Card Space */}
+        {/* Continuous Cards Slider */}
         <div className="cert-slider-wrap relative mt-7 w-full overflow-hidden py-1">
           <div className="cert-slider-track items-stretch gap-3.5">
-            {sliderItems.map((item, idx) => (
-              <div
-                key={`${item.id}-${idx}`}
-                className="flex w-[176px] sm:w-[192px] shrink-0 flex-col items-center justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 py-3 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
-              >
-                <div className="flex h-24 sm:h-28 w-full items-center justify-center overflow-hidden">
-                  <Image
-                    src={item.src}
-                    alt={item.badge}
-                    width={168}
-                    height={112}
-                    className="h-22 sm:h-26 w-full scale-110 object-contain transition-transform duration-200 hover:scale-115"
-                  />
-                </div>
+            {sliderItems.map((item, idx) => {
+              const src = getCertificationImageSrc(item.fileName);
+              const key = `${item.id}-${idx}`;
+              const hasError = !!failedSrcs[key];
 
-                <div className="mt-1.5 w-full">
-                  <span className="inline-block rounded-full bg-[#0E4D1B] px-3 py-1 text-[9.5px] font-extrabold tracking-[0.04em] text-white uppercase">
-                    {item.badge}
-                  </span>
-                </div>
+              return (
+                <div
+                  key={key}
+                  className="flex w-[184px] sm:w-[202px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 pt-2.5 pb-3.5 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
+                >
+                  <div
+                    className={`flex h-[108px] sm:h-[116px] w-full items-center justify-center overflow-hidden rounded-xl ${
+                      item.darkBg ? "bg-[#09120B] px-2 py-1" : "bg-transparent"
+                    }`}
+                  >
+                    {!hasError ? (
+                      <img
+                        src={src}
+                        alt={`${item.badge} - ${item.title}`}
+                        onError={() =>
+                          setFailedSrcs((prev) => ({ ...prev, [key]: true }))
+                        }
+                        className={`${
+                          item.imgClass ||
+                          "h-[104px] sm:h-[112px] w-auto max-w-[94%]"
+                        } object-contain transition-transform duration-200 hover:scale-105`}
+                      />
+                    ) : (
+                      <span className="px-1 text-[9px] font-bold text-[#8F3D19] break-all">
+                        Missing: {item.fileName}
+                      </span>
+                    )}
+                  </div>
 
-                <p className="mt-1.5 text-[11px] font-semibold leading-[1.32] text-[#222B25]">
-                  {item.title}
-                </p>
-              </div>
-            ))}
+                  <div className="mt-2 w-full">
+                    <span className="inline-block max-w-full truncate rounded-full bg-[#0E4D1B] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.04em] text-white uppercase">
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 text-[11px] font-semibold leading-[1.35] text-[#222B25]">
+                    {item.title}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
