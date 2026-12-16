@@ -212,7 +212,7 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "05.Featured Product Yellow Dry Dates Indus Dates",
+    fileBase: "06.Featured Product Brown Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
   {
@@ -238,7 +238,7 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "06.Featured Product Brown Dry Dates Indus Dates",
+    fileBase: "05.Featured Product Yellow Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
 ];
