@@ -11,11 +11,11 @@ import {
   Globe,
   type LucideIcon,
 } from "lucide-react";
-import { US, AE, JP, SA, GB, CA, MY } from "country-flag-icons/react/3x2";
+import { US, AE, JP, SA, GB, CA, MY, DE } from "country-flag-icons/react/3x2";
 
 const TESTIMONIALS_FOLDER = "/testimonials";
 
-type FlagCode = "US" | "AE" | "JP" | "EU" | "SA" | "GB" | "CA" | "MY";
+type FlagCode = "US" | "AE" | "JP" | "EU" | "SA" | "GB" | "CA" | "MY" | "DE";
 
 interface TestimonialItem {
   id: string;
@@ -33,16 +33,17 @@ function getTestimonialImageSrc(fileName: string): string {
 }
 
 const testimonials: TestimonialItem[] = [
-  // {
-  //   id: "jose",
-  //   name: "Jose Martinez",
-  //   company: "American Food Solutions LLC",
-  //   country: "USA",
-  //   flagCode: "US",
-  //   photoFile: "Jose Martinez.jpg",
-  //   quote:
-  //     "Excellent quality Aseel dates with consistent size and taste. The team is professional and delivers on time.",
-  // },
+  {
+    id: "mark-masten",
+    name: "Mark Masten",
+    company: "Desert Valley Dates",
+    country: "USA",
+    flagCode: "US",
+    photoFile: "Mark Masten.jpeg",
+    fallbackPhotoFile: "Mark Masten.jpeg",
+    quote:
+      "Excellent quality Aseel dates with consistent size and taste. The team is professional and delivers on time.",
+  },
   {
     id: "khalid",
     name: "Khalid Al Mansoori",
@@ -59,7 +60,7 @@ const testimonials: TestimonialItem[] = [
     company: "Tanaka Foods Co., Ltd.",
     country: "Japan",
     flagCode: "JP",
-    photoFile: "Hiroshi Tanaka.jpeg",
+    photoFile: "Hriosha Tanaka.jpeg",
     fallbackPhotoFile: "Hriosha Tanaka.jpeg",
     quote:
       "High quality dates with great shelf life and packaging. Indus Dates is a reliable and long-term supplier for our company.",
@@ -68,8 +69,8 @@ const testimonials: TestimonialItem[] = [
     id: "thomas",
     name: "Thomas Becker",
     company: "Euro Food Import GmbH",
-    country: "Europe",
-    flagCode: "EU",
+    country: "Germany",
+    flagCode: "DE",
     photoFile: "Thomas Becker.jpeg",
     quote:
       "The dates quality is exceptional and meets our European food safety standards. A very dependable export partner from Pakistan.",
@@ -179,6 +180,13 @@ function CountryFlagBadge({
         return (
           <MY
             title="Malaysia"
+            className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
+          />
+        );
+      case "DE":
+        return (
+          <DE
+            title="Germany"
             className="h-3.5 w-5 rounded-[2px] object-cover shadow-2xs"
           />
         );

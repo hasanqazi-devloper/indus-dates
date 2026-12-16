@@ -122,91 +122,89 @@ export default function Navbar() {
   };
 
   const navLinkClass = (href: string) =>
-    `group relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 transition-colors ${
-      isActive(href)
-        ? "text-[#7A3B12] font-bold"
-        : "text-[#1A241E] hover:text-[#7A3B12]"
+    `group relative inline-flex items-center gap-1 whitespace-nowrap py-1.5 transition-colors ${isActive(href)
+      ? "text-[#7A3B12] font-bold"
+      : "text-[#1A241E] hover:text-[#7A3B12]"
     }`;
 
   const underlineClass = (href: string) =>
-    `absolute bottom-0 left-0 h-[2px] bg-[#7A3B12] transition-all duration-200 ${
-      isActive(href) ? "w-full" : "w-0 group-hover:w-full"
+    `absolute bottom-0 left-0 h-[2px] bg-[#7A3B12] transition-all duration-200 ${isActive(href) ? "w-full" : "w-0 group-hover:w-full"
     }`;
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white shadow-xs border-b border-[#E5DEC9]">
       {/* Top Bar — Clean Mobile & Desktop Layout */}
-    <div className="bg-[#0B3D16] border-b border-[#E5C158]/35 text-[#F4B41A] text-[10px] sm:text-[11px]">
+      <div className="bg-[#0B3D16] border-b border-[#E5C158]/35 text-white text-[10px] sm:text-[11px]">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-3 py-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2 sm:px-6 sm:py-1.5 lg:px-8">
           {/* Mobile Row 1 / Desktop Left: Numbers, Fax, Email */}
           <div className="flex items-center justify-between gap-x-2 sm:justify-start sm:flex-wrap sm:gap-x-2.5 sm:gap-y-1 font-medium overflow-x-auto no-scrollbar">
             <a
               href="tel:+923001276620"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-white hover:text-[#F4B41A] transition"
             >
-              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
+              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-white" />
               <span>+92 300 1276620</span>
             </a>
 
-            <span className="text-[#F4B41A]/35">|</span>
+            <span className="text-white/35">|</span>
 
             <a
               href="tel:+15126786123"
-              className="hidden xs:inline-flex sm:inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
+              className="hidden xs:inline-flex sm:inline-flex items-center gap-1 whitespace-nowrap text-white hover:text-[#F4B41A] transition"
             >
-              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
+              <Phone className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-white" />
               <span>+1 512 678 6123</span>
             </a>
 
-            <span className="hidden md:inline text-[#F4B41A]/35">|</span>
+            <span className="hidden md:inline text-white/35">|</span>
 
             <a
               href="tel:+17377274774"
               title="US Fax"
-              className="hidden md:inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
+              className="hidden md:inline-flex items-center gap-1 whitespace-nowrap text-white hover:text-[#F4B41A] transition"
             >
-              <Printer className="h-3 w-3 shrink-0 text-[#F4B41A]" />
+              <Printer className="h-3 w-3 shrink-0 text-white" />
               <span>Fax: +1 737 727 4774</span>
             </a>
 
-            <span className="hidden sm:inline text-[#F4B41A]/35">|</span>
+            <span className="hidden sm:inline text-white/35">|</span>
 
             <a
               href="mailto:inquiry@indusdates.com"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[#F4B41A] hover:text-[#FFE082] transition"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-white hover:text-[#F4B41A] transition"
             >
-              <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
+              <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-white" />
               <span>inquiry@indusdates.com</span>
             </a>
           </div>
 
           {/* Mobile Row 2 / Desktop Right: Social Icons + Language */}
-          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 whitespace-nowrap border-t border-[#F4B41A]/15 pt-1 sm:border-t-0 sm:pt-0">
+          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 whitespace-nowrap border-t border-white/15 pt-1 sm:border-t-0 sm:pt-0">
             <div className="flex items-center gap-1.5">
-              <span className="hidden lg:inline text-[10.5px] font-medium text-[#F4B41A]/90">
+              <span className="hidden lg:inline text-[10.5px] font-medium text-white/90">
                 Follow Us:
               </span>
               <SocialIconsBar />
             </div>
 
-            <span className="hidden sm:inline text-[#F4B41A]/35">|</span>
+            <span className="hidden sm:inline text-white/35">|</span>
 
             <div className="relative inline-flex items-center">
-              <Globe className="mr-1 h-2.5 w-2.5 sm:h-3 sm:w-3 text-[#F4B41A]" />
+              <Globe className="mr-1 h-2.5 w-2.5 sm:h-3 sm:w-3 text-white" />
               <select
                 aria-label="Select Language"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="appearance-none bg-transparent pr-3.5 text-[10px] sm:text-[11px] font-medium text-[#F4B41A] hover:text-[#FFE082] focus:outline-none cursor-pointer"
+                className="appearance-none bg-transparent pr-3.5 text-[10px] sm:text-[11px] font-medium text-white hover:text-[#F4B41A] focus:outline-none cursor-pointer"
               >
-                <option value="English" className="bg-[#0B3D16] text-[#F4B41A]">
+                <option value="English" className="bg-[#0B3D16] text-white">
                   English
                 </option>
-                <option value="Arabic" className="bg-[#0B3D16] text-[#F4B41A]">
+                <option value="Arabic" className="bg-[#0B3D16] text-white">
                   العربية
                 </option>
               </select>
-              <ChevronDown className="pointer-events-none -ml-3 h-2.5 w-2.5 sm:h-3 sm:w-3 text-[#F4B41A]" />
+              <ChevronDown className="pointer-events-none -ml-3 h-2.5 w-2.5 sm:h-3 sm:w-3 text-white" />
             </div>
           </div>
         </div>
@@ -397,11 +395,10 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`block rounded-lg px-3 py-2 text-sm font-semibold transition ${
-                isActive(item.href)
+              className={`block rounded-lg px-3 py-2 text-sm font-semibold transition ${isActive(item.href)
                   ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
                   : "text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
-              }`}
+                }`}
             >
               {item.label}
             </Link>

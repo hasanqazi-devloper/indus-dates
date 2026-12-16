@@ -6,8 +6,6 @@ import {
   ArrowRight,
   ShieldCheck,
   Globe,
-  SlidersHorizontal,
-  PackageCheck,
   Sprout,
   ClipboardCheck,
   Layers,
@@ -15,7 +13,7 @@ import {
   Package,
 } from "lucide-react";
 
-const EXPORT_IMAGE = "/induspacking.png";
+const EXPORT_IMAGE = "/indus-branding.jpeg";
 
 const numberedSpecs = [
   {
@@ -48,13 +46,6 @@ const bottomTrustItems = [
   { icon: ShieldCheck, label: "Premium Quality" },
   { icon: Sprout, label: "Consistent Supply" },
   { icon: Globe, label: "Global Standards" },
-];
-
-const imageHighlights = [
-  { icon: ShieldCheck, label: "Quality Checked" },
-  { icon: PackageCheck, label: "Export Ready" },
-  { icon: SlidersHorizontal, label: "Custom Specs" },
-  { icon: Globe, label: "Global Markets" },
 ];
 
 export default function QualitySpecifications() {
@@ -165,35 +156,14 @@ export default function QualitySpecifications() {
           {/* Right Framed Image Box Column (5 cols) */}
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#DFD5BE] bg-white p-2.5 shadow-[0_10px_28px_rgba(10,41,18,0.08)]">
-              <div className="relative h-[250px] sm:h-[300px] lg:h-[330px] w-full overflow-hidden rounded-xl bg-[#EFECE4]">
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#EFECE4]">
                 <Image
                   src={EXPORT_IMAGE}
-                  alt="Indus Dates export carton and wooden bowl of dates"
+                  alt="Indus Dates packaging range from 500g to 50kg dried dates"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-[78%_62%]"
+                  className="object-contain object-center"
                 />
-              </div>
-
-              {/* Clean Footer Strip Inside Image Frame */}
-              <div className="mt-2.5 grid grid-cols-2 gap-1.5 rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-2 sm:grid-cols-4">
-                {imageHighlights.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.label}
-                      className="flex items-center justify-center gap-1.5 rounded-lg bg-white px-2 py-1.5 text-center shadow-2xs"
-                    >
-                      <Icon
-                        strokeWidth={2}
-                        className="h-3.5 w-3.5 shrink-0 text-[#0E4D1B]"
-                      />
-                      <span className="text-[9.5px] font-extrabold tracking-tight text-[#111814] whitespace-nowrap">
-                        {item.label}
-                      </span>
-                    </div>
-                  );
-                })}
               </div>
             </div>
           </div>

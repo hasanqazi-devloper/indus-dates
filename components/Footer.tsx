@@ -133,7 +133,7 @@ export default function Footer() {
             </div>
 
             <p className="max-w-[205px] text-[10.5px] leading-[1.5] text-[#E6F0E8]/95">
-              Indus Dates is a brand owned and operated by JAK Gateway (Pvt.)
+              Indus Dates is a brand owned and operated by JAK Gateway (Pvt)
               Ltd., supplying premium Pakistani dates to global markets with
               trust, quality and consistency.
             </p>
@@ -242,7 +242,7 @@ export default function Footer() {
                 <ul className="space-y-1.5 pt-0.5 text-[10.5px] text-[#E6F0E8]">
                   <li className="flex items-start gap-1.5">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
-                    <span>Karachi &amp; Rohri (Sukkur), Sindh, Pakistan</span>
+                    <span>Karachi, Sindh, Pakistan</span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <Phone className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
@@ -370,33 +370,39 @@ export default function Footer() {
             </div>
 
             {/* Clean Address Row Without Card Box */}
-            <div className="grid grid-cols-1 gap-3 border-t border-white/20 pt-3 text-[10.5px] leading-[1.45] text-[#E6F0E8] md:grid-cols-2 md:divide-x md:divide-white/20 lg:mx-4">
-              <div className="flex items-start gap-2 md:pr-4">
-                <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
-                <div>
-                  <span className="font-bold text-[#F2D16B]">Head Office: </span>
-                  <span className="font-semibold text-white">
-                    JAK Gateway (Pvt) Ltd —{" "}
-                  </span>
-                  <span className="text-[#DCE8DE]">
-                    Flat # 15, 2nd Floor, Ilaco House, State Life Building No.5,
-                    Abdullah Haroon Road, Saddar, Karachi-74400, Sindh,
-                    Pakistan.
-                  </span>
+            <div className="grid grid-cols-1 gap-3 pt-1 text-[10.5px] leading-[1.45] text-[#E6F0E8] md:grid-cols-2 lg:mx-4">
+              <div className="flex items-start md:pr-4">
+                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5">
+                  <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                  <div>
+                    <span className="font-bold text-[#F2D16B]">
+                      Head Office:{" "}
+                    </span>
+                    <span className="font-semibold text-white">
+                      JAK Gateway (Pvt) Ltd —{" "}
+                    </span>
+                    <span className="text-[#DCE8DE]">
+                      Flat # 15, 2nd Floor, Ilaco House, State Life Building
+                      No.5, Abdullah Haroon Road, Saddar, Karachi-74400, Sindh,
+                      Pakistan.
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 md:pl-4">
-                <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
-                <div>
-                  <span className="font-bold text-[#F2D16B]">
-                    Dates Processing Plant:{" "}
-                  </span>
-                  <span className="text-[#DCE8DE]">
-                    Near Asia’s Largest Dates &amp; Chuhara Market,<br />
-                    Rohri - 65170, District Sukkur, Sindh, Pakistan.
-                  
-                  </span>
+              <div className="flex items-start md:pl-4">
+                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5">
+                  <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
+                  <div>
+                    <span className="font-bold text-[#F2D16B]">
+                      Dates Processing Plant:{" "}
+                    </span>
+                    <span className="text-[#DCE8DE]">
+                      Near Asia’s Largest Dates &amp; Chuhara Market, <br />
+                      N-5 National Highway, Rohri - 65170, District Sukkur,
+                      Sindh, Pakistan.
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

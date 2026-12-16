@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -41,9 +41,9 @@ interface VarietySlide {
   description: string;
   badges: BadgeSpec[];
   origin: string;
-  packaging: string;
+  packaging: ReactNode;
   loadingOptions: string;
-  moq: string;
+  moq: ReactNode;
   fileBase: string;
   href: string;
 }
@@ -69,10 +69,21 @@ const varietySlides: VarietySlide[] = [
       { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
     origin: "Khairpur, Sindh",
-    packaging:
-      "10 kg | 12.5kg | 20 kg Bulk Cartons (Subject to Buyer Requirements)",
+    packaging: (
+      <>
+        10 kg | 12.5kg | 20 kg Bulk Cartons
+        <br />
+        (Subject to Buyer Requirements)
+      </>
+    ),
     loadingOptions: "Palletized & Non-Palletized Loading",
-    moq: "1 × 40-Foot Container (Standard MOQ) | 20-Foot Container (Available on Request)",
+    moq: (
+      <>
+        1 × 40-Foot Container (Standard MOQ)
+        <br />
+        20-Foot Container (Available on Request)
+      </>
+    ),
     fileBase: "01.Featured Product Aseel Dates GAQ Indus Dates",
     href: "/our-dates#pakistani-dates",
   },
@@ -96,11 +107,22 @@ const varietySlides: VarietySlide[] = [
       { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
     origin: "Khairpur, Sindh",
-    packaging:
-      "10 kg | 12.5kg | 20 kg Bulk Cartons (Subject to Buyer Requirements)",
+    packaging: (
+      <>
+        10 kg | 12.5kg | 20 kg Bulk Cartons
+        <br />
+        (Subject to Buyer Requirements)
+      </>
+    ),
     loadingOptions: "Palletized & Non-Palletized Loading",
-    moq: "1 × 40-Foot Container (Standard MOQ) | 20-Foot Container (Available on Request)",
-    fileBase: "03.Featured Product Aseel Dates FAQ Indus Dates",
+    moq: (
+      <>
+        1 × 40-Foot Container (Standard MOQ)
+        <br />
+        20-Foot Container (Available on Request)
+      </>
+    ),
+    fileBase: "02.Featured Product Aseel Dates FAQ Indus Dates",
     href: "/our-dates#pakistani-dates",
   },
   {
@@ -123,11 +145,16 @@ const varietySlides: VarietySlide[] = [
       { icon: Award, line1: "Bulk Export", line2: "Ready" },
     ],
     origin: "Madinah, Buraydah, Saudi Arabia",
-    packaging:
-      "5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons (Subject to Buyer Requirements)",
+    packaging: (
+      <>
+        5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons
+        <br />
+        (Subject to Buyer Requirements)
+      </>
+    ),
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "05.Featured Product Royal Saudi Dates Indus Dates",
+    fileBase: "03.Featured Product Royal Saudi Dates Indus Dates",
     href: "/our-dates#saudi-dates",
   },
   {
@@ -150,11 +177,16 @@ const varietySlides: VarietySlide[] = [
       { icon: Award, line1: "Export", line2: "Ready" },
     ],
     origin: "Bam, Bushehr, Sistan, Iran",
-    packaging:
-      "5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons (Subject to Buyer Requirements)",
+    packaging: (
+      <>
+        5 kg | 10 kg | 12.5 kg | Gift and Bulk Cartons
+        <br />
+        (Subject to Buyer Requirements)
+      </>
+    ),
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "06.Featured Product Iranian Dates Indus Dates",
+    fileBase: "04.Featured Product Iranian Dates Indus Dates",
     href: "/our-dates#irani-dates",
   },
   {
@@ -180,7 +212,7 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "07.Featured Product Brown Dry Dates Indus Dates",
+    fileBase: "05.Featured Product Yellow Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
   {
@@ -206,7 +238,7 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "08.Featured Product Yellow Dry Dates Indus Dates",
+    fileBase: "06.Featured Product Brown Dry Dates Indus Dates",
     href: "/our-dates#dried-chuhara",
   },
 ];
@@ -302,15 +334,15 @@ export default function FeaturedAseel() {
           </button>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center">
-            {/* Left Image Card (5 cols) */}
+            {/* Left Image Card (5 cols) - Exact Square & Full Resolution */}
             <div className="lg:col-span-5 min-w-0">
-              <div className="relative h-[300px] sm:h-[350px] lg:h-[365px] w-full overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)]">
+              <div className="relative aspect-square w-full max-w-[430px] mx-auto overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)]">
                 {!imgFailed[current.id] ? (
                   <img
                     src={currentSrc}
                     alt={`${current.titleGreen} ${current.titleBrown}`}
                     onError={handleImgError}
-                    className="h-full w-full rounded-[16px] object-contain object-center transition duration-300"
+                    className="h-full w-full rounded-[16px] object-cover object-center transition duration-300"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-[#8F3D19]">
@@ -372,7 +404,7 @@ export default function FeaturedAseel() {
                   const Icon = badge.icon;
                   return (
                     <div
-                      key={badge.line1 + badge.line2}
+                      key={`${current.id}-${badge.line1}-${badge.line2}`}
                       className="flex flex-col items-center justify-center px-1 text-center"
                     >
                       <Icon
@@ -415,9 +447,9 @@ export default function FeaturedAseel() {
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
                       Packaging
                     </p>
-                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
+                    <div className="text-[11px] font-medium text-[#2B352E] break-words">
                       {current.packaging}
-                    </p>
+                    </div>
                   </div>
                 </div>
 
@@ -445,9 +477,9 @@ export default function FeaturedAseel() {
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
                       Minimum Order Quantity (MOQ)
                     </p>
-                    <p className="text-[11px] font-medium text-[#2B352E] break-words">
+                    <div className="text-[11px] font-medium text-[#2B352E] break-words">
                       {current.moq}
-                    </p>
+                    </div>
                   </div>
                 </div>
               </div>

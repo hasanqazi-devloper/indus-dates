@@ -20,7 +20,6 @@ interface CertificationItem {
   badge: string;
   title: string;
   darkBg?: boolean;
-  imgClass?: string;
 }
 
 const certifications: CertificationItem[] = [
@@ -30,7 +29,6 @@ const certifications: CertificationItem[] = [
     fileName: "1.HALAL.png",
     badge: "HALAL",
     title: "Halal Certified Processing & Handling",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "kosher",
@@ -38,7 +36,6 @@ const certifications: CertificationItem[] = [
     fileName: "2.KOSHER.png",
     badge: "KOSHER",
     title: "Kosher Certified for Global Markets",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "iso22000",
@@ -46,7 +43,6 @@ const certifications: CertificationItem[] = [
     fileName: "3.ISO 22000.png",
     badge: "ISO 22000",
     title: "Food Safety Management System",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "haccp",
@@ -54,7 +50,6 @@ const certifications: CertificationItem[] = [
     fileName: "4.HACCP.png",
     badge: "HACCP",
     title: "Hazard Analysis & Critical Control Points",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "brcgs",
@@ -62,7 +57,6 @@ const certifications: CertificationItem[] = [
     fileName: "5.BRCGS.png",
     badge: "BRCGS",
     title: "BRC Global Standard for Food Safety",
-    imgClass: "h-[98px] sm:h-[106px] w-auto max-w-[96%] scale-115",
   },
   {
     id: "fda",
@@ -70,7 +64,6 @@ const certifications: CertificationItem[] = [
     fileName: "6.FDA.png",
     badge: "FDA",
     title: "U.S. FDA Food Facility Registered",
-    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-120",
   },
   {
     id: "ocs",
@@ -78,7 +71,6 @@ const certifications: CertificationItem[] = [
     fileName: "7.ORGANIC CONTENT STANDARD.png",
     badge: "ORGANIC CONTENT STANDARD",
     title: "Verified Organic Content Standard",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "phytosanitary",
@@ -86,7 +78,6 @@ const certifications: CertificationItem[] = [
     fileName: "8.PHYTOSANITARY CERTIFICATE.png",
     badge: "PHYTOSANITARY CERTIFICATE",
     title: "Export Phytosanitary Compliance",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "plant-protection",
@@ -94,7 +85,6 @@ const certifications: CertificationItem[] = [
     fileName: "9.DEPARTMENT OF PLANT PROTECTION.png",
     badge: "DEPARTMENT OF PLANT PROTECTION",
     title: "Department of Plant Protection Approved",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "gmp",
@@ -102,7 +92,6 @@ const certifications: CertificationItem[] = [
     fileName: "10.GOOD MANUFACTURING PRACTICE.png",
     badge: "GOOD MANUFACTURING PRACTICE",
     title: "Good Manufacturing Practice",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "fssc22000",
@@ -110,7 +99,6 @@ const certifications: CertificationItem[] = [
     fileName: "11.FSSC 22000.png",
     badge: "FSSC 22000",
     title: "Food Safety System Certification",
-    imgClass: "h-[98px] sm:h-[106px] w-auto max-w-[96%] scale-115",
   },
   {
     id: "pcsir",
@@ -118,7 +106,6 @@ const certifications: CertificationItem[] = [
     fileName: "12.PCSIR.png",
     badge: "PCSIR",
     title: "Pakistan Council of Scientific & Industrial Research",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
   {
     id: "nmip",
@@ -126,15 +113,13 @@ const certifications: CertificationItem[] = [
     fileName: "13.NMIP.png",
     badge: "NMIP",
     title: "National Metrology Institute of Pakistan",
-    imgClass: "h-[104px] sm:h-[112px] w-auto max-w-[94%] scale-105",
   },
-{
+  {
     id: "sgs",
     order: 14,
     fileName: "14.SGS.png",
     badge: "SGS",
     title: "SGS Global Inspection & Quality Assurance",
-    imgClass: "h-[96px] sm:h-[104px] w-auto max-w-[96%] scale-110",
   },
 ];
 
@@ -226,10 +211,7 @@ export default function CertificationsSection() {
                         onError={() =>
                           setFailedSrcs((prev) => ({ ...prev, [key]: true }))
                         }
-                        className={`${
-                          item.imgClass ||
-                          "h-[104px] sm:h-[112px] w-auto max-w-[94%]"
-                        } object-contain transition-transform duration-200 hover:scale-105`}
+                        className="h-[92px] sm:h-[98px] w-auto max-w-[92%] object-contain object-center"
                       />
                     ) : (
                       <span className="px-1 text-[9px] font-bold text-[#8F3D19] break-all">

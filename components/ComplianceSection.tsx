@@ -9,7 +9,6 @@ interface RegisteredBodyItem {
   name: string;
   fileName: string;
   alt: string;
-  imgClass: string;
 }
 
 const registeredBodies: RegisteredBodyItem[] = [
@@ -18,70 +17,60 @@ const registeredBodies: RegisteredBodyItem[] = [
     name: "SECP",
     fileName: "1.SECP.png",
     alt: "SECP - Securities and Exchange Commission of Pakistan",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "fbr",
     name: "FBR PAKISTAN",
     fileName: "2.FBR.png",
     alt: "FBR - Federal Board of Revenue Pakistan",
-    imgClass: "h-[116px] w-auto max-w-[96%] scale-135",
   },
   {
     id: "kcci",
     name: "KCCI",
     fileName: "3.KCCI.png",
     alt: "KCCI - Karachi Chamber of Commerce and Industry",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "psw",
     name: "PSW PAKISTAN SINGLE WINDOW",
     fileName: "4.PSW.png",
     alt: "PSW - Pakistan Single Window",
-    imgClass: "h-[118px] w-auto max-w-[94%] scale-115",
   },
   {
     id: "ipo",
     name: "IPO PAKISTAN",
     fileName: "5.IPO.png",
     alt: "IPO Pakistan - Intellectual Property Organization",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "pakistan-customs",
     name: "PAKISTAN CUSTOMS",
     fileName: "6.PAKISTAN CUSTOMS.png",
     alt: "Pakistan Customs",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "weboc",
     name: "WeBOC",
     fileName: "7.WeBOC.png",
     alt: "WeBOC - Web Based One Customs",
-    imgClass: "h-[116px] w-auto max-w-[96%] scale-135",
   },
   {
     id: "smeda",
     name: "SMEDA",
     fileName: "8.SMEDA.png",
     alt: "SMEDA - Small and Medium Enterprises Development Authority",
-    imgClass: "h-[118px] w-auto max-w-[94%] scale-125",
   },
   {
     id: "tdap",
     name: "TDAP",
     fileName: "9.TDAP.png",
     alt: "TDAP - Trade Development Authority of Pakistan",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
   {
     id: "fpcci",
     name: "FPCCI",
     fileName: "10.FPCCI.png",
     alt: "FPCCI - Federation of Pakistan Chambers of Commerce and Industry",
-    imgClass: "h-[118px] w-auto max-w-[92%] scale-105",
   },
 ];
 
@@ -133,18 +122,18 @@ export default function RegisteredCompliant() {
           </div>
         </div>
 
-        {/* Bottom Grid: Full-Height Logos Filling Cards (5x2 on Desktop) */}
+        {/* Bottom Grid: Uniform Uncropped Logos (5x2 on Desktop) */}
         <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {registeredBodies.map((item) => (
             <div
               key={item.id}
-              className="group flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white px-2 pt-2 pb-2.5 shadow-[0_2px_10px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]/35 hover:shadow-[0_8px_20px_rgba(14,77,27,0.08)]"
+              className="flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white px-2 pt-2 pb-2.5 shadow-[0_2px_10px_rgba(14,77,27,0.04)] transition-colors duration-200 hover:border-[#0E4D1B]/35"
             >
-              <div className="flex h-[122px] w-full items-center justify-center overflow-hidden">
+              <div className="flex h-[116px] w-full items-center justify-center overflow-hidden">
                 <img
                   src={getDepartmentImageSrc(item.fileName)}
                   alt={item.alt}
-                  className={`${item.imgClass} object-contain transition-transform duration-200 group-hover:scale-110`}
+                  className="h-[96px] sm:h-[104px] w-auto max-w-[92%] object-contain object-center"
                 />
               </div>
 
