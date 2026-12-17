@@ -79,8 +79,8 @@ const heroSlides: HeroSlide[] = [
       withDownloadIcon: true,
       isExternalAnchor: true,
     },
-    desktopImage: "/hero.jpeg",
-    mobileImage: "/mobile-hero.jpeg",
+    desktopImage: "/hero.jpg",
+    mobileImage: "/mobile-hero.jpg",
     imageAlt: "Pakistani Aseel dates in wooden bowl with palm trees",
     desktopImageClass: "object-[76%_58%]",
     mobileObjectClass: "object-center",
@@ -229,21 +229,23 @@ function ActionButton({
 }) {
   const baseClass =
     variant === "primary"
-      ? "inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs hover:brightness-105 transition duration-300"
-      : "inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] hover:bg-white transition duration-300";
+      ? "group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+      : "group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]";
 
   const content = (
     <>
       {withDownloadIcon && (
         <Download
-          className={`h-3.5 w-3.5 ${variant === "primary" ? "text-white" : "text-[#7A3B12]"
-            }`}
+          className={`h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-y-0.5 ${
+            variant === "primary" ? "text-white" : "text-[#7A3B12]"
+          }`}
         />
       )}
       <span>{label}</span>
       <ArrowRight
-        className={`h-3.5 w-3.5 ${variant === "primary" ? "text-white" : "text-[#7A3B12]"
-          }`}
+        className={`h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1 ${
+          variant === "primary" ? "text-white" : "text-[#7A3B12]"
+        }`}
       />
     </>
   );
@@ -266,8 +268,14 @@ function ActionButton({
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const current = heroSlides[activeIndex];
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
@@ -292,6 +300,37 @@ export default function Hero() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
     >
+      <style jsx>{`
+        @keyframes heroContentEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        @keyframes heroStripEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .hero-content-anim {
+          animation: heroContentEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .hero-strip-anim {
+          animation: heroStripEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
         {/* Smooth Horizontal Image Track */}
@@ -310,6 +349,8 @@ export default function Hero() {
                   alt={slide.imageAlt}
                   fill
                   priority={idx === 0}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
                   sizes="100vw"
                   className={`object-cover ${slide.mobileObjectClass}`}
                 />
@@ -327,7 +368,7 @@ export default function Hero() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous hero slide"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs active:scale-95 transition"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -335,7 +376,7 @@ export default function Hero() {
             type="button"
             onClick={handleNext}
             aria-label="Next hero slide"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs active:scale-95 transition"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -344,10 +385,7 @@ export default function Hero() {
         {/* Mobile Content Block */}
         <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
           <div className="min-h-[265px] flex flex-col justify-between">
-            <div
-              key={`mob-top-${current.id}`}
-              className="transition-opacity duration-500"
-            >
+            <div key={`mob-top-${current.id}`} className="hero-content-anim">
               <div className="inline-flex items-center justify-center gap-2">
                 <span className="h-[2px] w-4 bg-[#E6A03C]" />
                 <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
@@ -362,7 +400,9 @@ export default function Hero() {
                   <span className="text-[#8F3D19]">{current.headingBrown}</span>
                 )}
                 <br />
-                <span className="text-[#0E4619]">{current.headingLine2Green}</span>
+                <span className="text-[#0E4619]">
+                  {current.headingLine2Green}
+                </span>
                 {current.headingLine2Brown && (
                   <span className="text-[#8F3D19]">
                     {current.headingLine2Brown}
@@ -392,7 +432,8 @@ export default function Hero() {
             {/* Lower Mobile Buttons Position */}
             <div
               key={`mob-cta-${current.id}`}
-              className="mt-6 flex flex-wrap items-center justify-center gap-2.5 transition-opacity duration-500"
+              style={{ animationDelay: "90ms" }}
+              className="hero-content-anim mt-6 flex flex-wrap items-center justify-center gap-2.5"
             >
               <ActionButton
                 label={current.primaryCta.label}
@@ -418,26 +459,28 @@ export default function Hero() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === activeIndex
-                  ? "w-6 bg-[#0E4D1B]"
-                  : "w-2 bg-[#C8C3B8]"
-                  }`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex ? "w-6 bg-[#0E4D1B]" : "w-2 bg-[#C8C3B8]"
+                }`}
               />
             ))}
           </div>
 
           {/* Mobile 2x2 Clean Highlights Grid */}
-          <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+          <div
+            style={{ animationDelay: mounted ? "120ms" : "0ms" }}
+            className="hero-strip-anim mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs"
+          >
             {mobileHighlights.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.line1}
-                  className="flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2"
+                  className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
                 >
                   <Icon
                     strokeWidth={1.9}
-                    className="h-5 w-5 shrink-0 text-[#175C23]"
+                    className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
                   />
                   <div className="leading-tight min-w-0">
                     <p className="text-[11.5px] font-extrabold text-[#111814]">
@@ -474,6 +517,8 @@ export default function Hero() {
                   alt={slide.imageAlt}
                   fill
                   priority={idx === 0}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
                   sizes="100vw"
                   className={`object-cover ${slide.desktopImageClass}`}
                 />
@@ -496,7 +541,7 @@ export default function Hero() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous hero slide"
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -504,7 +549,7 @@ export default function Hero() {
             type="button"
             onClick={handleNext}
             aria-label="Next hero slide"
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition duration-200 hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition-all duration-200 hover:translate-x-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] active:scale-95 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -514,7 +559,7 @@ export default function Hero() {
             <div className="pointer-events-auto flex min-h-[372px] max-w-[515px] flex-col justify-between">
               <div
                 key={`desk-top-${current.id}`}
-                className="space-y-2.5 transition-all duration-700 ease-out"
+                className="hero-content-anim space-y-2.5"
               >
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
@@ -564,7 +609,8 @@ export default function Hero() {
               <div className="pt-5 space-y-2.5">
                 <div
                   key={`desk-cta-${current.id}`}
-                  className="flex flex-wrap items-center gap-3 transition-opacity duration-500"
+                  style={{ animationDelay: "90ms" }}
+                  className="hero-content-anim flex flex-wrap items-center gap-3"
                 >
                   <ActionButton
                     label={current.primaryCta.label}
@@ -589,10 +635,11 @@ export default function Hero() {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
-                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === activeIndex
-                        ? "w-6 bg-[#0E4D1B]"
-                        : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
-                        }`}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        idx === activeIndex
+                          ? "w-6 bg-[#0E4D1B]"
+                          : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
+                      }`}
                     />
                   ))}
                 </div>
@@ -602,21 +649,24 @@ export default function Hero() {
         </div>
 
         {/* Overlapping 6-Item Desktop Strip */}
-        <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-          <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)]">
+        <div
+          style={{ animationDelay: mounted ? "120ms" : "0ms" }}
+          className="hero-strip-anim relative z-20 mx-auto -mt-7 max-w-7xl px-8"
+        >
+          <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
             {desktopHighlights.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="flex items-center gap-2.5 px-3.5 py-1"
+                  className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <Icon
                     strokeWidth={1.9}
-                    className="h-7 w-7 shrink-0 text-[#175C23]"
+                    className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
                   />
                   <div className="leading-tight min-w-0">
-                    <p className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#111814] whitespace-nowrap">
+                    <p className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#111814] whitespace-nowrap transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
                       {item.title}
                     </p>
                     <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] whitespace-nowrap">

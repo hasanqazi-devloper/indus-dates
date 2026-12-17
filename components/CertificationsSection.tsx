@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -137,7 +137,13 @@ const trustIndicators = [
 
 export default function CertificationsSection() {
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const [mounted, setMounted] = useState(false);
   const sliderItems = [...certifications, ...certifications];
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <section
@@ -147,19 +153,33 @@ export default function CertificationsSection() {
       <style jsx>{`
         @keyframes certSliderScroll {
           0% {
-            transform: translateX(0);
+            transform: translate3d(0%, 0, 0);
           }
           100% {
-            transform: translateX(-50%);
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+        @keyframes certCardEnter {
+          0% {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
           }
         }
         .cert-slider-track {
           display: flex;
           width: max-content;
           animation: certSliderScroll 38s linear infinite;
+          will-change: transform;
         }
         .cert-slider-wrap:hover .cert-slider-track {
           animation-play-state: paused;
+        }
+        .cert-card-enter {
+          animation: certCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
       `}</style>
 
@@ -197,8 +217,17 @@ export default function CertificationsSection() {
               return (
                 <div
                   key={key}
-                  className="flex w-[184px] sm:w-[202px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 pt-2.5 pb-3.5 text-center shadow-2xs transition hover:border-[#0E4D1B] hover:bg-white"
+                  style={{
+                    animationDelay: mounted ? `${(idx % 6) * 60}ms` : "0ms",
+                  }}
+                  className="cert-card-enter group relative flex w-[184px] sm:w-[202px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 pt-2.5 pb-3.5 text-center shadow-2xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0E4D1B] hover:bg-white hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]"
                 >
+                  {/* Top Gold Accent Bar on Hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
                   <div
                     className={`flex h-[108px] sm:h-[116px] w-full items-center justify-center overflow-hidden rounded-xl ${
                       item.darkBg ? "bg-[#09120B] px-2 py-1" : "bg-transparent"
@@ -208,6 +237,8 @@ export default function CertificationsSection() {
                       <img
                         src={src}
                         alt={`${item.badge} - ${item.title}`}
+                        loading="eager"
+                        decoding="async"
                         onError={() =>
                           setFailedSrcs((prev) => ({ ...prev, [key]: true }))
                         }
@@ -221,7 +252,7 @@ export default function CertificationsSection() {
                   </div>
 
                   <div className="mt-2 w-full">
-                    <span className="inline-block max-w-full truncate rounded-full bg-[#0E4D1B] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.04em] text-white uppercase">
+                    <span className="inline-block max-w-full truncate rounded-full bg-[#0E4D1B] px-2.5 py-1 text-[9px] font-extrabold tracking-[0.04em] text-white uppercase transition-colors duration-200 group-hover:bg-[#8F3D19]">
                       {item.badge}
                     </span>
                   </div>
@@ -264,10 +295,10 @@ export default function CertificationsSection() {
         <div className="mt-6 text-center">
           <Link
             href="/our-dates#certifications"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0E4D1B] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0A3A14]"
+            className="group/btn inline-flex items-center justify-center gap-2 rounded-lg bg-[#0E4D1B] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-all duration-200 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
           >
             <span>View All Certifications</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
           </Link>
         </div>
       </div>

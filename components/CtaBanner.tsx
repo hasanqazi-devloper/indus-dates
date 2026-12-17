@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Send,
@@ -11,8 +13,8 @@ import {
   Headphones,
 } from "lucide-react";
 
-const CTA_DESKTOP_IMAGE = "/cta-banner.jpeg";
-const CTA_MOBILE_IMAGE = "/cta-mobile.jpeg";
+const CTA_DESKTOP_IMAGE = "/cta-banner.jpg";
+const CTA_MOBILE_IMAGE = "/cta-mobile.jpg";
 
 const highlights = [
   { icon: Gem, label: "Export Quality" },
@@ -22,32 +24,83 @@ const highlights = [
 ];
 
 export default function ExportCtaBanner() {
+  const [mounted, setMounted] = useState(false);
+  const [desktopImgError, setDesktopImgError] = useState(false);
+  const [mobileImgError, setMobileImgError] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <section
       id="export-cta"
       className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
     >
+      <style jsx>{`
+        @keyframes ctaBannerEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes ctaHighlightEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 8px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .cta-banner-anim {
+          animation: ctaBannerEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .cta-highlight-anim {
+          animation: ctaHighlightEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] sm:rounded-3xl">
+        <div className="cta-banner-anim group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
           {/* Desktop Container Ship Image Shifted Right */}
-          <img
-            src={CTA_DESKTOP_IMAGE}
-            alt="Global container ship export banner"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="hidden h-full w-[58%] select-none object-cover object-[85%_center] lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0"
-          />
+          {!desktopImgError && (
+            <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
+              <Image
+                src={CTA_DESKTOP_IMAGE}
+                alt="Global container ship export banner"
+                fill
+                sizes="(max-width: 1279px) 60vw, 62vw"
+                priority
+                decoding="async"
+                onError={() => setDesktopImgError(true)}
+                className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
+              />
+            </div>
+          )}
 
           {/* Mobile Subtle Background Image */}
-          <img
-            src={CTA_MOBILE_IMAGE}
-            alt="Global container ship export mobile banner"
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="absolute inset-0 block h-full w-full scale-105 select-none object-cover object-center opacity-25 lg:hidden"
-          />
+          {!mobileImgError && (
+            <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
+              <Image
+                src={CTA_MOBILE_IMAGE}
+                alt="Global container ship export mobile banner"
+                fill
+                sizes="100vw"
+                decoding="async"
+                onError={() => setMobileImgError(true)}
+                className="object-cover object-center"
+              />
+            </div>
+          )}
 
           {/* Left-to-Right Forest Green Gradient Overlay */}
           <div
@@ -59,6 +112,12 @@ export default function ExportCtaBanner() {
             className="pointer-events-none absolute inset-0 z-0"
           />
 
+          {/* Subtle Gloss Sweep Across Banner on Hover */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
+          />
+
           {/* Banner Content */}
           <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
             {/* Shrink-Wrapped Container: Trust Bar Ends at Exact Right Edge of Buttons */}
@@ -67,7 +126,7 @@ export default function ExportCtaBanner() {
                 {/* Left: Eyebrow + Headline + Subtitle */}
                 <div className="max-w-[420px] text-left">
                   <div className="flex items-center gap-2">
-                    <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A]" />
+                    <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/95 sm:text-[11px]">
                       LET&apos;S DO BUSINESS TOGETHER
                     </span>
@@ -92,46 +151,50 @@ export default function ExportCtaBanner() {
                 <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
                   <Link
                     href="/contact#quote"
-                    className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-4 py-2.5 text-white shadow-md transition hover:brightness-105"
+                    className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
                   >
                     <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
-                      <Send className="h-3.5 w-3.5 shrink-0 text-white" />
+                      <Send className="h-3.5 w-3.5 shrink-0 text-white transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       <span>REQUEST A QUOTE</span>
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
 
                   <Link
                     href="/contact"
-                    className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-white/40 bg-[#083814]/90 px-4 py-2.5 text-white transition hover:border-[#F5D227]/70 hover:bg-[#0B471A]"
+                    className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-white/40 bg-[#083814]/90 px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D227]/70 hover:bg-[#0B471A] active:scale-[0.98]"
                   >
                     <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
-                      <PhoneCall className="h-3.5 w-3.5 shrink-0 text-[#86EFAC]" />
+                      <PhoneCall className="h-3.5 w-3.5 shrink-0 text-[#86EFAC] transition-transform duration-200 group-hover:rotate-12" />
                       <span>CONTACT SALES</span>
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </div>
 
               {/* Bottom 4-Item Tight Trust Strip */}
-              <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px]">
+              <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
                 <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                   {highlights.map((item, idx) => {
                     const Icon = item.icon;
                     return (
                       <div
                         key={item.label}
-                        className={`flex items-center gap-1.5 text-left ${idx === 0
+                        style={{
+                          animationDelay: mounted ? `${idx * 70}ms` : "0ms",
+                        }}
+                        className={`cta-highlight-anim group/item flex items-center gap-1.5 text-left ${
+                          idx === 0
                             ? "sm:pr-2.5"
                             : idx === highlights.length - 1
                               ? "sm:pl-2.5"
                               : "sm:px-2.5"
-                          }`}
+                        }`}
                       >
                         <Icon
                           strokeWidth={2}
-                          className="h-5 w-5 shrink-0 text-[#F5D227]"
+                          className="h-5 w-5 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110"
                         />
                         <span className="whitespace-nowrap text-[12px] font-bold leading-none text-white">
                           {item.label}

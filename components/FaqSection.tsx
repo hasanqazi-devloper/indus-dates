@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -136,20 +136,36 @@ function FaqCard({
   item,
   isOpen,
   onToggle,
+  delayMs,
+  mounted,
 }: {
   item: FaqItem;
   isOpen: boolean;
   onToggle: () => void;
+  delayMs: number;
+  mounted: boolean;
 }) {
   const Icon = item.icon;
 
   return (
     <div
-      className={`overflow-hidden rounded-lg border transition-colors ${isOpen
-          ? "border-[#0E4D1B]/50 bg-[#FBF8F1]"
-          : "border-[#E6DEC9] bg-[#F7F3EA] hover:border-[#0E4D1B]/35"
-        }`}
+      style={{
+        animationDelay: mounted ? `${delayMs}ms` : "0ms",
+      }}
+      className={`faq-card-anim group relative overflow-hidden rounded-lg border transition-all duration-300 ease-out ${
+        isOpen
+          ? "border-[#0E4D1B]/60 bg-[#FBF8F1] shadow-[0_8px_20px_rgba(14,77,27,0.08)]"
+          : "border-[#E6DEC9] bg-[#F7F3EA] hover:-translate-y-0.5 hover:border-[#0E4D1B]/40 hover:bg-[#FCF9F3] hover:shadow-[0_6px_16px_rgba(14,77,27,0.06)]"
+      }`}
     >
+      {/* Subtle Top Gold Accent Bar */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 ${
+          isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        }`}
+      />
+
       <button
         type="button"
         onClick={onToggle}
@@ -161,44 +177,56 @@ function FaqCard({
             style={{
               clipPath: "polygon(0% 0%, 100% 0%, 84% 100%, 0% 100%)",
             }}
-            className="flex h-full min-h-[44px] w-[46px] sm:w-[50px] items-center justify-center rounded-l-lg bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[13px] sm:text-[13.5px] font-medium tracking-tight text-white"
+            className="flex h-full min-h-[44px] w-[46px] sm:w-[50px] items-center justify-center rounded-l-lg bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[13px] sm:text-[13.5px] font-medium tracking-tight text-white transition-colors duration-200 group-hover:from-[#126825] group-hover:to-[#0A4617]"
           >
             {item.num}
           </div>
 
           <div className="flex w-9 sm:w-10 items-center justify-center px-1">
             <Icon
-              strokeWidth={1.35}
-              className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#0D4A1A]"
+              strokeWidth={1.45}
+              className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#0D4A1A] transition-transform duration-200 group-hover:scale-110"
             />
           </div>
 
           <div className="my-2 h-[calc(100%-16px)] w-[1px] bg-[#DFC884]" />
         </div>
 
-        <div className="flex flex-1 items-center justify-between gap-2 px-2.5 py-1.5 min-w-0">
-          <div className="min-w-0">
-            <h3 className="text-[12px] sm:text-[12.5px] font-normal leading-[1.32] text-[#111814]">
+        <div className="flex flex-1 items-center justify-between gap-2 px-2.5 py-2 min-w-0">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[12px] sm:text-[12.5px] font-medium leading-[1.35] text-[#111814] transition-colors duration-200 group-hover:text-[#0E4D1B]">
               {item.q}
             </h3>
 
-            {isOpen && (
-              <div className="mt-1 space-y-0.5">
-                <p className="text-[11px] sm:text-[11.5px] font-normal leading-[1.45] text-[#2A342D]">
-                  {item.a}
-                </p>
-                <p className="text-[10.5px] font-normal leading-[1.38] text-[#0E4D1B]">
-                  {item.extra}
-                </p>
+            {/* Smooth Grid Accordion Reveal */}
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                isOpen
+                  ? "mt-1.5 grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="space-y-1 border-t border-[#E6DEC9]/80 pt-1.5">
+                  <p className="text-[11px] sm:text-[11.5px] font-normal leading-[1.48] text-[#2A342D]">
+                    {item.a}
+                  </p>
+                  <p className="text-[10.5px] font-medium leading-[1.4] text-[#0E4D1B]">
+                    {item.extra}
+                  </p>
+                </div>
               </div>
-            )}
+            </div>
           </div>
 
           <span
-            className={`shrink-0 text-[#2A342D] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#0E4D1B]" : ""
-              }`}
+            className={`shrink-0 rounded-full p-0.5 text-[#2A342D] transition-all duration-300 ${
+              isOpen
+                ? "rotate-180 bg-[#0E4D1B]/10 text-[#0E4D1B]"
+                : "group-hover:text-[#0E4D1B]"
+            }`}
           >
-            <ChevronDown strokeWidth={1.45} className="h-3.5 w-3.5" />
+            <ChevronDown strokeWidth={1.6} className="h-3.5 w-3.5" />
           </span>
         </div>
       </button>
@@ -208,6 +236,12 @@ function FaqCard({
 
 export default function FaqSection() {
   const [openKey, setOpenKey] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const toggleItem = (key: string) => {
     setOpenKey((prev) => (prev === key ? null : key));
@@ -218,6 +252,36 @@ export default function FaqSection() {
       id="faq"
       className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
     >
+      <style jsx>{`
+        @keyframes faqCardEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        @keyframes faqCtaEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .faq-card-anim {
+          animation: faqCardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .faq-cta-anim {
+          animation: faqCtaEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
@@ -241,7 +305,7 @@ export default function FaqSection() {
 
         <div className="mt-6 grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-x-3.5 lg:gap-y-2">
           <div className="space-y-2">
-            {leftFaqs.map((item) => {
+            {leftFaqs.map((item, idx) => {
               const key = `left-${item.num}`;
               return (
                 <FaqCard
@@ -249,13 +313,15 @@ export default function FaqSection() {
                   item={item}
                   isOpen={openKey === key}
                   onToggle={() => toggleItem(key)}
+                  delayMs={idx * 45}
+                  mounted={mounted}
                 />
               );
             })}
           </div>
 
           <div className="space-y-2">
-            {rightFaqs.map((item) => {
+            {rightFaqs.map((item, idx) => {
               const key = `right-${item.num}`;
               return (
                 <FaqCard
@@ -263,16 +329,30 @@ export default function FaqSection() {
                   item={item}
                   isOpen={openKey === key}
                   onToggle={() => toggleItem(key)}
+                  delayMs={idx * 45 + 90}
+                  mounted={mounted}
                 />
               );
             })}
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-5 py-3.5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3 text-left">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10">
-              <HelpCircle strokeWidth={1.75} className="h-4 w-4 text-white" />
+        <div
+          style={{ animationDelay: mounted ? "260ms" : "0ms" }}
+          className="faq-cta-anim group/bar relative mt-6 flex flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-5 py-3.5 text-white shadow-sm transition-all duration-300 hover:shadow-[0_10px_24px_rgba(12,70,24,0.2)] sm:flex-row sm:items-center sm:justify-between"
+        >
+          {/* Subtle Gloss Sweep on Hover */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover/bar:translate-x-full"
+          />
+
+          <div className="relative z-10 flex flex-wrap items-center gap-3 text-left">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 transition-transform duration-200 group-hover/bar:scale-105">
+              <HelpCircle
+                strokeWidth={1.75}
+                className="h-4 w-4 text-[#F5D227]"
+              />
             </span>
 
             <span className="text-[14px] sm:text-[15.5px] font-bold tracking-[-0.01em]">
@@ -282,19 +362,20 @@ export default function FaqSection() {
             <span className="hidden sm:inline-block h-5 w-[1px] bg-white/30" />
 
             <span className="text-[11.5px] sm:text-[12.5px] font-normal text-white/90">
-              Our team is here to assist you with product specifications, pricing, orders, and international export inquiries.
+              Our team is here to assist you with product specifications,
+              pricing, orders, and international export inquiries.
             </span>
           </div>
 
           <Link
             href="/contact"
-            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-bold text-[#111814] shadow-2xs transition hover:bg-white"
+            className="group/btn relative z-10 inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-bold text-[#111814] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.98]"
           >
             <Mail strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0E4D1B]" />
             <span>Contact Our Team</span>
             <ArrowRight
               strokeWidth={1.75}
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1"
             />
           </Link>
         </div>

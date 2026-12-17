@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   MapPin,
@@ -63,6 +64,15 @@ const resourceLinks = [
 
 export default function Footer() {
   const [logoError, setLogoError] = useState(false);
+  const [leafError, setLeafError] = useState(false);
+  const [mapError, setMapError] = useState(false);
+  const [datesError, setDatesError] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <footer
@@ -72,6 +82,23 @@ export default function Footer() {
       }}
       className="relative w-full overflow-hidden font-sans text-white"
     >
+      <style jsx>{`
+        @keyframes footerBlockEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .footer-block-anim {
+          animation: footerBlockEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       {/* Top-Left Subtle Golden Corner Frame Accent */}
       <div
         aria-hidden="true"
@@ -79,55 +106,88 @@ export default function Footer() {
       />
 
       {/* Top-Right Palm Leaf */}
-      <img
-        src="/footer-leaf.png"
-        alt=""
-        aria-hidden="true"
-        onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 w-auto select-none object-contain opacity-90 sm:h-24 lg:h-28"
-      />
+      {!leafError && (
+        <div className="pointer-events-none absolute -top-2 -right-2 z-0 h-16 w-24 select-none opacity-90 sm:h-24 sm:w-32 lg:h-28 lg:w-36">
+          <Image
+            src="/footer-leaf.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="144px"
+            decoding="async"
+            onError={() => setLeafError(true)}
+            className="object-contain object-right-top"
+          />
+        </div>
+      )}
 
       {/* Bottom-Left World Map */}
-      <img
-        src="/footer-map.png"
-        alt=""
-        aria-hidden="true"
-        onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute bottom-12 left-3 z-0 h-20 w-auto select-none object-contain opacity-45 sm:bottom-11 sm:left-6 sm:h-24 lg:h-28 lg:opacity-60"
-      />
+      {!mapError && (
+        <div className="pointer-events-none absolute bottom-12 left-3 z-0 h-20 w-36 select-none opacity-45 sm:bottom-11 sm:left-6 sm:h-24 sm:w-44 lg:h-28 lg:w-52 lg:opacity-60">
+          <Image
+            src="/footer-map.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="208px"
+            decoding="async"
+            onError={() => setMapError(true)}
+            className="object-contain object-left-bottom"
+          />
+        </div>
+      )}
 
       {/* Bottom-Right Dates Bowl */}
-      <img
-        src="/footer-dates.png"
-        alt=""
-        aria-hidden="true"
-        onError={(e) => (e.currentTarget.style.display = "none")}
-        className="pointer-events-none absolute right-3 bottom-12 z-0 hidden h-20 w-auto select-none object-contain opacity-95 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] md:block lg:right-5 lg:h-24"
-      />
+      {!datesError && (
+        <div className="pointer-events-none absolute right-3 bottom-12 z-0 hidden h-20 w-28 select-none opacity-95 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] md:block lg:right-5 lg:h-24 lg:w-32">
+          <Image
+            src="/footer-dates.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="128px"
+            decoding="async"
+            onError={() => setDatesError(true)}
+            className="object-contain object-right-bottom"
+          />
+        </div>
+      )}
 
       {/* Main Content Grid */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-0">
           {/* Left Compact Brand & Logo Column (2 cols, tight height & equal badge) */}
-          <div className="space-y-3 text-left lg:col-span-2 lg:pr-3">
+          <div
+            style={{ animationDelay: mounted ? "0ms" : "0ms" }}
+            className="footer-block-anim space-y-3 text-left lg:col-span-2 lg:pr-3"
+          >
             <div className="inline-flex w-[195px] max-w-full flex-col items-center">
               <Link
                 href="/"
-                className="flex w-full items-center justify-center rounded-2xl border border-[#E5C158]/70 bg-[#FAF6EE] px-3 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition hover:border-[#FFD800] hover:bg-white"
+                className="group/brand relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-[#E5C158]/70 bg-[#FAF6EE] px-3 py-2 shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FFD800] hover:bg-white hover:shadow-[0_12px_26px_rgba(0,0,0,0.42)]"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-out group-hover/brand:translate-x-full"
+                />
                 {!logoError ? (
-                  <img
+                  <Image
                     src="/footer-logo.png"
                     alt="Indus Dates – Premium by Nature"
+                    width={165}
+                    height={128}
+                    sizes="170px"
+                    priority
+                    decoding="async"
                     onError={() => setLogoError(true)}
-                    className="h-32 w-auto object-contain"
+                    className="relative z-10 h-32 w-auto object-contain transition-transform duration-300 group-hover/brand:scale-[1.03]"
                   />
                 ) : (
-                  <Sprout className="h-12 w-12 text-[#0E5A1E]" />
+                  <Sprout className="relative z-10 h-12 w-12 text-[#0E5A1E]" />
                 )}
               </Link>
 
-              <span className="-mt-2.5 inline-flex w-full items-center justify-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-2.5 py-0.5 text-center text-[9.5px] font-bold tracking-wide text-white shadow-sm">
+              <span className="relative z-10 -mt-2.5 inline-flex w-full items-center justify-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-2.5 py-0.5 text-center text-[9.5px] font-bold tracking-wide text-white shadow-sm">
                 A Brand of JAK Gateway (Pvt) Ltd.
               </span>
             </div>
@@ -143,12 +203,15 @@ export default function Footer() {
           <div className="space-y-5 lg:col-span-10 lg:pl-2">
             <div className="grid grid-cols-2 gap-6 text-left sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-white/20">
               {/* 1. Company */}
-              <div className="space-y-2 lg:px-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "55ms" : "0ms" }}
+                className="footer-block-anim group/col space-y-2 lg:px-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <Layers className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">Company</h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
                 <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                   {companyLinks.map((link) => (
                     <li key={link.label}>
@@ -156,7 +219,7 @@ export default function Footer() {
                         href={link.href}
                         className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
-                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform duration-200 group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
                       </Link>
                     </li>
@@ -165,12 +228,15 @@ export default function Footer() {
               </div>
 
               {/* 2. Our Dates */}
-              <div className="space-y-2 lg:px-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "110ms" : "0ms" }}
+                className="footer-block-anim group/col space-y-2 lg:px-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <Sprout className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">Our Dates</h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
                 <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                   {ourDatesLinks.map((link) => (
                     <li key={link.label}>
@@ -178,7 +244,7 @@ export default function Footer() {
                         href={link.href}
                         className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
-                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform duration-200 group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
                       </Link>
                     </li>
@@ -187,14 +253,17 @@ export default function Footer() {
               </div>
 
               {/* 3. Dates Products */}
-              <div className="space-y-2 lg:px-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "165ms" : "0ms" }}
+                className="footer-block-anim group/col space-y-2 lg:px-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <Package className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">
                   Dates Products
                 </h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
                 <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                   {productsLinks.map((link) => (
                     <li key={link.label}>
@@ -202,7 +271,7 @@ export default function Footer() {
                         href={link.href}
                         className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
-                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform duration-200 group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
                       </Link>
                     </li>
@@ -211,12 +280,15 @@ export default function Footer() {
               </div>
 
               {/* 4. Resources */}
-              <div className="space-y-2 lg:px-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "220ms" : "0ms" }}
+                className="footer-block-anim group/col space-y-2 lg:px-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <FileText className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">Resources</h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
                 <ul className="space-y-1.5 pt-0.5 text-[11px] text-[#E6F0E8]">
                   {resourceLinks.map((link) => (
                     <li key={link.label}>
@@ -224,7 +296,7 @@ export default function Footer() {
                         href={link.href}
                         className="group inline-flex items-start gap-1.5 transition hover:text-[#F2D16B]"
                       >
-                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform group-hover:translate-x-0.5" />
+                        <ChevronRight className="mt-0.5 h-3 w-3 shrink-0 text-[#F2D16B] transition-transform duration-200 group-hover:translate-x-0.5" />
                         <span>{link.label}</span>
                       </Link>
                     </li>
@@ -233,12 +305,15 @@ export default function Footer() {
               </div>
 
               {/* 5. Contact Us */}
-              <div className="min-w-0 space-y-2 lg:px-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "275ms" : "0ms" }}
+                className="footer-block-anim group/col min-w-0 space-y-2 lg:px-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <Headphones className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">Contact Us</h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
                 <ul className="space-y-1.5 pt-0.5 text-[10.5px] text-[#E6F0E8]">
                   <li className="flex items-start gap-1.5">
                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
@@ -248,7 +323,7 @@ export default function Footer() {
                     <Phone className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                     <a
                       href="tel:+923001276620"
-                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                      className="whitespace-nowrap transition hover:text-[#F2D16B]"
                     >
                       +92 300 1276620
                     </a>
@@ -257,7 +332,7 @@ export default function Footer() {
                     <Phone className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                     <a
                       href="tel:+15126786123"
-                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                      className="whitespace-nowrap transition hover:text-[#F2D16B]"
                     >
                       +1 512 678 6123
                     </a>
@@ -272,7 +347,7 @@ export default function Footer() {
                     <Mail className="h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                     <a
                       href="mailto:inquiry@indusdates.com"
-                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                      className="whitespace-nowrap transition hover:text-[#F2D16B]"
                     >
                       inquiry@indusdates.com
                     </a>
@@ -283,7 +358,7 @@ export default function Footer() {
                       href="https://www.indusdates.com"
                       target="_blank"
                       rel="noreferrer"
-                      className="whitespace-nowrap hover:text-[#F2D16B]"
+                      className="whitespace-nowrap transition hover:text-[#F2D16B]"
                     >
                       www.indusdates.com
                     </a>
@@ -292,12 +367,15 @@ export default function Footer() {
               </div>
 
               {/* 6. Follow Us + WhatsApp Pill */}
-              <div className="space-y-2.5 lg:pl-4">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B]">
+              <div
+                style={{ animationDelay: mounted ? "330ms" : "0ms" }}
+                className="footer-block-anim group/col space-y-2.5 lg:pl-4"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#E5C158]/80 bg-[#0E4D1B]/70 text-[#F2D16B] transition-transform duration-200 group-hover/col:scale-105">
                   <Share2 className="h-4 w-4" />
                 </span>
                 <h3 className="text-[13px] font-bold text-white">Follow Us</h3>
-                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158]" />
+                <span className="block h-[2px] w-7 rounded-full bg-[#E5C158] transition-all duration-300 group-hover/col:w-10" />
 
                 <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                   <a
@@ -305,7 +383,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0A66C2] text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#0A66C2] text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
                     <FaLinkedinIn className="h-3.5 w-3.5" />
                   </a>
@@ -314,7 +392,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Facebook"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#1877F2] text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#1877F2] text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
                     <FaFacebookF className="h-3.5 w-3.5" />
                   </a>
@@ -323,7 +401,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Instagram"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
                     <FaInstagram className="h-3.5 w-3.5" />
                   </a>
@@ -332,7 +410,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="YouTube"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#FF0000] text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-[#FF0000] text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
                     <FaYoutube className="h-3.5 w-3.5" />
                   </a>
@@ -341,7 +419,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="TikTok"
-                    className="flex h-6 w-6 items-center justify-center rounded-[5px] border border-white/25 bg-[#0B0B0B] text-white shadow-2xs transition hover:scale-105"
+                    className="flex h-6 w-6 items-center justify-center rounded-[5px] border border-white/25 bg-[#0B0B0B] text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
                     <FaTiktok className="h-3 w-3" />
                   </a>
@@ -351,9 +429,9 @@ export default function Footer() {
                   href="https://wa.me/923001276620"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] py-1.5 pr-1.5 pl-2.5 text-left text-white shadow-md transition hover:brightness-105"
+                  className="group/wa mt-1.5 inline-flex items-center justify-between gap-2 rounded-full border border-[#86EFAC]/70 bg-gradient-to-r from-[#22C55E] to-[#15803D] py-1.5 pr-1.5 pl-2.5 text-left text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D]" />
+                  <MessageCircle className="h-5 w-5 shrink-0 fill-white text-[#15803D] transition-transform duration-200 group-hover/wa:scale-110" />
                   <div className="whitespace-nowrap leading-tight">
                     <span className="block text-[10px] font-bold">
                       Chat on WhatsApp
@@ -362,7 +440,7 @@ export default function Footer() {
                       We are online 24/7
                     </span>
                   </div>
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2D16B] text-[#0A3A15]">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2D16B] text-[#0A3A15] transition-transform duration-200 group-hover/wa:translate-x-0.5">
                     <ChevronRight className="h-3 w-3 stroke-[2.8]" />
                   </span>
                 </a>
@@ -370,9 +448,12 @@ export default function Footer() {
             </div>
 
             {/* Clean Address Row Without Card Box */}
-            <div className="grid grid-cols-1 gap-3 pt-1 text-[10.5px] leading-[1.45] text-[#E6F0E8] md:grid-cols-2 lg:mx-4">
+            <div
+              style={{ animationDelay: mounted ? "380ms" : "0ms" }}
+              className="footer-block-anim grid grid-cols-1 gap-3 pt-1 text-[10.5px] leading-[1.45] text-[#E6F0E8] md:grid-cols-2 lg:mx-4"
+            >
               <div className="flex items-start md:pr-4">
-                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5">
+                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5 transition-colors duration-200 hover:border-[#F2D16B]/50">
                   <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                   <div>
                     <span className="font-bold text-[#F2D16B]">
@@ -391,7 +472,7 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start md:pl-4">
-                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5">
+                <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5 transition-colors duration-200 hover:border-[#F2D16B]/50">
                   <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                   <div>
                     <span className="font-bold text-[#F2D16B]">
@@ -430,19 +511,25 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <Link href="/privacy-policy" className="hover:text-[#F2D16B]">
+            <Link
+              href="/privacy-policy"
+              className="transition hover:text-[#F2D16B]"
+            >
               Privacy Policy
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/terms" className="hover:text-[#F2D16B]">
+            <Link href="/terms" className="transition hover:text-[#F2D16B]">
               Terms &amp; Conditions
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/cookie-policy" className="hover:text-[#F2D16B]">
+            <Link
+              href="/cookie-policy"
+              className="transition hover:text-[#F2D16B]"
+            >
               Cookie Policy
             </Link>
             <span className="text-white/35">|</span>
-            <Link href="/sitemap" className="hover:text-[#F2D16B]">
+            <Link href="/sitemap" className="transition hover:text-[#F2D16B]">
               Sitemap
             </Link>
           </div>

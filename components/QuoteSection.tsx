@@ -24,7 +24,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-const LEFT_DATES_IMAGE = "/mobile-hero.jpeg";
+const LEFT_DATES_IMAGE = "/mobile-hero.jpg";
 
 const leftBadges = [
   { icon: Award, line1: "Premium", line2: "Quality" },
@@ -48,6 +48,12 @@ export default function ExportQuotationSection() {
   const [captchaInput, setCaptchaInput] = useState<string>("");
   const [captchaError, setCaptchaError] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const refreshCaptcha = useCallback(() => {
     setCaptchaCode(generateCaptchaCode());
@@ -74,10 +80,44 @@ export default function ExportQuotationSection() {
       id="quotation"
       className="relative w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
+      <style jsx>{`
+        @keyframes quotePanelEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes quoteBadgeEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .quote-panel-anim {
+          animation: quotePanelEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .quote-badge-anim {
+          animation: quoteBadgeEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           {/* LEFT COLUMN (5 cols) */}
-          <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] lg:col-span-5">
+          <div
+            style={{ animationDelay: mounted ? "0ms" : "0ms" }}
+            className="quote-panel-anim group/left flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_14px_30px_rgba(16,42,23,0.08)] lg:col-span-5"
+          >
             <div className="space-y-5 p-6 text-left sm:p-7">
               <div className="flex items-center gap-3.5">
                 <div className="flex items-center gap-2">
@@ -86,14 +126,19 @@ export default function ExportQuotationSection() {
                     alt="Indus Dates Logo"
                     width={38}
                     height={38}
-                    className="h-9 w-auto object-contain sm:h-10"
+                    sizes="40px"
+                    decoding="async"
+                    className="h-9 w-auto object-contain transition-transform duration-200 group-hover/left:scale-105 sm:h-10"
                   />
                 </div>
 
                 <span className="h-9 w-[1.5px] bg-[#D8D0BE]" />
 
                 <div className="flex items-center gap-2 text-[#111814]">
-                  <Globe strokeWidth={1.9} className="h-6 w-6 text-[#0E4D1B]" />
+                  <Globe
+                    strokeWidth={1.9}
+                    className="h-6 w-6 text-[#0E4D1B] transition-transform duration-300 group-hover/left:rotate-12"
+                  />
                   <div className="text-[11.5px] font-extrabold uppercase leading-[1.2] tracking-[0.05em]">
                     <span className="block">EXPORT</span>
                     <span className="block">INQUIRY</span>
@@ -103,7 +148,7 @@ export default function ExportQuotationSection() {
 
               <div className="pt-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="h-[3px] w-7 rounded-full bg-[#B91C1C]" />
+                  <span className="h-[3px] w-7 rounded-full bg-[#B91C1C] transition-all duration-300 group-hover/left:w-11" />
                   <span className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#991B1B]">
                     REQUEST A QUOTE
                   </span>
@@ -122,16 +167,19 @@ export default function ExportQuotationSection() {
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4">
-                {leftBadges.map((item) => {
+                {leftBadges.map((item, idx) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.line1 + item.line2}
-                      className="flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-white/90 px-2 py-3.5 text-center shadow-2xs"
+                      style={{
+                        animationDelay: mounted ? `${80 + idx * 55}ms` : "0ms",
+                      }}
+                      className="quote-badge-anim group/badge flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-white/90 px-2 py-3.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]/45 hover:bg-white hover:shadow-sm"
                     >
                       <Icon
                         strokeWidth={1.95}
-                        className="h-6 w-6 text-[#0E4D1B]"
+                        className="h-6 w-6 text-[#0E4D1B] transition-transform duration-200 group-hover/badge:scale-110 group-hover/badge:text-[#8F1E1C]"
                       />
                       <span className="mt-2 text-[11px] font-extrabold leading-[1.25] text-[#111814]">
                         {item.line1}
@@ -144,13 +192,18 @@ export default function ExportQuotationSection() {
               </div>
             </div>
 
-            <div className="relative mt-auto h-48 w-full overflow-hidden sm:h-52 lg:h-56">
+            <div className="group/photo relative mt-auto h-48 w-full overflow-hidden sm:h-52 lg:h-56">
               <Image
                 src={LEFT_DATES_IMAGE}
                 alt="Premium Pakistani Aseel Dates in wooden bowl"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
+                decoding="async"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover/left:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/left:translate-x-full"
               />
               <div
                 aria-hidden="true"
@@ -160,7 +213,10 @@ export default function ExportQuotationSection() {
           </div>
 
           {/* RIGHT COLUMN (7 cols) */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-5 text-left shadow-[0_8px_24px_rgba(16,42,23,0.05)] sm:p-6 lg:col-span-7">
+          <div
+            style={{ animationDelay: mounted ? "110ms" : "0ms" }}
+            className="quote-panel-anim flex flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-5 text-left shadow-[0_8px_24px_rgba(16,42,23,0.05)] transition-all duration-300 hover:border-[#D9A136]/80 hover:shadow-[0_14px_30px_rgba(16,42,23,0.08)] sm:p-6 lg:col-span-7"
+          >
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
@@ -173,7 +229,7 @@ export default function ExportQuotationSection() {
                       type="text"
                       required
                       placeholder="Enter your full name"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -188,7 +244,7 @@ export default function ExportQuotationSection() {
                       type="text"
                       required
                       placeholder="Enter your company name"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -204,7 +260,7 @@ export default function ExportQuotationSection() {
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select your country
@@ -230,7 +286,7 @@ export default function ExportQuotationSection() {
                       type="email"
                       required
                       placeholder="Enter your email address"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -246,7 +302,7 @@ export default function ExportQuotationSection() {
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select product
@@ -282,7 +338,7 @@ export default function ExportQuotationSection() {
                       type="text"
                       required
                       placeholder="e.g. 1 MT, 5 MT, 20 MT, 1 Container"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -298,7 +354,7 @@ export default function ExportQuotationSection() {
                     <input
                       type="text"
                       placeholder="e.g. Karachi, Jeddah, Dubai, Hamburg"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -312,7 +368,7 @@ export default function ExportQuotationSection() {
                     <select
                       required
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select Incoterm (e.g. FOB, CIF, CNF)
@@ -337,7 +393,7 @@ export default function ExportQuotationSection() {
                     <Box className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select packaging
@@ -367,7 +423,7 @@ export default function ExportQuotationSection() {
                     <CreditCard className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5850]" />
                     <select
                       defaultValue=""
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-8 text-[12px] text-[#111814] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                     >
                       <option value="" disabled>
                         Select payment term
@@ -390,7 +446,7 @@ export default function ExportQuotationSection() {
                   <textarea
                     rows={2}
                     placeholder="Type your message or any specific requirements (e.g. grade, pitted/un-pitted, private label, etc.)"
-                    className="w-full resize-none rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] py-2 pl-9 pr-3 text-[12px] text-[#111814] placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -399,7 +455,7 @@ export default function ExportQuotationSection() {
                 <label className="mb-1 block text-[11.5px] font-extrabold text-[#111814]">
                   Upload File (Optional)
                 </label>
-                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] px-3 py-2 text-[12px] text-[#4B5850] transition hover:border-[#0E4D1B] hover:bg-white">
+                <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#DCD4C3] bg-[#FCFBF8] px-3 py-2 text-[12px] text-[#4B5850] transition-colors duration-200 hover:border-[#0E4D1B] hover:bg-white">
                   <span className="flex items-center gap-2 truncate">
                     <Paperclip className="h-4 w-4 shrink-0 text-[#4B5850]" />
                     <span className="truncate">
@@ -434,9 +490,9 @@ export default function ExportQuotationSection() {
                       onClick={refreshCaptcha}
                       aria-label="Refresh captcha"
                       title="Refresh Captcha"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCD4C3] bg-white text-[#111814] transition hover:border-[#0E4D1B] hover:text-[#0E4D1B] cursor-pointer"
+                      className="group/ref inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DCD4C3] bg-white text-[#111814] transition-all duration-200 hover:border-[#0E4D1B] hover:text-[#0E4D1B] active:scale-95 cursor-pointer"
                     >
-                      <RefreshCw className="h-3.5 w-3.5" />
+                      <RefreshCw className="h-3.5 w-3.5 transition-transform duration-300 group-hover/ref:rotate-90" />
                     </button>
                   </div>
 
@@ -450,7 +506,7 @@ export default function ExportQuotationSection() {
                         if (captchaError) setCaptchaError("");
                       }}
                       placeholder="Enter captcha code *"
-                      className="w-full rounded-lg border border-[#DCD4C3] bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#111814] placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-[#6B776F] focus:border-[#0E4D1B] focus:outline-none"
+                      className="w-full rounded-lg border border-[#DCD4C3] bg-white px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-[#111814] placeholder:normal-case placeholder:tracking-normal placeholder:font-normal placeholder:text-[#6B776F] transition-colors duration-200 focus:border-[#0E4D1B] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -464,11 +520,11 @@ export default function ExportQuotationSection() {
                 <div className="flex flex-col gap-3 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-[#C81D1A] to-[#991513] px-6 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.04em] text-white shadow-xs transition hover:brightness-105 cursor-pointer sm:min-w-[235px]"
+                    className="group/sub relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-b from-[#C81D1A] to-[#991513] px-6 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.04em] text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98] cursor-pointer sm:min-w-[235px]"
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover/sub:-translate-y-0.5 group-hover/sub:translate-x-0.5" />
                     <span>SUBMIT INQUIRY</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/sub:translate-x-1" />
                   </button>
 
                   {submitted ? (

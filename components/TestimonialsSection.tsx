@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   Star,
   Handshake,
@@ -201,7 +202,7 @@ function CountryFlagBadge({
   };
 
   return (
-    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#EFE9DA] px-3 py-0.5">
+    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#EFE9DA] px-3 py-0.5 transition-colors duration-200 group-hover/card:bg-[#E7DEC7]">
       {renderFlag()}
       <span className="text-[10.5px] font-extrabold text-[#111814]">
         {country}
@@ -233,17 +234,27 @@ function BuyerPhoto({ item }: { item: TestimonialItem }) {
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={item.name}
+      fill
+      sizes="96px"
+      loading="eager"
+      decoding="async"
       onError={handleError}
-      className="h-full w-full object-cover object-top"
+      className="object-cover object-top transition-transform duration-500 ease-out group-hover/card:scale-105"
     />
   );
 }
 
 export default function TestimonialsSection() {
+  const [mounted, setMounted] = useState(false);
   const loopItems = [...testimonials, ...testimonials];
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   return (
     <section
@@ -259,6 +270,16 @@ export default function TestimonialsSection() {
             transform: translate3d(-50%, 0, 0);
           }
         }
+        @keyframes testimonialCardEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0) scale(0.985);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
         .testimonial-marquee-track {
           display: flex;
           width: max-content;
@@ -267,6 +288,11 @@ export default function TestimonialsSection() {
         }
         .testimonial-marquee-wrapper:hover .testimonial-marquee-track {
           animation-play-state: paused;
+        }
+        .testimonial-card-anim {
+          animation: testimonialCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+          will-change: transform, opacity;
         }
       `}</style>
 
@@ -294,16 +320,31 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Continuous Marquee Track (Pauses on Hover) */}
-        <div className="testimonial-marquee-wrapper relative mt-7 overflow-hidden">
+        <div className="testimonial-marquee-wrapper relative mt-7 overflow-hidden py-1">
           <div className="testimonial-marquee-track">
             {loopItems.map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="w-[295px] sm:w-[305px] shrink-0 px-2"
+                style={{
+                  animationDelay: mounted ? `${(idx % 6) * 60}ms` : "0ms",
+                }}
+                className="testimonial-card-anim w-[295px] sm:w-[305px] shrink-0 px-2"
               >
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-3.5 shadow-[0_4px_14px_rgba(16,42,23,0.04)] text-left transition-colors duration-200 hover:border-[#0E4D1B]/45 hover:bg-white">
+                <article className="group/card relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-3.5 shadow-[0_4px_14px_rgba(16,42,23,0.04)] text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_14px_28px_rgba(16,42,23,0.1)]">
+                  {/* Top Gold Accent Bar on Hover */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover/card:scale-x-100"
+                  />
+
+                  {/* Subtle Gloss Sweep on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/card:translate-x-full"
+                  />
+
                   <div className="flex items-start gap-3">
-                    <div className="flex h-28 sm:h-32 w-20 sm:w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2D8C3] bg-[#EFE9DA] text-[10px] font-bold text-[#5A675E]">
+                    <div className="relative flex h-28 sm:h-32 w-20 sm:w-22 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2D8C3] bg-[#EFE9DA] text-[10px] font-bold text-[#5A675E]">
                       <BuyerPhoto item={item} />
                     </div>
 
@@ -312,7 +353,7 @@ export default function TestimonialsSection() {
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Star
                             key={i}
-                            className="h-3.5 w-3.5 fill-[#E5A923] text-[#E5A923]"
+                            className="h-3.5 w-3.5 fill-[#E5A923] text-[#E5A923] transition-transform duration-200 group-hover/card:scale-110"
                           />
                         ))}
                       </div>
@@ -330,7 +371,7 @@ export default function TestimonialsSection() {
                   </div>
 
                   <div className="mt-3 pt-2 border-t border-[#EFE8D8]">
-                    <h3 className="text-[13px] sm:text-[13.5px] font-extrabold leading-tight text-[#111814]">
+                    <h3 className="text-[13px] sm:text-[13.5px] font-extrabold leading-tight text-[#111814] transition-colors duration-200 group-hover/card:text-[#0E4D1B]">
                       {item.name}
                     </h3>
                     <p className="mt-0.5 text-[10.5px] font-medium text-[#46534A] truncate">
@@ -356,11 +397,11 @@ export default function TestimonialsSection() {
               return (
                 <div
                   key={trust.line1 + trust.line2}
-                  className="flex items-center justify-center gap-2.5 px-2 text-left"
+                  className="group/tr flex items-center justify-center gap-2.5 px-2 text-left transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <Icon
                     strokeWidth={1.9}
-                    className="h-6 w-6 shrink-0 text-[#0E4D1B]"
+                    className="h-6 w-6 shrink-0 text-[#0E4D1B] transition-transform duration-200 group-hover/tr:scale-110 group-hover/tr:text-[#8F3D19]"
                   />
                   <span className="text-[11px] font-extrabold leading-[1.18] text-[#111814]">
                     {trust.line1}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,7 +14,7 @@ import {
   Package,
 } from "lucide-react";
 
-const EXPORT_IMAGE = "/indus-branding.jpeg";
+const EXPORT_IMAGE = "/indus-branding.jpg";
 
 const numberedSpecs = [
   {
@@ -49,11 +50,50 @@ const bottomTrustItems = [
 ];
 
 export default function QualitySpecifications() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <section
       id="specifications"
       className="relative w-full overflow-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-7 sm:py-9 lg:py-10 font-sans"
     >
+      <style jsx>{`
+        @keyframes qualityCardEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0) scale(0.985);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes qualityFrameEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .quality-card-anim {
+          animation: qualityCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .quality-frame-anim {
+          animation: qualityFrameEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Content Column (7 cols) */}
@@ -85,30 +125,38 @@ export default function QualitySpecifications() {
 
             {/* 01 - 04 Specification Cards */}
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4 pt-0.5">
-              {numberedSpecs.map((item) => {
+              {numberedSpecs.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.num}
-                    className="flex flex-col justify-between rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-3 text-left transition-colors duration-200 hover:border-[#0E4D1B]/45 hover:bg-white"
+                    style={{
+                      animationDelay: mounted ? `${idx * 65}ms` : "0ms",
+                    }}
+                    className="quality-card-anim group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-3 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_10px_22px_rgba(14,77,27,0.09)]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                    />
+
                     <div>
                       <div className="flex justify-center pb-2">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E5F0DE] text-[#0E4D1B]">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E5F0DE] text-[#0E4D1B] transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0E4D1B] group-hover:text-white">
                           <Icon strokeWidth={2} className="h-6 w-6" />
                         </span>
                       </div>
 
                       <div className="flex items-start gap-2">
-                        <span className="mt-0.5 inline-flex h-5 min-w-6 shrink-0 items-center justify-center rounded-[5px] bg-[#0B4A18] px-1.5 text-[10.5px] font-extrabold leading-none text-white">
+                        <span className="mt-0.5 inline-flex h-5 min-w-6 shrink-0 items-center justify-center rounded-[5px] bg-[#0B4A18] px-1.5 text-[10.5px] font-extrabold leading-none text-white transition-colors duration-200 group-hover:bg-[#8F3D19]">
                           {item.num}
                         </span>
-                        <h3 className="text-[12px] font-extrabold leading-[1.22] text-[#0A3B14]">
+                        <h3 className="text-[12px] font-extrabold leading-[1.22] text-[#0A3B14] transition-colors duration-200 group-hover:text-[#0E4D1B]">
                           {item.title}
                         </h3>
                       </div>
 
-                      <div className="mt-1.5 h-[2.5px] w-7 rounded-full bg-[#F0A818]" />
+                      <div className="mt-1.5 h-[2.5px] w-7 rounded-full bg-[#F0A818] transition-all duration-300 group-hover:w-11" />
                     </div>
 
                     <p className="mt-1.5 text-[10.5px] leading-[1.38] text-[#3B463E]">
@@ -123,10 +171,10 @@ export default function QualitySpecifications() {
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <Link
                 href="/our-dates#specifications"
-                className="group inline-flex w-fit items-center gap-2 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-[10.5px] font-extrabold tracking-[0.05em] text-white uppercase shadow-xs transition hover:bg-[#0A3A14]"
+                className="group/btn inline-flex w-fit items-center gap-2 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-[10.5px] font-extrabold tracking-[0.05em] text-white uppercase shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
               >
                 <span>VIEW PRODUCT SPECIFICATIONS</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
               </Link>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-0 sm:divide-x sm:divide-[#DDD5C4]">
@@ -135,13 +183,13 @@ export default function QualitySpecifications() {
                   return (
                     <div
                       key={trust.label}
-                      className={`flex items-center gap-1.5 text-left ${
+                      className={`group/tr flex items-center gap-1.5 text-left ${
                         idx > 0 ? "sm:pl-3" : ""
                       } ${idx < bottomTrustItems.length - 1 ? "sm:pr-3" : ""}`}
                     >
                       <Icon
                         strokeWidth={2}
-                        className="h-4 w-4 shrink-0 text-[#0E4D1B]"
+                        className="h-4 w-4 shrink-0 text-[#0E4D1B] transition-transform duration-200 group-hover/tr:scale-110"
                       />
                       <span className="text-[10.5px] font-extrabold text-[#111814]">
                         {trust.label}
@@ -154,15 +202,23 @@ export default function QualitySpecifications() {
           </div>
 
           {/* Right Framed Image Box Column (5 cols) */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#DFD5BE] bg-white p-2.5 shadow-[0_10px_28px_rgba(10,41,18,0.08)]">
+          <div
+            style={{ animationDelay: mounted ? "120ms" : "0ms" }}
+            className="quality-frame-anim lg:col-span-5"
+          >
+            <div className="group/img overflow-hidden rounded-2xl border border-[#DFD5BE] bg-white p-2.5 shadow-[0_10px_28px_rgba(10,41,18,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_16px_32px_rgba(10,41,18,0.12)]">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#EFECE4]">
                 <Image
                   src={EXPORT_IMAGE}
                   alt="Indus Dates packaging range from 500g to 50kg dried dates"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-contain object-center"
+                  decoding="async"
+                  className="object-contain object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/img:translate-x-full"
                 />
               </div>
             </div>

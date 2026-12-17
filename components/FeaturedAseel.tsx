@@ -298,6 +298,24 @@ export default function FeaturedAseel() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full overflow-x-hidden bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
+      <style jsx>{`
+        @keyframes featuredSlideEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .featured-slide-anim {
+          animation: featuredSlideEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
@@ -319,7 +337,7 @@ export default function FeaturedAseel() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous product slide"
-            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition-all duration-200 hover:-translate-x-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -328,33 +346,48 @@ export default function FeaturedAseel() {
             type="button"
             onClick={handleNext}
             aria-label="Next product slide"
-            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition hover:border-[#8F3D19] hover:text-[#8F3D19] cursor-pointer"
+            className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-10 w-10 items-center justify-center rounded-full border border-[#E5DEC9] bg-white text-[#111814] shadow-md transition-all duration-200 hover:translate-x-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] active:scale-95 cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center">
-            {/* Left Image Card (5 cols) - Exact Square & Full Resolution */}
+          <div
+            key={current.id}
+            className="featured-slide-anim grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center"
+          >
+            {/* Left Image Card (5 cols) - Exact Square & Fast Next/Image */}
             <div className="lg:col-span-5 min-w-0">
-              <div className="relative aspect-square w-full max-w-[430px] mx-auto overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)]">
-                {!imgFailed[current.id] ? (
-                  <img
-                    src={currentSrc}
-                    alt={`${current.titleGreen} ${current.titleBrown}`}
-                    onError={handleImgError}
-                    className="h-full w-full rounded-[16px] object-cover object-center transition duration-300"
+              <div className="group/card relative aspect-square w-full max-w-[430px] mx-auto overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_16px_32px_rgba(16,42,23,0.12)]">
+                <div className="relative h-full w-full overflow-hidden rounded-[16px]">
+                  {!imgFailed[current.id] ? (
+                    <Image
+                      src={currentSrc}
+                      alt={`${current.titleGreen} ${current.titleBrown}`}
+                      fill
+                      sizes="(max-width: 1023px) 92vw, 430px"
+                      priority
+                      decoding="async"
+                      onError={handleImgError}
+                      className="object-cover object-center transition-transform duration-500 ease-out group-hover/card:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-[#8F3D19]">
+                      Missing in {FEATURE_FOLDER}: {current.fileBase}
+                    </div>
+                  )}
+
+                  {/* Subtle Gloss Sheen on Hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/card:translate-x-full"
                   />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-[#8F3D19]">
-                    Missing in {FEATURE_FOLDER}: {current.fileBase}
-                  </div>
-                )}
+                </div>
 
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous product slide"
-                  className="lg:hidden absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-sm"
+                  className="lg:hidden absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-sm transition active:scale-95"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -362,7 +395,7 @@ export default function FeaturedAseel() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next product slide"
-                  className="lg:hidden absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-sm"
+                  className="lg:hidden absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-sm transition active:scale-95"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -378,13 +411,14 @@ export default function FeaturedAseel() {
                 </span>
 
                 {current.flagUrl && (
-                  <span className="overflow-hidden rounded-[3px] shadow-xs ring-1 ring-black/15">
+                  <span className="relative h-[20px] w-[30px] overflow-hidden rounded-[3px] shadow-xs ring-1 ring-black/15">
                     <Image
                       src={current.flagUrl}
                       alt={current.flagAlt || "Country Flag"}
-                      width={30}
-                      height={20}
-                      className="h-[20px] w-[30px] object-cover block"
+                      fill
+                      sizes="30px"
+                      unoptimized
+                      className="object-cover block"
                     />
                   </span>
                 )}
@@ -405,11 +439,11 @@ export default function FeaturedAseel() {
                   return (
                     <div
                       key={`${current.id}-${badge.line1}-${badge.line2}`}
-                      className="flex flex-col items-center justify-center px-1 text-center"
+                      className="group/badge flex flex-col items-center justify-center px-1 text-center transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       <Icon
                         strokeWidth={1.9}
-                        className="h-6 w-6 text-[#0E4D1B]"
+                        className="h-6 w-6 text-[#0E4D1B] transition-transform duration-200 group-hover/badge:scale-110 group-hover/badge:text-[#8F3D19]"
                       />
                       <span className="mt-1 text-[10.5px] sm:text-[11px] font-extrabold leading-tight text-[#111814]">
                         {badge.line1}
@@ -422,7 +456,7 @@ export default function FeaturedAseel() {
                 })}
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0]">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0] transition-colors duration-200 hover:border-[#D6CEBC]">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <MapPin
                     strokeWidth={2}
@@ -487,18 +521,18 @@ export default function FeaturedAseel() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href={current.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E4D1B] px-5 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition hover:bg-[#0A3A14]"
+                  className="group/btn inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E4D1B] px-5 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
                 >
                   <span>View Product Details</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
                 </Link>
 
                 <a
                   href="/catalog.pdf"
                   download
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D6CEBC] bg-white px-5 py-2.5 text-xs sm:text-[13px] font-bold text-[#111814] shadow-2xs transition hover:border-[#8F3D19] hover:text-[#8F3D19]"
+                  className="group/dl inline-flex items-center justify-center gap-2 rounded-xl border border-[#D6CEBC] bg-white px-5 py-2.5 text-xs sm:text-[13px] font-bold text-[#111814] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] hover:shadow-sm active:scale-[0.98]"
                 >
-                  <Download className="h-4 w-4 text-[#0E4D1B]" />
+                  <Download className="h-4 w-4 text-[#0E4D1B] transition-transform duration-200 group-hover/dl:translate-y-0.5" />
                   <span>Download Specification Sheet (PDF)</span>
                 </a>
               </div>
@@ -515,7 +549,7 @@ export default function FeaturedAseel() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to ${slide.titleGreen} ${slide.titleBrown}`}
-                className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                   active
                     ? "w-6 bg-[#0E4D1B]"
                     : "w-2.5 bg-[#C8C3B8] hover:bg-[#8F3D19]"

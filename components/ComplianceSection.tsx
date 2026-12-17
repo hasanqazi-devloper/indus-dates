@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const DEPARTMENT_FOLDER = "/deparmental";
@@ -79,11 +80,36 @@ function getDepartmentImageSrc(fileName: string): string {
 }
 
 export default function RegisteredCompliant() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <section
       id="registered-compliant"
       className="w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
+      <style jsx>{`
+        @keyframes complianceCardEnter {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.985);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .compliance-card-anim {
+          animation: complianceCardEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+          will-change: transform, opacity;
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Row: Left Brand Lockup | Vertical Divider | Right Registered & Compliant */}
         <div className="flex flex-col items-center justify-between gap-6 border-b border-[#EAE4D7] pb-7 md:flex-row">
@@ -93,7 +119,9 @@ export default function RegisteredCompliant() {
               alt="Indus Dates Logo"
               width={180}
               height={54}
-              className="h-12 w-auto object-contain"
+              sizes="180px"
+              priority
+              className="h-12 w-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
             />
 
             <div className="w-full rounded-full border border-[#E5C158] bg-[#4A1C12] px-3 py-0.5 text-center text-[10px] font-bold tracking-wide text-[#FFD800] shadow-xs">
@@ -124,20 +152,31 @@ export default function RegisteredCompliant() {
 
         {/* Bottom Grid: Uniform Uncropped Logos (5x2 on Desktop) */}
         <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
-          {registeredBodies.map((item) => (
+          {registeredBodies.map((item, idx) => (
             <div
               key={item.id}
-              className="flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white px-2 pt-2 pb-2.5 shadow-[0_2px_10px_rgba(14,77,27,0.04)] transition-colors duration-200 hover:border-[#0E4D1B]/35"
+              style={{
+                animationDelay: mounted ? `${(idx % 5) * 65}ms` : "0ms",
+              }}
+              className="compliance-card-anim group relative flex flex-col items-center justify-between overflow-hidden rounded-xl border border-[#E5DEC9] bg-white px-2 pt-2 pb-2.5 shadow-[0_2px_10px_rgba(14,77,27,0.04)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]"
             >
-              <div className="flex h-[116px] w-full items-center justify-center overflow-hidden">
+              {/* Subtle Top Gold Accent Bar on Hover */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+
+              <div className="flex h-[116px] w-full items-center justify-center overflow-hidden rounded-lg bg-gradient-to-b from-[#FAF7F0]/50 to-transparent">
                 <img
                   src={getDepartmentImageSrc(item.fileName)}
                   alt={item.alt}
+                  loading="eager"
+                  decoding="async"
                   className="h-[96px] sm:h-[104px] w-auto max-w-[92%] object-contain object-center"
                 />
               </div>
 
-              <span className="mt-1.5 w-full border-t border-[#F0ECE1] pt-1.5 text-center text-[10.5px] font-extrabold leading-tight tracking-wide text-[#1F2923]">
+              <span className="mt-1.5 w-full border-t border-[#F0ECE1] pt-1.5 text-center text-[10.5px] font-extrabold leading-tight tracking-wide text-[#1F2923] transition-colors duration-200 group-hover:text-[#0E4D1B]">
                 {item.name}
               </span>
             </div>
