@@ -299,25 +299,57 @@ export default function FeaturedAseel() {
       className="relative w-full overflow-x-hidden bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
-        @keyframes featuredSlideEnter {
+        @keyframes featuredImageCardIn {
           0% {
             opacity: 0;
-            transform: translate3d(0, 12px, 0) scale(0.99);
+            transform: translate3d(-18px, 14px, 0) scale(0.96);
           }
           100% {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
-        .featured-slide-anim {
-          animation: featuredSlideEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+        @keyframes featuredTextStaggerIn {
+          0% {
+            opacity: 0;
+            transform: translate3d(18px, 12px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        @keyframes featuredBadgePop {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 10px, 0) scale(0.94);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .featured-img-card-anim {
+          animation: featuredImageCardIn 0.56s cubic-bezier(0.22, 1, 0.36, 1)
             both;
+          will-change: transform, opacity;
+        }
+        .featured-text-anim {
+          animation: featuredTextStaggerIn 0.52s cubic-bezier(0.22, 1, 0.36, 1)
+            both;
+          will-change: transform, opacity;
+        }
+        .featured-badge-anim {
+          animation: featuredBadgePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <div
+          key={`header-${current.id}`}
+          className="featured-text-anim text-center"
+        >
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
             <span className="text-[11px] sm:text-[12px] font-extrabold tracking-[0.18em] text-[#111814] uppercase">
@@ -353,11 +385,16 @@ export default function FeaturedAseel() {
 
           <div
             key={current.id}
-            className="featured-slide-anim grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center"
+            className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-7 lg:items-center"
           >
-            {/* Left Image Card (5 cols) - Exact Square & Fast Next/Image */}
+            {/* Left Image Card (5 cols) */}
             <div className="lg:col-span-5 min-w-0">
-              <div className="group/card relative aspect-square w-full max-w-[430px] mx-auto overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_16px_32px_rgba(16,42,23,0.12)]">
+              <div className="featured-img-card-anim group/card relative aspect-square w-full max-w-[430px] mx-auto overflow-hidden rounded-[22px] border border-[#E5DEC9] bg-[#F7F3EA] p-2 shadow-[0_8px_24px_rgba(16,42,23,0.08)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_18px_34px_rgba(16,42,23,0.14)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover/card:scale-x-100"
+                />
+
                 <div className="relative h-full w-full overflow-hidden rounded-[16px]">
                   {!imgFailed[current.id] ? (
                     <Image
@@ -404,14 +441,17 @@ export default function FeaturedAseel() {
 
             {/* Right Specs Column (7 cols) */}
             <div className="lg:col-span-7 min-w-0 space-y-3 text-left">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F1E4] px-3 py-1 text-[11px] font-extrabold tracking-[0.06em] text-[#0E4D1B] uppercase">
+              <div
+                style={{ animationDelay: "60ms" }}
+                className="featured-text-anim flex items-center gap-2.5"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F1E4] px-3 py-1 text-[11px] font-extrabold tracking-[0.06em] text-[#0E4D1B] uppercase transition-colors duration-200 hover:bg-[#DCEAD3]">
                   <Building2 className="h-3.5 w-3.5 text-[#0E4D1B]" />
                   <span>{current.categoryPill}</span>
                 </span>
 
                 {current.flagUrl && (
-                  <span className="relative h-[20px] w-[30px] overflow-hidden rounded-[3px] shadow-xs ring-1 ring-black/15">
+                  <span className="relative h-[20px] w-[30px] overflow-hidden rounded-[3px] shadow-xs ring-1 ring-black/15 transition-transform duration-200 hover:scale-105">
                     <Image
                       src={current.flagUrl}
                       alt={current.flagAlt || "Country Flag"}
@@ -424,22 +464,29 @@ export default function FeaturedAseel() {
                 )}
               </div>
 
-              <h3 className="font-sans text-[24px] sm:text-[30px] font-extrabold tracking-[-0.02em] leading-[1.15]">
+              <h3
+                style={{ animationDelay: "120ms" }}
+                className="featured-text-anim font-sans text-[24px] sm:text-[30px] font-extrabold tracking-[-0.02em] leading-[1.15]"
+              >
                 <span className="text-[#0E4D1B]">{current.titleGreen} </span>
                 <span className="text-[#8F3D19]">{current.titleBrown}</span>
               </h3>
 
-              <p className="text-[13px] sm:text-[13.5px] font-medium leading-[1.55] text-[#1F2923]">
+              <p
+                style={{ animationDelay: "180ms" }}
+                className="featured-text-anim text-[13px] sm:text-[13.5px] font-medium leading-[1.55] text-[#1F2923]"
+              >
                 {current.description}
               </p>
 
               <div className="grid grid-cols-5 divide-x divide-[#E8E2D4] pt-0.5 pb-1.5">
-                {current.badges.map((badge) => {
+                {current.badges.map((badge, bIdx) => {
                   const Icon = badge.icon;
                   return (
                     <div
                       key={`${current.id}-${badge.line1}-${badge.line2}`}
-                      className="group/badge flex flex-col items-center justify-center px-1 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                      style={{ animationDelay: `${220 + bIdx * 55}ms` }}
+                      className="featured-badge-anim group/badge flex flex-col items-center justify-center px-1 text-center transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       <Icon
                         strokeWidth={1.9}
@@ -456,8 +503,11 @@ export default function FeaturedAseel() {
                 })}
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0] transition-colors duration-200 hover:border-[#D6CEBC]">
-                <div className="flex items-start gap-2.5 min-w-0">
+              <div
+                style={{ animationDelay: "340ms" }}
+                className="featured-text-anim grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-[#F4EFE4] px-4 py-3 border border-[#EAE2D0] transition-all duration-200 hover:border-[#D9A136] hover:bg-[#F7F3EA]"
+              >
+                <div className="flex items-start gap-2.5 min-w-0 transition-transform duration-200 hover:translate-x-0.5">
                   <MapPin
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
@@ -472,7 +522,7 @@ export default function FeaturedAseel() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 min-w-0">
+                <div className="flex items-start gap-2.5 min-w-0 transition-transform duration-200 hover:translate-x-0.5">
                   <Package
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
@@ -487,7 +537,7 @@ export default function FeaturedAseel() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 min-w-0">
+                <div className="flex items-start gap-2.5 min-w-0 transition-transform duration-200 hover:translate-x-0.5">
                   <Container
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
@@ -502,7 +552,7 @@ export default function FeaturedAseel() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2.5 min-w-0">
+                <div className="flex items-start gap-2.5 min-w-0 transition-transform duration-200 hover:translate-x-0.5">
                   <Ship
                     strokeWidth={2}
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]"
@@ -518,7 +568,10 @@ export default function FeaturedAseel() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div
+                style={{ animationDelay: "400ms" }}
+                className="featured-text-anim flex flex-wrap items-center gap-3 pt-1"
+              >
                 <Link
                   href={current.href}
                   className="group/btn inline-flex items-center justify-center gap-2 rounded-xl bg-[#0E4D1B] px-5 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
