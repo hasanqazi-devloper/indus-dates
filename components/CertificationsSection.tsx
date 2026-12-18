@@ -79,12 +79,12 @@ const certifications: CertificationItem[] = [
     badge: "PHYTOSANITARY CERTIFICATE",
     title: "Export Phytosanitary Compliance",
   },
-  {
-    id: "plant-protection",
+{
+    id: "nafsa",
     order: 9,
-    fileName: "9.DEPARTMENT OF PLANT PROTECTION.png",
-    badge: "DEPARTMENT OF PLANT PROTECTION",
-    title: "Department of Plant Protection Approved",
+    fileName: "9.NAFSA.png",
+    badge: "NAFSA",
+    title: "National Agri-Trade & Food Safety Authority",
   },
   {
     id: "gmp",

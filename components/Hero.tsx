@@ -268,14 +268,8 @@ function ActionButton({
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   const current = heroSlides[activeIndex];
-
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(raf);
-  }, []);
 
   const handlePrev = useCallback(() => {
     setActiveIndex((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
@@ -300,44 +294,13 @@ export default function Hero() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
     >
-      <style jsx>{`
-        @keyframes heroContentEnter {
-          0% {
-            opacity: 0;
-            transform: translate3d(0, 10px, 0);
-          }
-          100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-          }
-        }
-        @keyframes heroStripEnter {
-          0% {
-            opacity: 0;
-            transform: translate3d(0, 14px, 0);
-          }
-          100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-          }
-        }
-        .hero-content-anim {
-          animation: heroContentEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-          will-change: transform, opacity;
-        }
-        .hero-strip-anim {
-          animation: heroStripEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-          will-change: transform, opacity;
-        }
-      `}</style>
-
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
         {/* Smooth Horizontal Image Track */}
         <div className="relative h-[225px] sm:h-[265px] w-full overflow-hidden bg-[#F4F1EA]">
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            className="flex h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
           >
             {heroSlides.map((slide, idx) => (
               <div
@@ -385,7 +348,7 @@ export default function Hero() {
         {/* Mobile Content Block */}
         <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
           <div className="min-h-[265px] flex flex-col justify-between">
-            <div key={`mob-top-${current.id}`} className="hero-content-anim">
+            <div>
               <div className="inline-flex items-center justify-center gap-2">
                 <span className="h-[2px] w-4 bg-[#E6A03C]" />
                 <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
@@ -430,11 +393,7 @@ export default function Hero() {
             </div>
 
             {/* Lower Mobile Buttons Position */}
-            <div
-              key={`mob-cta-${current.id}`}
-              style={{ animationDelay: "90ms" }}
-              className="hero-content-anim mt-6 flex flex-wrap items-center justify-center gap-2.5"
-            >
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
               <ActionButton
                 label={current.primaryCta.label}
                 href={current.primaryCta.href}
@@ -467,10 +426,7 @@ export default function Hero() {
           </div>
 
           {/* Mobile 2x2 Clean Highlights Grid */}
-          <div
-            style={{ animationDelay: mounted ? "120ms" : "0ms" }}
-            className="hero-strip-anim mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs"
-          >
+          <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
             {mobileHighlights.map((item) => {
               const Icon = item.icon;
               return (
@@ -505,7 +461,7 @@ export default function Hero() {
           {/* Smooth Horizontal Desktop Image Track */}
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-            className="flex min-h-[455px] w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            className="flex min-h-[455px] w-full transition-transform duration-700 ease-out will-change-transform"
           >
             {heroSlides.map((slide, idx) => (
               <div
@@ -554,13 +510,10 @@ export default function Hero() {
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          {/* Foreground Left Content (Locked Heading & Lower Button Position Across All 4 Slides) */}
+          {/* Foreground Left Content */}
           <div className="pointer-events-none absolute inset-0 z-10 mx-auto max-w-7xl px-14 pt-9 pb-10">
             <div className="pointer-events-auto flex min-h-[372px] max-w-[515px] flex-col justify-between">
-              <div
-                key={`desk-top-${current.id}`}
-                className="hero-content-anim space-y-2.5"
-              >
+              <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
@@ -607,11 +560,7 @@ export default function Hero() {
 
               {/* Lower Fixed Anchor for Buttons & Dots */}
               <div className="pt-5 space-y-2.5">
-                <div
-                  key={`desk-cta-${current.id}`}
-                  style={{ animationDelay: "90ms" }}
-                  className="hero-content-anim flex flex-wrap items-center gap-3"
-                >
+                <div className="flex flex-wrap items-center gap-3">
                   <ActionButton
                     label={current.primaryCta.label}
                     href={current.primaryCta.href}
@@ -649,10 +598,7 @@ export default function Hero() {
         </div>
 
         {/* Overlapping 6-Item Desktop Strip */}
-        <div
-          style={{ animationDelay: mounted ? "120ms" : "0ms" }}
-          className="hero-strip-anim relative z-20 mx-auto -mt-7 max-w-7xl px-8"
-        >
+        <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
           <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
             {desktopHighlights.map((item) => {
               const Icon = item.icon;
