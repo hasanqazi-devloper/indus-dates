@@ -701,11 +701,11 @@ const airFreightPoints = [
 const portsOfLoading = [
     {
         name: "Karachi Port",
-        image: "/export/port-karachi.jpg",
+        image: "/export/Karachi Port.jpeg",
     },
     {
         name: "Port Qasim",
-        image: "/export/port-qasim.jpg",
+        image: "/export/Port Qasim.jpeg",
     },
 ];
 
@@ -814,7 +814,7 @@ export default function ExportMarketsPage() {
             {/* 01. HERO BANNER + TRUST BAR */}
             <header className="relative w-full overflow-hidden bg-[#063612] text-white">
                 <Image
-                    src="/hero.jpg"
+                    src="/export/Hero Banner 2.jpeg"
                     alt="Pakistani Aseel dates and international export container ship"
                     fill
                     priority
@@ -995,7 +995,7 @@ export default function ExportMarketsPage() {
                                 <div className="grid sm:grid-cols-12 items-stretch">
                                     <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#063612]">
                                         <Image
-                                            src="/cta-banner.jpg"
+                                            src="/export/Bulk & FCl Sea Freight.jpeg"
                                             alt="Bulk FCL sea freight container ship"
                                             fill
                                             sizes="(max-width: 1024px) 100vw, 33vw"
@@ -1046,7 +1046,7 @@ export default function ExportMarketsPage() {
                                 <div className="grid sm:grid-cols-12 items-stretch">
                                     <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#2D140D]">
                                         <Image
-                                            src="/export/air-cargo.jpg"
+                                            src="/export/Express Air Freight.png"
                                             alt="Express air freight cargo aircraft"
                                             fill
                                             sizes="(max-width: 1024px) 100vw, 33vw"
