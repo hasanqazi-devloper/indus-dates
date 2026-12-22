@@ -69,11 +69,8 @@ function ScrollReveal({
         <div
             ref={ref}
             style={{ transitionDelay: `${delay}ms` }}
-            className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
-                visible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-6"
-            } ${className}`}
+            className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                } ${className}`}
         >
             {children}
         </div>
@@ -188,10 +185,22 @@ const featuredMarkets = [
 function getCurveGeometry(route: ExportRoute) {
     const cx = (PAKISTAN_ORIGIN.x + route.x) / 2;
     const cy = Math.min(PAKISTAN_ORIGIN.y, route.y) - 36;
-    return { cx, cy, pathD: `M ${PAKISTAN_ORIGIN.x} ${PAKISTAN_ORIGIN.y} Q ${cx} ${cy} ${route.x} ${route.y}` };
+    return {
+        cx,
+        cy,
+        pathD: `M ${PAKISTAN_ORIGIN.x} ${PAKISTAN_ORIGIN.y} Q ${cx} ${cy} ${route.x} ${route.y}`,
+    };
 }
 
-function sampleQuadBezier(t: number, x0: number, y0: number, cx: number, cy: number, x1: number, y1: number) {
+function sampleQuadBezier(
+    t: number,
+    x0: number,
+    y0: number,
+    cx: number,
+    cy: number,
+    x1: number,
+    y1: number
+) {
     const inv = 1 - t;
     const x = inv * inv * x0 + 2 * inv * t * cx + t * t * x1;
     const y = inv * inv * y0 + 2 * inv * t * cy + t * t * y1;
@@ -206,7 +215,7 @@ function CountryFlag({ iso2, name }: { iso2: string; name: string }) {
 
     if (failed) {
         return (
-            <span className="inline-flex h-5 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#D4DDD1] bg-[#0B5A18] text-[10px] font-black uppercase text-[#FFD000]">
+            <span className="inline-flex h-5 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#E5DEC9] bg-[#0E4D1B] text-[10px] font-black uppercase text-[#F4B41A]">
                 {iso2}
             </span>
         );
@@ -221,7 +230,7 @@ function CountryFlag({ iso2, name }: { iso2: string; name: string }) {
             height={20}
             loading="lazy"
             onError={() => setFailed(true)}
-            className="h-5 w-8 shrink-0 rounded-[3px] border border-[#D6DFD3] object-cover shadow-2xs"
+            className="h-5 w-8 shrink-0 rounded-[3px] border border-[#E5DEC9] object-cover shadow-2xs"
         />
     );
 }
@@ -230,13 +239,13 @@ function RegionLandmarkIcon({ region }: { region: string }) {
     switch (region) {
         case "MIDDLE EAST":
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#1F2922]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0E4D1B]" aria-hidden="true">
                     <path d="M12 2l1.2 11.5L15 22H9l1.8-8.5L12 2z" />
                 </svg>
             );
         case "EUROPE":
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0B5A18]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0E4D1B]" aria-hidden="true">
                     <circle cx="12" cy="4" r="1.5" />
                     <circle cx="17.6" cy="6.4" r="1.5" />
                     <circle cx="20" cy="12" r="1.5" />
@@ -249,25 +258,25 @@ function RegionLandmarkIcon({ region }: { region: string }) {
             );
         case "NORTH AMERICA":
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#1F2922]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#8F3D19]" aria-hidden="true">
                     <path d="M11 2h2v3h3v2h-1.5l1 5H18v10H6V12h2.5l1-5H8V5h3V2z" />
                 </svg>
             );
         case "ASIA":
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#1F2922]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0E4D1B]" aria-hidden="true">
                     <path d="M3 6c3 1.2 6 1.5 9 1.5S18 7.2 21 6v2h-2v13h-2.5v-8h-5v8H7V8H3V6zm6 2v3h6V8H9z" />
                 </svg>
             );
         case "AFRICA":
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#8F470B]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#8F3D19]" aria-hidden="true">
                     <path d="M2 19L9.5 6 17 19H2zm11.5 0L17.5 12 22 19h-8.5z" />
                 </svg>
             );
         default:
             return (
-                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0B5A18]" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-6 w-6 fill-[#0E4D1B]" aria-hidden="true">
                     <path d="M2 18c2.2-5 5.4-8.5 9.2-10.2-1.5 3-2 6.4-1.4 10.2H2zm8.5 0c.8-4.4 2.8-8 6-10.6-1 3.6-1 7.2.2 10.6h-6.2zm7.2 0c.6-2.5 1.8-4.8 3.6-6.7.3 2.3.2 4.5-.2 6.7h-3.4z" />
                 </svg>
             );
@@ -286,19 +295,22 @@ function ShipToken({
     scale?: number;
 }) {
     return (
-        <g transform={`translate(${x}, ${y}) rotate(${angle}) scale(${scale})`} className="pointer-events-none">
+        <g
+            transform={`translate(${x}, ${y}) rotate(${angle}) scale(${scale})`}
+            className="pointer-events-none"
+        >
             <rect
                 x="-9.5"
                 y="-4"
                 width="19"
                 height="8"
                 rx="2"
-                fill="#063612"
-                stroke="#FFD000"
+                fill="#0E4D1B"
+                stroke="#F4B41A"
                 strokeWidth="1.25"
             />
-            <polygon points="9.5,-3 14,0 9.5,3" fill="#D9161E" />
-            <rect x="-5.5" y="-1.9" width="4.5" height="3.8" rx="0.7" fill="#FFD000" />
+            <polygon points="9.5,-3 14,0 9.5,3" fill="#B9121D" />
+            <rect x="-5.5" y="-1.9" width="4.5" height="3.8" rx="0.7" fill="#F4B41A" />
             <rect x="0.5" y="-1.9" width="4.5" height="3.8" rx="0.7" fill="#FFFFFF" />
         </g>
     );
@@ -372,38 +384,47 @@ function ExportMarketsMapAndGrid({
     const activeRoute = mapRoutes.find((r) => r.name === activeCountry) ?? null;
 
     return (
-        <section className="w-full border-b border-[#E2E8DF] bg-[#F7FAF6] py-8 sm:py-10">
-            <div className="mx-auto max-w-[1440px] space-y-6 px-4 sm:px-8 lg:px-12">
+        <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
+            <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                 {/* 02. GLOBAL EXPORT MAP */}
                 <ScrollReveal>
-                    <div className="rounded-3xl border border-[#C9DEC6] bg-white px-4 py-4 sm:px-6 sm:py-5 shadow-[0_6px_22px_rgba(11,90,24,0.07)] transition-all duration-300 hover:shadow-[0_12px_28px_rgba(11,90,24,0.12)]">
+                    <div className="group relative overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white px-4 py-4 sm:px-6 sm:py-5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_14px_30px_rgba(14,77,27,0.12)]">
+                        <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                        />
                         <div className="grid items-center gap-5 lg:grid-cols-12">
-                            <div className="lg:col-span-3 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#C9B08A] pb-4 lg:pb-0 lg:pr-5">
-                                <span className="h-1.5 w-14 rounded-full bg-[#B46514]" />
-                                <h2 className="mt-2 font-sans text-[30px] sm:text-[36px] font-black leading-[0.98] tracking-[-0.02em] text-[#0B5A18]">
+                            <div className="lg:col-span-3 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#E5DEC9] pb-4 lg:pb-0 lg:pr-5">
+                                <div className="flex items-center gap-2">
+                                    <span className="h-[2.5px] w-7 rounded-full bg-[#D9A136]" />
+                                    <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0E4D1B]">
+                                        WORLDWIDE REACH
+                                    </span>
+                                </div>
+                                <h2 className="mt-2 font-sans text-[28px] sm:text-[34px] font-extrabold leading-[1.04] tracking-[-0.025em] text-[#0E4D1B]">
                                     GLOBAL
-                                    <span className="block text-[#A95B12]">EXPORT MAP</span>
+                                    <span className="block text-[#8F3D19]">EXPORT MAP</span>
                                 </h2>
-                                <p className="mt-2.5 max-w-[260px] text-[13.5px] sm:text-[14.5px] font-medium leading-[1.38] text-[#1A241D]">
+                                <p className="mt-2.5 max-w-[260px] text-[13px] sm:text-[14px] font-medium leading-[1.45] text-[#2B352E]">
                                     Our premium Pakistani dates are exported to{" "}
-                                    <strong className="font-black text-[#B8141B]">50+ countries</strong>{" "}
+                                    <strong className="font-extrabold text-[#B9121D]">50+ countries</strong>{" "}
                                     across North America, Europe, Middle East, Asia, Africa and Oceania.
                                 </p>
 
                                 <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4E8] px-2.5 py-1 text-[#0B5A18]">
-                                        <span className="h-2 w-2 rounded-full bg-[#0B5A18]" />
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F1E4] px-2.5 py-1 text-[#0E4D1B]">
+                                        <span className="h-2 w-2 rounded-full bg-[#0E4D1B]" />
                                         Origin: Pakistan
                                     </span>
-                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDECEC] px-2.5 py-1 text-[#B8141B]">
-                                        <span className="h-2 w-2 rounded-full bg-[#D9161E]" />
+                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDECEC] px-2.5 py-1 text-[#B9121D]">
+                                        <span className="h-2 w-2 rounded-full bg-[#E11D2A]" />
                                         {activeCountry ? `Ship route: ${activeCountry}` : "24 markets active"}
                                     </span>
                                 </div>
                             </div>
 
                             <div className="lg:col-span-9">
-                                <div className="relative overflow-hidden rounded-2xl border border-[#DCE8D8] bg-[#F7FBF5]">
+                                <div className="relative overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]">
                                     <Image
                                         src="/export/wordMap.jpeg"
                                         alt="World map export destinations from Pakistan"
@@ -423,7 +444,10 @@ function ExportMarketsMapAndGrid({
                                             const isActive = activeCountry === route.name;
                                             const { pathD } = getCurveGeometry(route);
                                             const delay = idx * 0.015;
-                                            const localP = Math.max(0, Math.min(1, (loadProgress - delay) / (1 - delay)));
+                                            const localP = Math.max(
+                                                0,
+                                                Math.min(1, (loadProgress - delay) / (1 - delay))
+                                            );
 
                                             return (
                                                 <path
@@ -431,12 +455,18 @@ function ExportMarketsMapAndGrid({
                                                     d={pathD}
                                                     pathLength={1}
                                                     fill="none"
-                                                    stroke={isActive ? "#B80D14" : "#D9161E"}
+                                                    stroke={isActive ? "#8F3D19" : "#D9161E"}
                                                     strokeWidth={isActive ? 2.5 : 1.1}
                                                     strokeDasharray={isActive ? undefined : "4 4"}
                                                     strokeLinecap="round"
                                                     strokeDashoffset={activeCountry ? 0 : 1 - localP}
-                                                    opacity={activeCountry ? (isActive ? 1 : 0.14) : Math.min(1, localP * 1.4) * 0.55}
+                                                    opacity={
+                                                        activeCountry
+                                                            ? isActive
+                                                                ? 1
+                                                                : 0.14
+                                                            : Math.min(1, localP * 1.4) * 0.55
+                                                    }
                                                 />
                                             );
                                         })}
@@ -444,7 +474,10 @@ function ExportMarketsMapAndGrid({
                                         {!activeRoute &&
                                             mapRoutes.map((route, idx) => {
                                                 const delay = idx * 0.015;
-                                                const localP = Math.max(0, Math.min(1, (loadProgress - delay) / (1 - delay)));
+                                                const localP = Math.max(
+                                                    0,
+                                                    Math.min(1, (loadProgress - delay) / (1 - delay))
+                                                );
                                                 if (localP <= 0 || localP >= 1) return null;
 
                                                 const { cx, cy } = getCurveGeometry(route);
@@ -470,27 +503,28 @@ function ExportMarketsMapAndGrid({
                                                 );
                                             })}
 
-                                        {activeRoute && (() => {
-                                            const { cx, cy } = getCurveGeometry(activeRoute);
-                                            const pt = sampleQuadBezier(
-                                                focusedProgress,
-                                                PAKISTAN_ORIGIN.x,
-                                                PAKISTAN_ORIGIN.y,
-                                                cx,
-                                                cy,
-                                                activeRoute.x,
-                                                activeRoute.y
-                                            );
-                                            return (
-                                                <ShipToken
-                                                    key={`focus-ship-${activeRoute.name}-${focusNonce}`}
-                                                    x={pt.x}
-                                                    y={pt.y}
-                                                    angle={pt.angle}
-                                                    scale={1.08}
-                                                />
-                                            );
-                                        })()}
+                                        {activeRoute &&
+                                            (() => {
+                                                const { cx, cy } = getCurveGeometry(activeRoute);
+                                                const pt = sampleQuadBezier(
+                                                    focusedProgress,
+                                                    PAKISTAN_ORIGIN.x,
+                                                    PAKISTAN_ORIGIN.y,
+                                                    cx,
+                                                    cy,
+                                                    activeRoute.x,
+                                                    activeRoute.y
+                                                );
+                                                return (
+                                                    <ShipToken
+                                                        key={`focus-ship-${activeRoute.name}-${focusNonce}`}
+                                                        x={pt.x}
+                                                        y={pt.y}
+                                                        angle={pt.angle}
+                                                        scale={1.08}
+                                                    />
+                                                );
+                                            })()}
 
                                         {mapRoutes.map((route) => {
                                             const isActive = activeCountry === route.name;
@@ -512,7 +546,7 @@ function ExportMarketsMapAndGrid({
                                                         cx={route.x}
                                                         cy={route.y}
                                                         r={isActive ? 6.5 : 4.2}
-                                                        fill={isActive ? "#063612" : "#D9161E"}
+                                                        fill={isActive ? "#0E4D1B" : "#D9161E"}
                                                         stroke="#FFFFFF"
                                                         strokeWidth="1.6"
                                                     />
@@ -521,9 +555,8 @@ function ExportMarketsMapAndGrid({
                                                             x={route.align === "right" ? route.x - 8 : route.x + 8}
                                                             y={route.y + 3.5}
                                                             textAnchor={route.align === "right" ? "end" : "start"}
-                                                            className={`text-[10.5px] font-black ${
-                                                                isActive ? "fill-[#063612]" : "fill-[#111814]"
-                                                            }`}
+                                                            className={`text-[10.5px] font-black ${isActive ? "fill-[#0E4D1B]" : "fill-[#111814]"
+                                                                }`}
                                                             opacity={activeCountry && !isActive ? 0.42 : 1}
                                                             style={{
                                                                 paintOrder: "stroke",
@@ -532,15 +565,24 @@ function ExportMarketsMapAndGrid({
                                                                 strokeLinejoin: "round",
                                                             }}
                                                         >
-                                                            {route.name === "United Kingdom (UK)" ? "UK" : route.name}
+                                                            {route.name === "United Kingdom (UK)"
+                                                                ? "UK"
+                                                                : route.name}
                                                         </text>
                                                     )}
                                                 </g>
                                             );
                                         })}
 
-                                        <g transform={`translate(${PAKISTAN_ORIGIN.x}, ${PAKISTAN_ORIGIN.y})`}>
-                                            <circle r="15.5" fill="#0B5A18" stroke="#FFFFFF" strokeWidth="2.4" />
+                                        <g
+                                            transform={`translate(${PAKISTAN_ORIGIN.x}, ${PAKISTAN_ORIGIN.y})`}
+                                        >
+                                            <circle
+                                                r="15.5"
+                                                fill="#0E4D1B"
+                                                stroke="#FFFFFF"
+                                                strokeWidth="2.4"
+                                            />
                                             <path
                                                 d="M 3.5 -6.5 A 7.5 7.5 0 1 0 3.5 6.5 A 5.8 5.8 0 1 1 3.5 -6.5 Z"
                                                 fill="#FFFFFF"
@@ -552,7 +594,7 @@ function ExportMarketsMapAndGrid({
                                             <text
                                                 y="29"
                                                 textAnchor="middle"
-                                                className="fill-[#0B5A18] text-[12.5px] font-black"
+                                                className="fill-[#0E4D1B] text-[12.5px] font-black"
                                                 style={{
                                                     paintOrder: "stroke",
                                                     stroke: "#FFFFFF",
@@ -572,16 +614,16 @@ function ExportMarketsMapAndGrid({
                 {/* 03. FEATURED EXPORT MARKETS */}
                 <ScrollReveal delay={100}>
                     <div className="relative">
-                        <div className="relative z-10 inline-flex items-center gap-2.5 rounded-t-2xl rounded-br-2xl bg-gradient-to-r from-[#063612] via-[#0B5A18] to-[#136B20] px-6 py-2.5 text-white shadow-sm">
-                            <Globe className="h-5 w-5 text-[#FFD000]" />
-                            <span className="text-sm sm:text-base font-black uppercase tracking-wide">
+                        <div className="relative z-10 inline-flex items-center gap-2.5 rounded-t-2xl rounded-br-2xl bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-6 py-2.5 text-white shadow-sm">
+                            <Globe className="h-5 w-5 text-[#F4B41A]" />
+                            <span className="text-sm sm:text-base font-extrabold uppercase tracking-wide">
                                 24+ FEATURED EXPORT MARKETS
                             </span>
                         </div>
 
-                        <div className="-mt-1 overflow-hidden rounded-b-3xl rounded-tr-3xl border border-[#0B5A18] bg-white shadow-[0_6px_18px_rgba(11,90,24,0.06)]">
+                        <div className="-mt-1 overflow-hidden rounded-b-[20px] rounded-tr-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)]">
                             <div className="grid lg:grid-cols-12 items-stretch">
-                                <div className="group relative min-h-[210px] lg:col-span-3 overflow-hidden bg-[#063612]">
+                                <div className="group relative min-h-[210px] lg:col-span-3 overflow-hidden bg-[#072E11]">
                                     <Image
                                         src="/mobile-hero.jpg"
                                         alt="Pakistani Aseel dates in wooden bowl"
@@ -596,8 +638,8 @@ function ExportMarketsMapAndGrid({
                                 </div>
 
                                 <div className="lg:col-span-9 p-3 sm:p-4">
-                                    <div className="overflow-hidden rounded-2xl border border-[#DCE5D9] bg-white">
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E3EAE1]">
+                                    <div className="overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white">
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#EAE4D7]">
                                             {[0, 1, 2, 3].map((colIndex) => {
                                                 const colMarkets = featuredMarkets.filter(
                                                     (_, i) => i % 4 === colIndex
@@ -605,7 +647,7 @@ function ExportMarketsMapAndGrid({
                                                 return (
                                                     <ul
                                                         key={`market-col-${colIndex}`}
-                                                        className="divide-y divide-[#EAEFE8]"
+                                                        className="divide-y divide-[#F1ECE0]"
                                                     >
                                                         {colMarkets.map((market) => {
                                                             const isHighlighted = activeCountry === market.name;
@@ -619,11 +661,10 @@ function ExportMarketsMapAndGrid({
                                                                             activeCountry === market.name ? null : market.name
                                                                         )
                                                                     }
-                                                                    className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[14px] font-extrabold transition-all duration-200 ${
-                                                                        isHighlighted
-                                                                            ? "bg-[#E8F4E6] text-[#063612] translate-x-0.5"
-                                                                            : "text-[#111814] hover:bg-[#F3F9F1] hover:translate-x-0.5"
-                                                                    }`}
+                                                                    className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${isHighlighted
+                                                                            ? "bg-[#E9F1E4] text-[#0E4D1B] translate-x-0.5"
+                                                                            : "text-[#111814] hover:bg-[#FAF6EE] hover:translate-x-0.5"
+                                                                        }`}
                                                                 >
                                                                     <CountryFlag
                                                                         iso2={market.iso2}
@@ -667,19 +708,19 @@ const shippingSummary = [
     {
         title: "SEA FREIGHT (FCL)",
         subtitle: "Full Container Load",
-        accent: "text-[#B8141B]",
+        accent: "text-[#B9121D]",
         icon: Ship,
     },
     {
         title: "AIR FREIGHT",
         subtitle: "Samples & Urgent Shipments",
-        accent: "text-[#0B5A18]",
+        accent: "text-[#0E4D1B]",
         icon: Plane,
     },
     {
         title: "COURIER EXPRESS",
         subtitle: "Small Samples & Documents",
-        accent: "text-[#8F470B]",
+        accent: "text-[#8F3D19]",
         icon: Truck,
     },
 ];
@@ -712,7 +753,7 @@ const portsOfLoading = [
 const podRegions = [
     {
         region: "MIDDLE EAST",
-        tone: "from-[#F6E9C8] to-[#EFE0B8]",
+        tone: "from-[#FAF6EE] to-[#F4EFE4]",
         ports: [
             "Jebel Ali (UAE)",
             "Jeddah Islamic Port (Saudi Arabia)",
@@ -724,7 +765,7 @@ const podRegions = [
     },
     {
         region: "EUROPE",
-        tone: "from-[#DCEAD7] to-[#CEE0C8]",
+        tone: "from-[#E9F1E4] to-[#DCE8D6]",
         ports: [
             "Rotterdam (Netherlands)",
             "Hamburg (Germany)",
@@ -733,7 +774,7 @@ const podRegions = [
     },
     {
         region: "NORTH AMERICA",
-        tone: "from-[#F6E9C8] to-[#EFE0B8]",
+        tone: "from-[#FAF6EE] to-[#F4EFE4]",
         ports: [
             "New York Port (USA)",
             "Los Angeles Port (USA)",
@@ -742,7 +783,7 @@ const podRegions = [
     },
     {
         region: "ASIA",
-        tone: "from-[#DCEAD7] to-[#CEE0C8]",
+        tone: "from-[#E9F1E4] to-[#DCE8D6]",
         ports: [
             "Singapore Port (Singapore)",
             "Port Klang (Malaysia)",
@@ -753,12 +794,12 @@ const podRegions = [
     },
     {
         region: "AFRICA",
-        tone: "from-[#F6E9C8] to-[#EFE0B8]",
+        tone: "from-[#FAF6EE] to-[#F4EFE4]",
         ports: ["Port Said (Egypt)"],
     },
     {
         region: "OCEANIA",
-        tone: "from-[#DCEAD7] to-[#CEE0C8]",
+        tone: "from-[#E9F1E4] to-[#DCE8D6]",
         ports: ["Port Botany (Australia)"],
     },
 ];
@@ -810,117 +851,239 @@ export default function ExportMarketsPage() {
     const [activeCountry, setActiveCountry] = useState<string | null>(null);
 
     return (
-        <main className="min-h-screen bg-[#F7FAF6] text-[#141D17] font-sans">
-            {/* 01. HERO BANNER + TRUST BAR */}
-            <header className="relative w-full overflow-hidden bg-[#063612] text-white">
-                <Image
-                    src="/export/Hero Banner 2.jpeg"
-                    alt="Pakistani Aseel dates and international export container ship"
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover object-center"
-                />
+        <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans">
+         {/* 01. HERO BANNER + TRUST BAR */}
+<header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
+  {/* ================= MOBILE LAYOUT (< lg) ================= */}
+  <div className="block lg:hidden w-full">
+    <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
+      <Image
+        src="/export/Hero Banner 2.jpeg"
+        alt="Pakistani Aseel dates and international export container ship"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+      />
+    </div>
 
+    <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
+      <div className="inline-flex items-center justify-center gap-2">
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+        <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+          EXPORT MARKETS
+        </span>
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+      </div>
+
+      <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+        <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
+        <span className="text-[#8F3D19]">Global Markets</span>
+      </h1>
+
+      <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
+        Reliable Bulk &amp; FCL Worldwide Export Supply
+      </div>
+
+      <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
+        Connecting international importers, distributors and wholesale buyers
+        with premium Pakistani dates and reliable bulk export supply.
+      </p>
+
+      {/* 2 Home-Style Buttons */}
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <Link
+          href="/contact-us#quote-form"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+        >
+          <span>Request a Quote</span>
+          <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </Link>
+        <Link
+          href="/quality-certifications"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+        >
+          <span>Quality Standards</span>
+          <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </Link>
+      </div>
+
+      {/* Animated Counters (Same as Before) */}
+      <div className="mt-3.5 flex items-center justify-center gap-3 overflow-x-auto pb-1 no-scrollbar">
+        {heroCounters.map((item, idx) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+            >
+              {idx > 0 && <span className="mr-1 h-6 w-px bg-[#E5DEC9]" />}
+              <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
+              <div className="leading-none text-left">
+                <span className="text-[16px] font-black text-[#8F3D19]">
+                  <AnimatedCounter
+                    target={item.target}
+                    suffix={item.suffix}
+                    duration={1600}
+                  />
+                </span>
+                <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
+                  {item.label}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+        {trustBarItems.slice(0, 4).map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
+              />
+              <span className="text-[11px] font-extrabold leading-tight text-[#111814] whitespace-pre-line">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
+  <div className="hidden lg:block overflow-x-hidden">
+    <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+      <Image
+        src="/export/Hero Banner 2.jpeg"
+        alt="Pakistani Aseel dates and international export container ship"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+
+      {/* Left White Shade Where Text Sits */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 38%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 63%)",
+        }}
+      />
+
+      {/* Foreground Left Content */}
+      <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
+        <div className="max-w-[520px] space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="h-[2px] w-5 bg-[#E6A03C]" />
+            <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+              EXPORT MARKETS
+            </span>
+          </div>
+
+          <h1 className="font-serif text-[34px] xl:text-[38px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
+            <span className="text-[#8F3D19]">Global Markets</span>
+          </h1>
+
+          <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+            Reliable Bulk &amp; FCL Worldwide Export Supply
+          </div>
+
+          <p className="text-[13px] leading-[1.48] text-[#1C2620]">
+            Connecting international importers, distributors and wholesale buyers
+            with premium Pakistani dates and reliable bulk export supply.
+          </p>
+
+          {/* 2 Home-Style Buttons */}
+          <div className="pt-1.5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact-us#quote-form"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </Link>
+            <Link
+              href="/quality-certifications"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+            >
+              <span>Quality Standards</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </Link>
+          </div>
+
+          {/* Animated Counters (Same as Before) */}
+          <div className="pt-1 flex items-center gap-3">
+            {heroCounters.map((item, idx) => {
+              const Icon = item.icon;
+              return (
                 <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(90deg, #043211 0%, #074A19 30%, rgba(7, 74, 25, 0.84) 44%, rgba(7, 74, 25, 0.22) 62%, rgba(7, 74, 25, 0.04) 80%)",
-                    }}
-                />
-
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#04290E]/75 to-transparent"
-                />
-
-                <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-7 pb-5 sm:px-8 lg:px-12 lg:pt-8 lg:pb-6">
-                    <div className="max-w-[600px]">
-                        <span className="inline-block rounded-md bg-[#FFD000] px-3.5 py-1 text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#082B11] shadow-xs">
-                            EXPORT MARKETS
-                        </span>
-
-                        <h1 className="mt-3 font-sans text-[30px] sm:text-[40px] lg:text-[48px] font-black leading-[1.03] tracking-[-0.025em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
-                            Bringing Premium
-                            <span className="block">Pakistani Dates to</span>
-                            <span className="block text-[#FFD000] underline decoration-[#FFD000]/80 decoration-4 underline-offset-4">
-                                Global Markets
-                            </span>
-                        </h1>
-
-                        <p className="mt-3 max-w-[510px] text-[13.5px] sm:text-[15.5px] font-medium leading-[1.42] text-[#F1F7F2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
-                            Connecting international importers, distributors and wholesale buyers
-                            with premium Pakistani dates and reliable bulk export supply.
-                        </p>
-
-                        <div className="mt-4">
-                            <Link
-                                href="/contact-us#quote-form"
-                                className="group inline-flex items-center gap-2 rounded-xl border border-[#FFD000]/80 bg-gradient-to-b from-[#E31E26] to-[#A50C12] px-5 py-2.5 text-sm font-black text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
-                            >
-                                <span>Request a Quote</span>
-                                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                            </Link>
-                        </div>
-
-                        <div className="mt-5 flex flex-nowrap items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar">
-                            {heroCounters.map((item, idx) => {
-                                const Icon = item.icon;
-                                return (
-                                    <div
-                                        key={item.label}
-                                        className="flex shrink-0 items-center gap-2 sm:gap-2.5 whitespace-nowrap"
-                                    >
-                                        {idx > 0 && (
-                                            <span className="mr-1 sm:mr-2 h-8 w-px bg-white/45 shrink-0" />
-                                        )}
-                                        <Icon
-                                            strokeWidth={2.2}
-                                            className="h-6 w-6 sm:h-8 sm:w-8 shrink-0 text-white"
-                                        />
-                                        <div className="flex flex-col leading-none">
-                                            <span className="text-[20px] sm:text-[26px] font-black text-[#FFD000]">
-                                                <AnimatedCounter
-                                                    target={item.target}
-                                                    suffix={item.suffix}
-                                                    duration={1600}
-                                                />
-                                            </span>
-                                            <span className="mt-0.5 text-[10.5px] sm:text-[12px] font-extrabold text-white">
-                                                {item.label}
-                                            </span>
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    <div className="mt-6 rounded-2xl border border-[#DCE8D4] bg-white px-4 py-2.5 text-[#111814] shadow-[0_8px_22px_rgba(0,0,0,0.22)]">
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-[#C9D1C8]">
-                            {trustBarItems.map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                    <div
-                                        key={item.label}
-                                        className="group flex items-center justify-center gap-2.5 px-3 py-1.5 text-left transition-colors duration-200 hover:bg-[#F3F9F1]"
-                                    >
-                                        <Icon
-                                            strokeWidth={2.2}
-                                            className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#118A24] transition-transform duration-200 group-hover:scale-110"
-                                        />
-                                        <span className="text-[11.5px] sm:text-[12.5px] font-extrabold leading-[1.12] whitespace-pre-line">
-                                            {item.label}
-                                        </span>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
+                  key={item.label}
+                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+                >
+                  {idx > 0 && <span className="mr-1 h-6 w-px bg-[#D8D1C2]" />}
+                  <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
+                  <div className="leading-none">
+                    <span className="text-[17px] font-black text-[#8F3D19]">
+                      <AnimatedCounter
+                        target={item.target}
+                        suffix={item.suffix}
+                        duration={1600}
+                      />
+                    </span>
+                    <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
+                      {item.label}
+                    </span>
+                  </div>
                 </div>
-            </header>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Overlapping 6-Item Desktop Strip (Home Style) */}
+    <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
+      <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+        {trustBarItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+              />
+              <span className="text-[11px] font-extrabold leading-[1.18] tracking-[-0.01em] text-[#111814] whitespace-pre-line transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</header>
 
             {/* 02. GLOBAL EXPORT MAP & 03. FEATURED EXPORT MARKETS */}
             <ExportMarketsMapAndGrid
@@ -929,18 +1092,19 @@ export default function ExportMarketsPage() {
             />
 
             {/* 04. INTERNATIONAL SHIPPING METHODS + 05. SEA FREIGHT + 06. AIR FREIGHT */}
-            <section className="w-full border-b border-[#E2E8DF] bg-white py-9 sm:py-11">
-                <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+            <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
                         <div className="text-center">
                             <div className="inline-flex items-center gap-3">
-                                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#B46514]" />
-                                <h2 className="font-sans text-2xl sm:text-3xl lg:text-[38px] font-black uppercase tracking-tight text-[#0B5A18]">
-                                    SHIPPING METHODS
+                                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
+                                <h2 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-extrabold uppercase tracking-[-0.025em]">
+                                    <span className="text-[#0E4D1B]">SHIPPING </span>
+                                    <span className="text-[#8F3D19]">METHODS</span>
                                 </h2>
-                                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#B46514]" />
+                                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
                             </div>
-                            <p className="mt-1 text-sm sm:text-base font-extrabold text-[#111814]">
+                            <p className="mt-1 text-sm sm:text-base font-extrabold text-[#1F2923]">
                                 Reliable Global Shipping Solutions
                             </p>
                         </div>
@@ -951,17 +1115,21 @@ export default function ExportMarketsPage() {
                                 return (
                                     <div
                                         key={method.title}
-                                        className="group flex items-center gap-4 rounded-2xl border border-[#C6D8C2] bg-gradient-to-b from-white to-[#F9FCF8] px-5 py-3 shadow-[0_3px_10px_rgba(11,90,24,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0B5A18] hover:shadow-[0_10px_22px_rgba(11,90,24,0.12)]"
+                                        className="group relative flex items-center gap-4 overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white px-5 py-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]"
                                     >
+                                        <span
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                                        />
                                         <Icon
                                             strokeWidth={2.2}
-                                            className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 text-[#0B5A18] transition-transform duration-300 group-hover:scale-110"
+                                            className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 text-[#0E4D1B] transition-transform duration-300 group-hover:scale-110"
                                         />
-                                        <div className="border-l border-[#99A696] pl-3.5 leading-tight">
-                                            <p className="text-sm sm:text-[17px] font-black tracking-tight text-[#072B0E]">
+                                        <div className="border-l border-[#E5DEC9] pl-3.5 leading-tight">
+                                            <p className="text-sm sm:text-[16px] font-extrabold tracking-tight text-[#0E4D1B]">
                                                 {method.title}
                                             </p>
-                                            <p className={`mt-0.5 text-xs sm:text-[14px] font-extrabold ${method.accent}`}>
+                                            <p className={`mt-0.5 text-xs sm:text-[13.5px] font-extrabold ${method.accent}`}>
                                                 {method.subtitle}
                                             </p>
                                         </div>
@@ -973,27 +1141,27 @@ export default function ExportMarketsPage() {
 
                     <div className="mt-6 grid gap-6 lg:grid-cols-2">
                         <ScrollReveal delay={80}>
-                            <div className="group h-full overflow-hidden rounded-2xl border border-[#0B5A18] bg-white shadow-[0_5px_16px_rgba(11,90,24,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(11,90,24,0.15)]">
-                                <div className="relative flex items-center justify-between bg-gradient-to-r from-[#042B0E] via-[#0B5A18] to-[#136B20] px-5 py-3 text-white">
+                            <div className="group h-full overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.13)]">
+                                <div className="relative flex items-center justify-between bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <Ship className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h3 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <Ship className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h3 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 BULK &amp; FCL SEA FREIGHT
                                             </h3>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E4F2E6]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E5EFE7]">
                                                 Reliable Ocean Freight for Bulk Exports
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
                                 <div className="grid sm:grid-cols-12 items-stretch">
-                                    <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#063612]">
+                                    <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#072E11]">
                                         <Image
                                             src="/export/Bulk & FCl Sea Freight.jpeg"
                                             alt="Bulk FCL sea freight container ship"
@@ -1003,15 +1171,15 @@ export default function ExportMarketsPage() {
                                         />
                                     </div>
 
-                                    <div className="sm:col-span-6 flex items-center bg-gradient-to-r from-[#F6F9F5] to-white px-5 py-4">
-                                        <ul className="relative w-full space-y-3.5 text-[13px] sm:text-[14.5px] font-extrabold leading-snug text-[#111814]">
+                                    <div className="sm:col-span-6 flex items-center bg-[#FAF6EE] px-5 py-4">
+                                        <ul className="relative w-full space-y-3.5 text-[13px] sm:text-[14px] font-extrabold leading-snug text-[#111814]">
                                             <span
                                                 aria-hidden="true"
-                                                className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#C7D7C3]"
+                                                className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#DDD5C4]"
                                             />
                                             {seaFreightPoints.map((point) => (
                                                 <li key={point} className="relative flex items-start gap-3">
-                                                    <span className="relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B5A18] text-white shadow-2xs">
+                                                    <span className="relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-2xs">
                                                         <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.8} />
                                                     </span>
                                                     <span>{point}</span>
@@ -1024,27 +1192,27 @@ export default function ExportMarketsPage() {
                         </ScrollReveal>
 
                         <ScrollReveal delay={160}>
-                            <div className="group h-full overflow-hidden rounded-2xl border border-[#8F470B] bg-white shadow-[0_5px_16px_rgba(143,71,11,0.09)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(143,71,11,0.16)]">
-                                <div className="relative flex items-center justify-between bg-gradient-to-r from-[#572604] via-[#8F470B] to-[#B76214] px-5 py-3 text-white">
+                            <div className="group h-full overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(143,61,25,0.14)]">
+                                <div className="relative flex items-center justify-between bg-gradient-to-r from-[#4A1C12] via-[#8F3D19] to-[#9A4E1A] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <Plane className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h3 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <Plane className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h3 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 EXPRESS AIR FREIGHT
                                             </h3>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#FCEAD7]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE0]">
                                                 Fast &amp; Time-Critical Air Cargo
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
                                 <div className="grid sm:grid-cols-12 items-stretch">
-                                    <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#2D140D]">
+                                    <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#4A1C12]">
                                         <Image
                                             src="/export/Express Air Freight.png"
                                             alt="Express air freight cargo aircraft"
@@ -1054,15 +1222,15 @@ export default function ExportMarketsPage() {
                                         />
                                     </div>
 
-                                    <div className="sm:col-span-6 flex items-center bg-gradient-to-r from-[#FCF9F4] to-white px-5 py-4">
-                                        <ul className="relative w-full space-y-3.5 text-[13px] sm:text-[14.5px] font-extrabold leading-snug text-[#111814]">
+                                    <div className="sm:col-span-6 flex items-center bg-[#FAF6EE] px-5 py-4">
+                                        <ul className="relative w-full space-y-3.5 text-[13px] sm:text-[14px] font-extrabold leading-snug text-[#111814]">
                                             <span
                                                 aria-hidden="true"
-                                                className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#E2CEB3]"
+                                                className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#E5DEC9]"
                                             />
                                             {airFreightPoints.map((point) => (
                                                 <li key={point} className="relative flex items-start gap-3">
-                                                    <span className="relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#8F470B] text-white shadow-2xs">
+                                                    <span className="relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#8F3D19] text-white shadow-2xs">
                                                         <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.8} />
                                                     </span>
                                                     <span>{point}</span>
@@ -1078,27 +1246,27 @@ export default function ExportMarketsPage() {
             </section>
 
             {/* 07. PORTS OF LOADING (POL) & 08. PORTS OF DISCHARGE (POD) */}
-            <section className="w-full border-b border-[#E2E8DF] bg-[#F7FAF6] py-9 sm:py-11">
-                <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+            <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
                         <div className="grid gap-6 lg:grid-cols-12 items-stretch">
                             {/* POL — Pakistan Ports */}
-                            <div className="lg:col-span-4 flex flex-col overflow-hidden rounded-2xl border border-[#0B5A18] bg-white shadow-[0_5px_16px_rgba(11,90,24,0.08)] transition-all duration-300 hover:shadow-[0_12px_26px_rgba(11,90,24,0.14)]">
-                                <div className="flex items-center justify-between bg-gradient-to-r from-[#042B0E] via-[#0B5A18] to-[#136B20] px-5 py-3 text-white">
+                            <div className="lg:col-span-4 flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_26px_rgba(14,77,27,0.12)]">
+                                <div className="flex items-center justify-between bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <Anchor className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h2 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <Anchor className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h2 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 PORTS OF LOADING (POL)
                                             </h2>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E4F2E6]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E5EFE7]">
                                                 Pakistan Ports
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
@@ -1106,7 +1274,7 @@ export default function ExportMarketsPage() {
                                     {portsOfLoading.map((port) => (
                                         <div
                                             key={port.name}
-                                            className="group relative flex-1 min-h-[168px] overflow-hidden rounded-2xl border border-[#DCE8D4] bg-[#063612]"
+                                            className="group relative flex-1 min-h-[168px] overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#072E11]"
                                         >
                                             <Image
                                                 src={port.image}
@@ -1117,11 +1285,11 @@ export default function ExportMarketsPage() {
                                             />
                                             <div
                                                 aria-hidden="true"
-                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent"
+                                                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent"
                                             />
                                             <div className="absolute inset-x-0 bottom-2.5 flex justify-center px-3">
-                                                <span className="inline-flex items-center gap-2 rounded-lg border border-[#FFD000]/80 bg-gradient-to-r from-[#042B0E] via-[#0B5A18] to-[#136B20] px-6 py-1.5 text-sm sm:text-base font-black text-white shadow-md transition-transform duration-200 group-hover:-translate-y-0.5">
-                                                    <MapPin className="h-4 w-4 shrink-0 text-[#FFD000]" />
+                                                <span className="inline-flex items-center gap-2 rounded-xl border border-[#F4B41A]/80 bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-6 py-1.5 text-sm sm:text-base font-extrabold text-white shadow-md transition-transform duration-200 group-hover:-translate-y-0.5">
+                                                    <MapPin className="h-4 w-4 shrink-0 text-[#F4B41A]" />
                                                     <span>{port.name}</span>
                                                 </span>
                                             </div>
@@ -1131,22 +1299,22 @@ export default function ExportMarketsPage() {
                             </div>
 
                             {/* POD — Major International Destination Ports */}
-                            <div className="lg:col-span-8 flex flex-col overflow-hidden rounded-2xl border border-[#8F470B] bg-white shadow-[0_5px_16px_rgba(143,71,11,0.09)] transition-all duration-300 hover:shadow-[0_12px_26px_rgba(143,71,11,0.14)]">
-                                <div className="flex items-center justify-between bg-gradient-to-r from-[#572604] via-[#8F470B] to-[#B76214] px-5 py-3 text-white">
+                            <div className="lg:col-span-8 flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_26px_rgba(143,61,25,0.12)]">
+                                <div className="flex items-center justify-between bg-gradient-to-r from-[#4A1C12] via-[#8F3D19] to-[#9A4E1A] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <Globe className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h2 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <Globe className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h2 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 PORTS OF DISCHARGE (POD)
                                             </h2>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#FCEAD7]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE0]">
                                                 Major International Destination Ports
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
@@ -1155,21 +1323,21 @@ export default function ExportMarketsPage() {
                                         {podRegions.map((group) => (
                                             <div
                                                 key={group.region}
-                                                className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE6D8] bg-white shadow-[0_2px_8px_rgba(17,24,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0B5A18]/60 hover:shadow-[0_8px_18px_rgba(11,90,24,0.1)]"
+                                                className="flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white shadow-[0_2px_8px_rgba(17,24,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_8px_18px_rgba(14,77,27,0.1)]"
                                             >
                                                 <div
-                                                    className={`flex flex-col items-center justify-center bg-gradient-to-b ${group.tone} px-2 py-3 text-center border-b border-[#DCE6D8]`}
+                                                    className={`flex flex-col items-center justify-center bg-gradient-to-b ${group.tone} px-2 py-3 text-center border-b border-[#EAE2D0]`}
                                                 >
                                                     <RegionLandmarkIcon region={group.region} />
-                                                    <h3 className="mt-1.5 text-[11px] sm:text-[12.5px] font-black uppercase leading-tight tracking-tight text-[#072B0E]">
+                                                    <h3 className="mt-1.5 text-[11px] sm:text-[12px] font-extrabold uppercase leading-tight tracking-tight text-[#0E4D1B]">
                                                         {group.region}
                                                     </h3>
                                                 </div>
 
-                                                <ul className="flex-1 space-y-2.5 px-3 py-3.5 text-[11.5px] sm:text-[12.5px] font-extrabold leading-snug text-[#141D17]">
+                                                <ul className="flex-1 space-y-2.5 px-3 py-3.5 text-[11.5px] sm:text-[12px] font-extrabold leading-snug text-[#141D17]">
                                                     {group.ports.map((port) => (
                                                         <li key={port} className="flex items-start gap-2">
-                                                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#8F470B]" />
+                                                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#8F3D19]" />
                                                             <span>{port}</span>
                                                         </li>
                                                     ))}
@@ -1185,36 +1353,37 @@ export default function ExportMarketsPage() {
             </section>
 
             {/* 09. EXPORT INCOTERMS + 10. PAYMENT TERMS + 11. EXPORT DOCUMENTATION */}
-            <section className="w-full border-b border-[#E2E8DF] bg-white py-9 sm:py-11">
-                <div className="mx-auto max-w-[1440px] space-y-6 px-4 sm:px-8 lg:px-12">
+            <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+                <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
                         <div>
                             <div className="flex items-center justify-center gap-3">
-                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#B46514]" />
-                                <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0B5A18]" />
-                                <h2 className="text-base sm:text-2xl lg:text-[28px] font-black uppercase tracking-tight text-[#072B0E]">
-                                    INCOTERMS – PREFERRED INCOTERM
+                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
+                                <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
+                                <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
+                                    <span className="text-[#0E4D1B]">INCOTERMS – </span>
+                                    <span className="text-[#8F3D19]">PREFERRED INCOTERM</span>
                                 </h2>
-                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#B46514]" />
+                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
                             </div>
 
                             <div className="mt-4 overflow-x-auto pb-1">
-                                <div className="grid min-w-[980px] xl:min-w-0 grid-cols-11 divide-x divide-[#D3DFD0] overflow-hidden rounded-2xl border border-[#C5D8C1] bg-gradient-to-b from-white to-[#F7FAF6] shadow-[0_4px_14px_rgba(11,90,24,0.06)]">
+                                <div className="grid min-w-[980px] xl:min-w-0 grid-cols-11 divide-x divide-[#EAE2D0] overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
                                     {incoterms.map((term) => {
                                         const Icon = term.icon;
                                         return (
                                             <div
                                                 key={term.code}
-                                                className="group flex flex-col items-center justify-start px-2 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EAF4E8]"
+                                                className="group flex flex-col items-center justify-start px-2 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF6EE]"
                                             >
                                                 <Icon
                                                     strokeWidth={2.2}
-                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#0B5A18] transition-transform duration-200 group-hover:scale-110"
+                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#0E4D1B] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#8F3D19]"
                                                 />
-                                                <span className="mt-2 text-sm sm:text-[16px] font-black tracking-tight text-[#072B0E]">
+                                                <span className="mt-2 text-sm sm:text-[15.5px] font-extrabold tracking-tight text-[#0E4D1B]">
                                                     {term.code}
                                                 </span>
-                                                <span className="mt-0.5 text-[10.5px] sm:text-[11.5px] font-bold leading-[1.2] text-[#1D2720]">
+                                                <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-bold leading-[1.2] text-[#2B352E]">
                                                     {term.name}
                                                 </span>
                                             </div>
@@ -1228,38 +1397,38 @@ export default function ExportMarketsPage() {
                     <ScrollReveal delay={100}>
                         <div className="grid gap-6 lg:grid-cols-2">
                             {/* PAYMENT TERMS */}
-                            <div className="overflow-hidden rounded-2xl border border-[#0B5A18] bg-white shadow-[0_5px_16px_rgba(11,90,24,0.08)] transition-all duration-300 hover:shadow-[0_12px_26px_rgba(11,90,24,0.14)]">
-                                <div className="flex items-center justify-between bg-gradient-to-r from-[#042B0E] via-[#0B5A18] to-[#136B20] px-5 py-3 text-white">
+                            <div className="overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_26px_rgba(14,77,27,0.12)]">
+                                <div className="flex items-center justify-between bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <CreditCard className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h2 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <CreditCard className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h2 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 PAYMENT TERMS
                                             </h2>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E4F2E6]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#E5EFE7]">
                                                 Flexible &amp; Secure Payment Options
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#99A696]/55 bg-gradient-to-b from-white to-[#F8FBF7] px-2 py-4">
+                                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5DEC9] bg-[#FAF6EE] px-2 py-4">
                                     {paymentTerms.map((term) => {
                                         const Icon = term.icon;
                                         return (
                                             <div
                                                 key={term.label}
-                                                className="group flex flex-col items-center justify-center px-3 py-3 text-center transition-colors duration-200 hover:bg-[#EFF6EC]"
+                                                className="group flex flex-col items-center justify-center px-3 py-3 text-center transition-colors duration-200 hover:bg-white"
                                             >
                                                 <Icon
                                                     strokeWidth={2.2}
-                                                    className="h-10 w-10 sm:h-11 sm:w-11 text-[#0B5A18] transition-transform duration-200 group-hover:scale-110"
+                                                    className="h-10 w-10 sm:h-11 sm:w-11 text-[#0E4D1B] transition-transform duration-200 group-hover:scale-110"
                                                 />
-                                                <p className="mt-2.5 text-xs sm:text-[14px] font-black leading-[1.2] text-[#072B0E] whitespace-pre-line">
+                                                <p className="mt-2.5 text-xs sm:text-[13.5px] font-extrabold leading-[1.2] text-[#0E4D1B] whitespace-pre-line">
                                                     {term.label}
                                                 </p>
                                             </div>
@@ -1269,30 +1438,30 @@ export default function ExportMarketsPage() {
                             </div>
 
                             {/* EXPORT DOCUMENTATION */}
-                            <div className="overflow-hidden rounded-2xl border border-[#8F470B] bg-white shadow-[0_5px_16px_rgba(143,71,11,0.09)] transition-all duration-300 hover:shadow-[0_12px_26px_rgba(143,71,11,0.14)]">
-                                <div className="flex items-center justify-between bg-gradient-to-r from-[#572604] via-[#8F470B] to-[#B76214] px-5 py-3 text-white">
+                            <div className="overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_26px_rgba(143,61,25,0.12)]">
+                                <div className="flex items-center justify-between bg-gradient-to-r from-[#4A1C12] via-[#8F3D19] to-[#9A4E1A] px-5 py-3 text-white">
                                     <div className="flex items-center gap-3.5">
-                                        <ClipboardList className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-white" />
-                                        <div className="border-l border-white/45 pl-3.5 leading-tight">
-                                            <h2 className="text-base sm:text-[19px] font-black uppercase tracking-tight">
+                                        <ClipboardList className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-[#F4B41A]" />
+                                        <div className="border-l border-white/35 pl-3.5 leading-tight">
+                                            <h2 className="text-base sm:text-[18px] font-extrabold uppercase tracking-tight">
                                                 EXPORT DOCUMENTATION
                                             </h2>
-                                            <p className="text-xs sm:text-[13px] font-semibold text-[#FCEAD7]">
+                                            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE0]">
                                                 Complete Export Documentation Support
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-1.5 pr-1">
-                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#E5A00D]" />
-                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#FFD000]" />
+                                        <span className="h-10 w-2.5 -skew-x-[24deg] bg-[#D9A136]" />
+                                        <span className="h-10 w-2 -skew-x-[24deg] bg-[#F4B41A]" />
                                     </div>
                                 </div>
 
-                                <div className="grid sm:grid-cols-2 gap-4 sm:gap-0 sm:divide-x sm:divide-[#9A8B7A]/60 bg-gradient-to-b from-white to-[#FCF9F5] px-5 py-5 text-[13px] sm:text-[15px] font-black leading-snug text-[#072B0E]">
+                                <div className="grid sm:grid-cols-2 gap-4 sm:gap-0 sm:divide-x sm:divide-[#E5DEC9] bg-[#FAF6EE] px-5 py-5 text-[13px] sm:text-[14.5px] font-extrabold leading-snug text-[#0E4D1B]">
                                     <ul className="space-y-3 sm:pr-5">
                                         {exportDocumentsCol1.map((doc) => (
                                             <li key={doc} className="flex items-start gap-3">
-                                                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0B5A18]" />
+                                                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0E4D1B]" />
                                                 <span>{doc}</span>
                                             </li>
                                         ))}
@@ -1300,7 +1469,7 @@ export default function ExportMarketsPage() {
                                     <ul className="space-y-3 sm:pl-6">
                                         {exportDocumentsCol2.map((doc) => (
                                             <li key={doc} className="flex items-start gap-3">
-                                                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0B5A18]" />
+                                                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#8F3D19]" />
                                                 <span>{doc}</span>
                                             </li>
                                         ))}
@@ -1313,21 +1482,21 @@ export default function ExportMarketsPage() {
             </section>
 
             {/* 12. WHY IMPORTERS CHOOSE INDUS DATES */}
-            <section className="w-full bg-[#F7FAF6] py-8 sm:py-10">
-                <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+            <section className="w-full bg-[#FBF9F5] py-8 sm:py-10">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
-                        <div className="rounded-2xl lg:rounded-3xl bg-gradient-to-r from-[#03260C] via-[#063E14] to-[#042E0F] px-6 py-6 lg:px-9 lg:py-6 text-white shadow-[0_8px_20px_rgba(4,46,16,0.18)] transition-all duration-300 hover:shadow-[0_14px_30px_rgba(4,46,16,0.26)]">
+                        <div className="rounded-[20px] border border-[#D9A136]/40 bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-6 py-6 lg:px-9 lg:py-6 text-white shadow-[0_8px_20px_rgba(7,46,17,0.18)] transition-all duration-300 hover:shadow-[0_14px_30px_rgba(7,46,17,0.26)]">
                             <div className="grid items-center gap-6 lg:grid-cols-12">
-                                <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/30 pb-4 lg:pb-0 lg:pr-6">
+                                <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/25 pb-4 lg:pb-0 lg:pr-6">
                                     <h2 className="text-xl sm:text-[22px] font-extrabold leading-[1.18] tracking-tight text-white">
                                         Why Importers Choose
-                                        <span className="mt-1 block text-[26px] sm:text-[30px] font-black text-[#FFD000]">
+                                        <span className="mt-1 block text-[26px] sm:text-[30px] font-black text-[#F5D227]">
                                             Indus Dates?
                                         </span>
                                     </h2>
                                 </div>
 
-                                <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-4 divide-y sm:divide-y-0 lg:divide-x divide-white/30">
+                                <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-4 divide-y sm:divide-y-0 lg:divide-x divide-white/25">
                                     {whyChooseItems.map((item) => {
                                         const Icon = item.icon;
                                         return (
@@ -1337,7 +1506,7 @@ export default function ExportMarketsPage() {
                                             >
                                                 <Icon
                                                     strokeWidth={2.2}
-                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#FFD000] transition-transform duration-200 group-hover:scale-110"
+                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#F4B41A] transition-transform duration-200 group-hover:scale-110"
                                                 />
                                                 <span className="mt-2.5 text-[12px] sm:text-[13px] font-extrabold leading-[1.28] whitespace-pre-line text-white">
                                                     {item.label}
@@ -1353,10 +1522,10 @@ export default function ExportMarketsPage() {
             </section>
 
             {/* 13. FINAL CTA – REQUEST A QUOTE */}
-            <section className="w-full bg-white pb-12 pt-4 sm:pt-6">
-                <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+            <section className="w-full bg-[#FBF9F5] pb-12 pt-4 sm:pt-6">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <ScrollReveal delay={80}>
-                        <div className="group relative overflow-hidden rounded-2xl lg:rounded-3xl border border-[#5D2A1A]/30 bg-[#3B150E] text-white shadow-[0_8px_22px_rgba(45,20,13,0.18)]">
+                        <div className="group relative overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-[#4A1C12] text-white shadow-[0_8px_22px_rgba(45,20,13,0.18)]">
                             <Image
                                 src="/cta-banner.jpg"
                                 alt="Sunset cargo port cranes for Pakistani dates export"
@@ -1369,7 +1538,7 @@ export default function ExportMarketsPage() {
                                 className="pointer-events-none absolute inset-0"
                                 style={{
                                     background:
-                                        "linear-gradient(90deg, rgba(48,14,10,0.97) 0%, rgba(76,24,14,0.92) 38%, rgba(138,52,18,0.68) 64%, rgba(45,20,13,0.25) 100%)",
+                                        "linear-gradient(90deg, rgba(7,46,17,0.94) 0%, rgba(14,77,27,0.88) 38%, rgba(143,61,25,0.72) 66%, rgba(74,28,18,0.28) 100%)",
                                 }}
                             />
 
@@ -1377,12 +1546,12 @@ export default function ExportMarketsPage() {
                                 <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-7">
                                     <h2 className="shrink-0 text-xl sm:text-[24px] font-extrabold leading-[1.15] tracking-tight text-white">
                                         Looking to Import
-                                        <span className="mt-1 block text-[25px] sm:text-[30px] font-black text-[#FFD000]">
+                                        <span className="mt-1 block text-[25px] sm:text-[30px] font-black text-[#F5D227]">
                                             Premium Pakistani Dates?
                                         </span>
                                     </h2>
-                                    <span className="hidden md:block h-16 w-px shrink-0 bg-white/45" />
-                                    <p className="max-w-[420px] text-[13.5px] sm:text-[15px] font-semibold leading-[1.45] text-[#FFF6F0]">
+                                    <span className="hidden md:block h-16 w-px shrink-0 bg-white/35" />
+                                    <p className="max-w-[420px] text-[13.5px] sm:text-[15px] font-semibold leading-[1.45] text-[#F5EFE0]">
                                         Partner with Indus Dates for export-grade quality, competitive
                                         wholesale pricing and dependable international supply solutions.
                                     </p>
@@ -1390,10 +1559,13 @@ export default function ExportMarketsPage() {
 
                                 <Link
                                     href="/contact-us#quote-form"
-                                    className="group/btn inline-flex w-fit shrink-0 items-center gap-2.5 rounded-xl border border-white/85 bg-gradient-to-b from-[#E51E26] to-[#9F0B11] px-7 py-3.5 text-base sm:text-[18px] font-black text-white shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110"
+                                    className="group/btn inline-flex w-fit shrink-0 items-center gap-2.5 rounded-xl border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-7 py-3.5 text-base sm:text-[17px] font-extrabold text-white shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                                 >
                                     <span>Request a Quote</span>
-                                    <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover/btn:translate-x-1" strokeWidth={2.5} />
+                                    <ArrowRight
+                                        className="h-5 w-5 transition-transform duration-200 group-hover/btn:translate-x-1"
+                                        strokeWidth={2.5}
+                                    />
                                 </Link>
                             </div>
                         </div>

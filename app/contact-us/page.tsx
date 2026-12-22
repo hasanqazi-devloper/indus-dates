@@ -215,84 +215,237 @@ export default function ContactUsPage() {
   };
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#FAF7F0] font-sans text-[#141C17]">
-      {/* ========================================================= */}
-      {/* 1. Hero Banner – Contact US (No Button)                   */}
-      {/* ========================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#02300C] font-sans text-white">
-        {/* Background Image */}
-        <Image
-          src="/hero.jpg"
-          alt="Indus Dates container export and fresh Pakistani dates"
-          fill
-          priority
-          sizes="100vw"
-          decoding="async"
-          className="object-cover object-right md:object-center"
-        />
+    <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
+{/* 1. Hero Banner – Contact US + 2 Home-Style Buttons + Trust Bar */}
+<section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
+  {/* ================= MOBILE LAYOUT (< lg) ================= */}
+  <div className="block lg:hidden w-full">
+    <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
+      <Image
+        src="/mobile-hero.jpg"
+        alt="Indus Dates container export and fresh Pakistani dates"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+      />
+    </div>
 
-        {/* Strong Left Emerald Gradient fading to Clear Right */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#01290A] via-[#033A10]/92 md:via-[#033A10]/65 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#01290A]/65 via-transparent to-transparent md:hidden"
-        />
+    <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
+      <div className="inline-flex items-center justify-center gap-2">
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+        <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+          CONTACT US
+        </span>
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+      </div>
 
-        {/* Top Concave White Arch (Matches Header Curve) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 overflow-hidden leading-none sm:h-9 md:h-11"
+      <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+        <span className="block text-[#114E1D]">Your Next Shipment</span>
+        <span className="block text-[#8F3D19]">Starts Here</span>
+      </h1>
+
+      <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
+        Ready to Make Indus Dates Your Next Trusted Supplier?
+      </div>
+
+      <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
+        From premium Pakistani Aseel Dates to full-container export orders,
+        let&apos;s discuss your requirements and turn your next sourcing
+        opportunity into a successful business partnership.
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="#quote-form"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
         >
-          <svg
-            viewBox="0 0 1440 70"
-            preserveAspectRatio="none"
-            className="h-full w-full fill-white"
-          >
-            <path d="M0,0 L1440,0 L1440,12 Q720,74 0,12 Z" />
-          </svg>
-        </div>
+          <span>Request a Quote</span>
+          <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </a>
+        <a
+          href="https://wa.me/923001276620"
+          target="_blank"
+          rel="noreferrer"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+        >
+          <span>WhatsApp Export Desk</span>
+          <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </a>
+      </div>
 
-        {/* Content */}
-        <div className="relative z-20 mx-auto flex min-h-[380px] max-w-7xl items-center px-5 pt-16 pb-12 sm:min-h-[430px] sm:px-6 sm:pt-20 sm:pb-16 lg:min-h-[470px] lg:px-8">
-          <div className="max-w-[580px] text-left">
-            <div className="flex items-center gap-3">
-              <span className="text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-white sm:text-[14px]">
-                CONTACT US
-              </span>
-              <span className="h-[3.5px] w-12 rounded-full bg-[#F7CE18]" />
+      {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+        {[
+          { icon: Ship, line1: "FCL & Bulk", line2: "Supply" },
+          { icon: Award, line1: "Export-Grade", line2: "Quality" },
+          { icon: Globe, line1: "Global Trade", line2: "50+ Countries" },
+          { icon: Clock, line1: "Fast RFQ", line2: "1-Day Reply" },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.line1}
+              className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
+              />
+              <div className="leading-tight min-w-0">
+                <p className="text-[11.5px] font-extrabold text-[#111814]">
+                  {item.line1}
+                </p>
+                <p className="text-[11px] font-bold text-[#111814]">
+                  {item.line2}
+                </p>
+              </div>
             </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
 
-            <h1 className="mt-2 font-serif text-[36px] font-bold uppercase leading-[1.03] tracking-[-0.02em] drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)] sm:text-[52px] lg:text-[60px]">
-              <span className="block whitespace-nowrap text-white">
-                YOUR NEXT SHIPMENT
-              </span>
-              <span className="block text-[#F7CE18]">STARTS HERE</span>
-            </h1>
+  {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
+  <div className="hidden lg:block overflow-x-hidden">
+    <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+      <Image
+        src="/hero.jpg"
+        alt="Indus Dates container export and fresh Pakistani dates"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-[76%_58%]"
+      />
 
-            <p className="mt-3 text-[17px] font-bold italic leading-snug text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-[22px]">
-              Ready to Make Indus Dates Your Next Trusted Supplier?
-            </p>
+      {/* Left White Shade Where Text Sits */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 36%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)",
+        }}
+      />
 
-            <div className="mt-2.5 h-[3.5px] w-28 rounded-full bg-[#E12D26]" />
+      {/* Foreground Left Content */}
+      <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
+        <div className="max-w-[490px] space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="h-[2px] w-5 bg-[#E6A03C]" />
+            <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+              CONTACT US
+            </span>
+          </div>
 
-            <p className="mt-3.5 max-w-[500px] text-[14px] font-medium leading-[1.62] text-white/95 drop-shadow-[0_1px_5px_rgba(0,0,0,0.4)] sm:text-[16px]">
-              From premium Pakistani Aseel Dates to full-container export orders,
-              let&apos;s discuss your requirements and turn your next sourcing
-              opportunity into a successful business partnership.
-            </p>
+          <h1 className="font-serif text-[36px] xl:text-[40px] font-bold tracking-[-0.025em] leading-[1.06]">
+            <span className="block text-[#114E1D]">Your Next Shipment</span>
+            <span className="block text-[#8F3D19]">Starts Here</span>
+          </h1>
+
+          <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+            Ready to Make Indus Dates Your Next Trusted Supplier?
+          </div>
+
+          <p className="text-[13px] leading-[1.48] text-[#1C2620]">
+            From premium Pakistani Aseel Dates to full-container export orders,
+            let&apos;s discuss your requirements and turn your next sourcing
+            opportunity into a successful business partnership.
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href="#quote-form"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </a>
+            <a
+              href="https://wa.me/923001276620"
+              target="_blank"
+              rel="noreferrer"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+            >
+              <span>WhatsApp Export Desk</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </a>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
 
-      {/* ========================================================= */}
-      {/* 2. Get in Touch + 4 Contact Cards                         */}
-      {/* ========================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#033A10] font-sans">
-        {/* Top Cream Area with Right-Side Dates Photo */}
-        <div className="relative bg-[#FAF7EE] pt-8 pb-16 sm:pt-11 sm:pb-20">
+    {/* Overlapping 6-Item Desktop Strip (Home Style) */}
+    <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
+      <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+        {[
+          {
+            icon: Ship,
+            title: "Bulk Export Supply",
+            sub: "Container & FCL Orders",
+          },
+          {
+            icon: Award,
+            title: "Export-Grade Quality",
+            sub: "4 Commercial Grades",
+          },
+          {
+            icon: Coins,
+            title: "Wholesale Pricing",
+            sub: "Direct Origin Rates",
+          },
+          {
+            icon: Package,
+            title: "Private Label",
+            sub: "Custom OEM Packaging",
+          },
+          {
+            icon: Globe,
+            title: "Global Distribution",
+            sub: "Top 50+ Countries",
+          },
+          {
+            icon: Clock,
+            title: "Fast Quotation",
+            sub: "Within 1 Business Day",
+          },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.title}
+              className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+              />
+              <div className="leading-tight min-w-0">
+                <p className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#111814] whitespace-nowrap transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                  {item.title}
+                </p>
+                <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] whitespace-nowrap">
+                  {item.sub}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+      {/* 2. Get in Touch + 4 Contact Cards */}
+      <section className="relative w-full overflow-hidden bg-[#0E4D1B] font-sans">
+        <div className="relative bg-[#FAF6EE] pt-8 pb-16 sm:pt-11 sm:pb-20">
           <div
             aria-hidden="true"
             style={{
@@ -311,25 +464,25 @@ export default function ContactUsPage() {
               decoding="async"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7EE]/65 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE]/65 via-transparent to-transparent" />
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl text-left">
               <div className="flex items-center gap-3">
-                <span className="h-[1.5px] w-12 bg-[#064A16]/75" />
-                <span className="text-[12.5px] font-extrabold tracking-[0.04em] text-[#064A16] sm:text-[14px]">
+                <span className="h-[1.5px] w-12 bg-[#0E4D1B]/75" />
+                <span className="text-[12.5px] font-extrabold tracking-[0.04em] text-[#0E4D1B] sm:text-[14px]">
                   Get in Touch
                 </span>
-                <span className="h-[1.5px] w-12 bg-[#064A16]/75" />
+                <span className="h-[1.5px] w-12 bg-[#0E4D1B]/75" />
               </div>
 
               <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[48px]">
-                <span className="text-[#044714]">Get in Touch. </span>
-                <span className="text-[#8E110B]">Let&apos;s Make It Happen.</span>
+                <span className="text-[#0E4D1B]">Get in Touch. </span>
+                <span className="text-[#8F3D19]">Let&apos;s Make It Happen.</span>
               </h2>
 
-              <div className="mt-3 flex items-start gap-3 border-l-[4px] border-[#F7CE18] pl-3.5">
+              <div className="mt-3 flex items-start gap-3 border-l-[4px] border-[#D9A136] pl-3.5">
                 <p className="max-w-xl text-[14px] font-semibold leading-[1.6] text-[#141C17] sm:text-[16px]">
                   From product selection to container orders, connect with our
                   team to discuss your requirements, receive a quotation and
@@ -339,7 +492,6 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          {/* Curved Gold Wave Divider */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-8 overflow-hidden leading-none sm:h-11"
@@ -351,53 +503,52 @@ export default function ContactUsPage() {
             >
               <path
                 d="M0,38 Q720,4 1440,36 L1440,56 L0,56 Z"
-                fill="#F7CE18"
+                fill="#D9A136"
               />
               <path
                 d="M0,45 Q720,12 1440,43 L1440,56 L0,56 Z"
-                fill="#033A10"
+                fill="#0E4D1B"
               />
             </svg>
           </div>
         </div>
 
-        {/* Emerald Strip + 4 Contact Cards */}
-        <div className="relative z-10 bg-gradient-to-b from-[#033A10] to-[#022B0C] px-4 pt-3 pb-10 sm:px-6 lg:px-8">
+        <div className="relative z-10 bg-gradient-to-b from-[#0E4D1B] to-[#072E11] px-4 pt-3 pb-10 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {/* Card 1: Email Our Team */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#E5DEC9] bg-[#FAF8F2] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.25)]">
+              <div className="flex flex-col justify-between rounded-[20px] border border-[#EAE4D7] bg-white p-4 shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                     <Mail className="h-5 w-5" />
                   </div>
-                  <span className="h-9 w-[2px] bg-[#E5A923]" />
-                  <h3 className="font-serif text-[19px] font-bold text-[#044714]">
+                  <span className="h-9 w-[2px] bg-[#D9A136]" />
+                  <h3 className="font-serif text-[19px] font-bold text-[#0E4D1B]">
                     Email Our Team
                   </h3>
                 </div>
                 <a
                   href="mailto:inquiry@indusdates.com"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#EAE8DC] px-3 py-2.5 text-[13px] font-extrabold text-[#111814] underline decoration-[#044714]/50 transition hover:bg-[#DFDCCF]"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF6EE] px-3 py-2.5 text-[13px] font-extrabold text-[#111814] underline decoration-[#0E4D1B]/50 transition hover:bg-[#F1ECE0]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#044714]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
                   <span>inquiry@indusdates.com</span>
                 </a>
               </div>
 
               {/* Card 2: Speak With Us */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#E5DEC9] bg-[#FAF8F2] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.25)]">
+              <div className="flex flex-col justify-between rounded-[20px] border border-[#EAE4D7] bg-white p-4 shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                     <Phone className="h-5 w-5" />
                   </div>
-                  <span className="h-9 w-[2px] bg-[#E5A923]" />
-                  <h3 className="font-serif text-[19px] font-bold text-[#044714]">
+                  <span className="h-9 w-[2px] bg-[#D9A136]" />
+                  <h3 className="font-serif text-[19px] font-bold text-[#0E4D1B]">
                     Speak With Us
                   </h3>
                 </div>
                 <div className="mt-3 space-y-1.5 text-[12px] font-bold text-[#141C17]">
-                  <div className="flex items-center justify-between rounded-lg bg-[#EAE8DC] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between rounded-lg bg-[#FAF6EE] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1.5">
                       <span aria-hidden="true">🇵🇰</span>
                       <span>Pakistan:</span>
@@ -409,7 +560,7 @@ export default function ContactUsPage() {
                       +92 300 1276620
                     </a>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg bg-[#EAE8DC] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between rounded-lg bg-[#FAF6EE] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1.5">
                       <span aria-hidden="true">🇺🇸</span>
                       <span>USA:</span>
@@ -421,9 +572,9 @@ export default function ContactUsPage() {
                       +1 512 678 6123
                     </a>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg bg-[#EAE8DC] px-2.5 py-1.5">
+                  <div className="flex items-center justify-between rounded-lg bg-[#FAF6EE] px-2.5 py-1.5">
                     <span className="inline-flex items-center gap-1.5">
-                      <Printer className="h-3.5 w-3.5 text-[#044714]" />
+                      <Printer className="h-3.5 w-3.5 text-[#0E4D1B]" />
                       <span>Fax:</span>
                     </span>
                     <span className="font-extrabold">+1 737 727 4774</span>
@@ -432,13 +583,13 @@ export default function ContactUsPage() {
               </div>
 
               {/* Card 3: Chat on WhatsApp */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#E5DEC9] bg-[#FAF8F2] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.25)]">
+              <div className="flex flex-col justify-between rounded-[20px] border border-[#EAE4D7] bg-white p-4 shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                     <MessageCircle className="h-5 w-5" />
                   </div>
-                  <span className="h-9 w-[2px] bg-[#E5A923]" />
-                  <h3 className="font-serif text-[19px] font-bold text-[#044714]">
+                  <span className="h-9 w-[2px] bg-[#D9A136]" />
+                  <h3 className="font-serif text-[19px] font-bold text-[#0E4D1B]">
                     Chat on WhatsApp
                   </h3>
                 </div>
@@ -446,25 +597,25 @@ export default function ContactUsPage() {
                   href="https://wa.me/923001276620"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#EAE8DC] px-3 py-2.5 text-[13.5px] font-extrabold text-[#111814] transition hover:bg-[#DFDCCF]"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF6EE] px-3 py-2.5 text-[13.5px] font-extrabold text-[#111814] transition hover:bg-[#F1ECE0]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#0B7A0C]" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
                   <span>+92 300 1276620</span>
                 </a>
               </div>
 
               {/* Card 4: Global Business Partnerships */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#E5DEC9] bg-[#FAF8F2] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.25)]">
+              <div className="flex flex-col justify-between rounded-[20px] border border-[#EAE4D7] bg-white p-4 shadow-[0_12px_28px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-r-[3px] border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                     <Handshake className="h-5 w-5" />
                   </div>
-                  <span className="h-9 w-[2px] bg-[#E5A923]" />
-                  <h3 className="font-serif text-[17.5px] font-bold leading-tight text-[#044714]">
+                  <span className="h-9 w-[2px] bg-[#D9A136]" />
+                  <h3 className="font-serif text-[17.5px] font-bold leading-tight text-[#0E4D1B]">
                     Global Business Partnerships
                   </h3>
                 </div>
-                <p className="mt-3 rounded-xl bg-[#EAE8DC] px-3 py-2.5 text-[12.5px] font-semibold leading-snug text-[#141C17]">
+                <p className="mt-3 rounded-xl bg-[#FAF6EE] px-3 py-2.5 text-[12.5px] font-semibold leading-snug text-[#141C17]">
                   Importers, wholesalers, distributors and private-label buyers
                   worldwide.
                 </p>
@@ -474,14 +625,11 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* 3. Request a Quote Form                                   */}
-      {/* ========================================================= */}
+      {/* 3. Request a Quote Form */}
       <section
         id="quote-form"
-        className="relative w-full overflow-hidden bg-[#FAF7EE] font-sans"
+        className="relative w-full overflow-hidden bg-[#FAF6EE] font-sans"
       >
-        {/* Top Decorative Palm Leaves */}
         <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
           <Image
             src="/footer-leaf.png"
@@ -503,7 +651,6 @@ export default function ContactUsPage() {
           />
         </div>
 
-        {/* Left Port + Wooden Bowl Dates Backdrop */}
         <div
           aria-hidden="true"
           style={{
@@ -522,27 +669,26 @@ export default function ContactUsPage() {
             decoding="async"
             className="object-cover object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7EE]/80 via-transparent to-[#FAF7EE]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE]/80 via-transparent to-[#FAF6EE]/30" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pt-9 pb-7 sm:px-6 lg:px-8">
-          {/* Heading */}
           <div className="text-center">
             <div className="flex items-center justify-center gap-3">
-              <span className="h-[1.5px] w-16 bg-[#044714]/55 sm:w-24" />
+              <span className="h-[1.5px] w-16 bg-[#0E4D1B]/55 sm:w-24" />
               <div className="inline-flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-b-2 border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border-b-2 border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                   <FileText className="h-5 w-5" />
                 </span>
                 <h2 className="font-serif text-[32px] font-bold sm:text-[44px]">
-                  <span className="text-[#044714]">Request a </span>
-                  <span className="text-[#9A1B12]">Quote</span>
+                  <span className="text-[#0E4D1B]">Request a </span>
+                  <span className="text-[#8F3D19]">Quote</span>
                 </h2>
               </div>
-              <span className="h-[1.5px] w-16 bg-[#044714]/55 sm:w-24" />
+              <span className="h-[1.5px] w-16 bg-[#0E4D1B]/55 sm:w-24" />
             </div>
 
-            <div className="mx-auto mt-2.5 flex max-w-2xl items-center justify-center gap-2.5 border-l-[4px] border-[#F7CE18] pl-3 text-left sm:text-center">
+            <div className="mx-auto mt-2.5 flex max-w-2xl items-center justify-center gap-2.5 border-l-[4px] border-[#D9A136] pl-3 text-left sm:text-center">
               <p className="text-[13px] font-semibold italic text-[#141C17] sm:text-[15px]">
                 &ldquo;Submit your inquiry, and our export team will get back to
                 you with a competitive, tailored quotation based on your product
@@ -551,24 +697,22 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          {/* Form Container */}
           <div className="mt-6 lg:grid lg:grid-cols-12">
             <div className="hidden lg:col-span-3 lg:block" />
 
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl border border-[#DFD5C0] bg-[#FAF8F2]/95 p-4 shadow-[0_12px_32px_rgba(4,71,20,0.09)] backdrop-blur-[2px] sm:p-6 lg:col-span-9"
+              className="rounded-[20px] border border-[#EAE4D7] bg-white/95 p-4 shadow-[0_12px_32px_rgba(14,77,27,0.09)] backdrop-blur-[2px] sm:p-6 lg:col-span-9"
             >
               <div className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
-                {/* Full Name */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-fullName"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <User className="h-4 w-4 text-[#0B7A0C]" />
+                    <User className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Full Name <span className="text-[#C8231A]">*</span>
+                      Full Name <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -580,19 +724,18 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, fullName: e.target.value })
                     }
                     placeholder="Enter your full name"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Company Name */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-companyName"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <Building2 className="h-4 w-4 text-[#0B7A0C]" />
+                    <Building2 className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Company Name <span className="text-[#C8231A]">*</span>
+                      Company Name <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -604,19 +747,18 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, companyName: e.target.value })
                     }
                     placeholder="Enter your company name"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Business Type */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-businessType"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Briefcase className="h-4 w-4 text-[#0B7A0C]" />
+                    <Briefcase className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Business Type <span className="text-[#C8231A]">*</span>
+                      Business Type <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -627,7 +769,7 @@ export default function ContactUsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, businessType: e.target.value })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select business type</option>
                       {BUSINESS_TYPES.map((type) => (
@@ -636,19 +778,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Business Address */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-businessAddress"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <MapPin className="h-4 w-4 text-[#0B7A0C]" />
+                    <MapPin className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Business Address <span className="text-[#C8231A]">*</span>
+                      Business Address <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -663,19 +804,18 @@ export default function ContactUsPage() {
                       })
                     }
                     placeholder="Enter your business address"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* City */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-city"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Building2 className="h-4 w-4 text-[#0B7A0C]" />
+                    <Building2 className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      City <span className="text-[#C8231A]">*</span>
+                      City <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -687,19 +827,18 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, city: e.target.value })
                     }
                     placeholder="Enter your city"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* ZIP / Postal Code */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-zipCode"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <AtSign className="h-4 w-4 text-[#0B7A0C]" />
+                    <AtSign className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      ZIP / Postal Code <span className="text-[#C8231A]">*</span>
+                      ZIP / Postal Code <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -711,19 +850,18 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, zipCode: e.target.value })
                     }
                     placeholder="Enter ZIP / postal code"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Country */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-country"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Globe className="h-4 w-4 text-[#0B7A0C]" />
+                    <Globe className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Country <span className="text-[#C8231A]">*</span>
+                      Country <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -734,7 +872,7 @@ export default function ContactUsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, country: e.target.value })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select your country</option>
                       {COUNTRIES.map((country) => (
@@ -743,19 +881,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Email Address */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-email"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <Mail className="h-4 w-4 text-[#0B7A0C]" />
+                    <Mail className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Email Address <span className="text-[#C8231A]">*</span>
+                      Email Address <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -767,19 +904,18 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, email: e.target.value })
                     }
                     placeholder="Enter your email address"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Phone / WhatsApp */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-phone"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Phone className="h-4 w-4 text-[#0B7A0C]" />
+                    <Phone className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Phone / WhatsApp <span className="text-[#C8231A]">*</span>
+                      Phone / WhatsApp <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -794,19 +930,18 @@ export default function ContactUsPage() {
                       })
                     }
                     placeholder="Enter your phone / WhatsApp number"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Product of Interest */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-product"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <Package className="h-4 w-4 text-[#0B7A0C]" />
+                    <Package className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Product of Interest <span className="text-[#C8231A]">*</span>
+                      Product of Interest <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -820,7 +955,7 @@ export default function ContactUsPage() {
                           productOfInterest: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select product of interest</option>
                       {PRODUCT_OPTIONS.map((product) => (
@@ -829,19 +964,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Date Grade */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-grade"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Award className="h-4 w-4 text-[#0B7A0C]" />
+                    <Award className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Date Grade <span className="text-[#C8231A]">*</span>
+                      Date Grade <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -852,7 +986,7 @@ export default function ContactUsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, dateGrade: e.target.value })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select date grade</option>
                       {DATE_GRADES.map((grade) => (
@@ -861,19 +995,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Estimated Quantity */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-quantity"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <Ship className="h-4 w-4 text-[#0B7A0C]" />
+                    <Ship className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Estimated Quantity <span className="text-[#C8231A]">*</span>
+                      Estimated Quantity <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -887,7 +1020,7 @@ export default function ContactUsPage() {
                           estimatedQuantity: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">
                         Select quantity (MT / 20ft / 40ft Container)
@@ -898,19 +1031,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Packing Required */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-packing"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <Package className="h-4 w-4 text-[#0B7A0C]" />
+                    <Package className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Packing Required <span className="text-[#C8231A]">*</span>
+                      Packing Required <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -924,7 +1056,7 @@ export default function ContactUsPage() {
                           packingRequired: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select packing</option>
                       {PACKING_OPTIONS.map((pack) => (
@@ -933,19 +1065,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Preferred Port / Destination */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-port"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <Ship className="h-4 w-4 text-[#0B7A0C]" />
+                    <Ship className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Preferred Port <span className="text-[#C8231A]">*</span>
+                      Preferred Port <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -960,19 +1091,18 @@ export default function ContactUsPage() {
                       })
                     }
                     placeholder="Enter preferred port / destination"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
-                {/* Preferred Incoterm */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-incoterm"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <FileText className="h-4 w-4 text-[#0B7A0C]" />
+                    <FileText className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Preferred Incoterm <span className="text-[#C8231A]">*</span>
+                      Preferred Incoterm <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -986,7 +1116,7 @@ export default function ContactUsPage() {
                           preferredIncoterm: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select incoterm (EXW, FOB, etc.)</option>
                       {INCOTERMS.map((term) => (
@@ -995,19 +1125,18 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
 
-                {/* Payment Terms */}
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-payment"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-38"
                   >
-                    <CreditCard className="h-4 w-4 text-[#0B7A0C]" />
+                    <CreditCard className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Payment Terms <span className="text-[#C8231A]">*</span>
+                      Payment Terms <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <div className="relative w-full">
@@ -1018,7 +1147,7 @@ export default function ContactUsPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, paymentTerms: e.target.value })
                       }
-                      className="w-full appearance-none rounded-md border border-[#CFC6B4] bg-white px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                      className="w-full appearance-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 pr-8 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                     >
                       <option value="">Select payment terms</option>
                       {PAYMENT_TERMS.map((term) => (
@@ -1027,18 +1156,17 @@ export default function ContactUsPage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#044714]" />
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
                   </div>
                 </div>
               </div>
 
-              {/* Message / Require More Info */}
               <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-2.5">
                 <label
                   htmlFor="rfq-message"
                   className="flex shrink-0 items-center gap-1.5 pt-2 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#0B7A0C]" />
+                  <MessageCircle className="h-4 w-4 text-[#0E4D1B]" />
                   <span>Message / Require More Info</span>
                 </label>
                 <textarea
@@ -1049,20 +1177,19 @@ export default function ContactUsPage() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Tell us more about your product, quantity, packaging or export requirements..."
-                  className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                  className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                 />
               </div>
 
-              {/* Captcha Code */}
               <div className="mt-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                   <label
                     htmlFor="rfq-captcha"
                     className="flex shrink-0 items-center gap-1.5 text-[12px] font-extrabold text-[#141C17] sm:w-36"
                   >
-                    <ShieldCheck className="h-4 w-4 text-[#0B7A0C]" />
+                    <ShieldCheck className="h-4 w-4 text-[#0E4D1B]" />
                     <span>
-                      Captcha Code <span className="text-[#C8231A]">*</span>
+                      Captcha Code <span className="text-[#8F3D19]">*</span>
                     </span>
                   </label>
                   <input
@@ -1072,27 +1199,26 @@ export default function ContactUsPage() {
                     value={captchaInput}
                     onChange={(e) => setCaptchaInput(e.target.value)}
                     placeholder="Enter the code"
-                    className="w-full rounded-md border border-[#CFC6B4] bg-white px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#044714]"
+                    className="w-full rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-3 py-2 text-[12.5px] font-medium text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="select-none rounded-md border border-[#C6D8C0] bg-[#E8F3E5] px-4 py-1.5 font-mono text-[17px] font-black tracking-[0.26em] text-[#033A10]">
+                  <div className="select-none rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] px-4 py-1.5 font-mono text-[17px] font-black tracking-[0.26em] text-[#0E4D1B]">
                     {captchaCode}
                   </div>
                   <button
                     type="button"
                     onClick={handleRefreshCaptcha}
                     aria-label="Refresh captcha code"
-                    className="flex h-10 w-10 items-center justify-center rounded-md border border-[#CFC6B4] bg-white text-[#044714] transition hover:bg-[#EFE9DA]"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5DEC9] bg-white text-[#0E4D1B] transition hover:bg-[#FAF6EE]"
                   >
                     <RefreshCw className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Confidentiality Bar */}
-              <div className="mt-4 flex items-center justify-center gap-2 rounded-md bg-[#E8F2E5] px-4 py-2 text-center text-[11.5px] font-semibold italic text-[#044714]">
+              <div className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-center text-[11.5px] font-semibold italic text-[#0E4D1B]">
                 <Lock className="h-4 w-4 shrink-0" />
                 <span>
                   Your information is kept confidential &amp; secure and will only
@@ -1101,13 +1227,13 @@ export default function ContactUsPage() {
               </div>
 
               {status === "error" && (
-                <p className="mt-3 rounded-md border border-red-200 bg-red-50 px-4 py-2 text-[12px] font-bold text-red-700">
+                <p className="mt-3 rounded-lg border border-[#8F3D19]/30 bg-[#8F3D19]/10 px-4 py-2 text-[12px] font-bold text-[#8F3D19]">
                   {errorMsg}
                 </p>
               )}
 
               {status === "submitted" && (
-                <p className="mt-3 flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-2 text-[12px] font-bold text-emerald-800">
+                <p className="mt-3 flex items-center gap-2 rounded-lg border border-[#0E4D1B]/25 bg-[#FAF6EE] px-4 py-2 text-[12px] font-bold text-[#0E4D1B]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>
                     Thank you! Your inquiry has been received. Our export team
@@ -1116,29 +1242,27 @@ export default function ContactUsPage() {
                 </p>
               )}
 
-              {/* Submit Button */}
               <button
                 type="submit"
-                className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#0A5E1D] to-[#022E0C] px-6 py-3 text-[15px] font-extrabold text-white shadow-md transition-all duration-200 hover:brightness-110"
+                className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9A136] bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-6 py-3 text-[15px] font-extrabold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-4 w-4 text-[#F4B41A]" />
                 <span>Submit Inquiry</span>
               </button>
 
               <div className="mt-2.5 flex items-center justify-center gap-2 text-center text-[11.5px] font-semibold italic text-[#1A241E]">
-                <span className="hidden h-[1px] w-16 bg-[#C9C1AF] sm:block" />
-                <Clock className="h-3.5 w-3.5 text-[#044714]" />
+                <span className="hidden h-[1px] w-16 bg-[#E5DEC9] sm:block" />
+                <Clock className="h-3.5 w-3.5 text-[#0E4D1B]" />
                 <span>
                   Our team aims to respond to all business inquiries within one
                   business day.
                 </span>
-                <span className="hidden h-[1px] w-16 bg-[#C9C1AF] sm:block" />
+                <span className="hidden h-[1px] w-16 bg-[#E5DEC9] sm:block" />
               </div>
             </form>
           </div>
         </div>
 
-        {/* Gold Wave + 5-Item Trust Bar */}
         <div className="relative mt-4">
           <div
             aria-hidden="true"
@@ -1149,11 +1273,11 @@ export default function ContactUsPage() {
               preserveAspectRatio="none"
               className="h-full w-full"
             >
-              <path d="M0,18 Q720,0 1440,16 L1440,28 L0,28 Z" fill="#F7CE18" />
+              <path d="M0,18 Q720,0 1440,16 L1440,28 L0,28 Z" fill="#D9A136" />
             </svg>
           </div>
-          <div className="bg-gradient-to-r from-[#01290A] via-[#044714] to-[#01290A] py-3.5 text-white">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[#E5A923]/60">
+          <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#062C0F] py-3.5 text-white">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[#D9A136]/60">
               {[
                 { icon: Ship, label: "Bulk Export Supply\n(FCL Only)" },
                 { icon: Award, label: "Export-Grade\nQuality" },
@@ -1167,7 +1291,7 @@ export default function ContactUsPage() {
                     key={item.label}
                     className="flex items-center justify-center gap-2.5 px-2 text-left text-[12px] font-bold leading-tight"
                   >
-                    <Icon className="h-6 w-6 shrink-0 text-[#F7CE18]" />
+                    <Icon className="h-6 w-6 shrink-0 text-[#F4B41A]" />
                     <span className="whitespace-pre-line">{item.label}</span>
                   </div>
                 );
@@ -1177,11 +1301,8 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* 4. Our Head Office                                        */}
-      {/* ========================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#FAF7EE] pt-10 font-sans">
-        {/* Top Decorative Palm Leaves */}
+      {/* 4. Our Head Office */}
+      <section className="relative w-full overflow-hidden bg-[#FAF6EE] pt-10 font-sans">
         <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
           <Image
             src="/footer-leaf.png"
@@ -1203,7 +1324,6 @@ export default function ContactUsPage() {
           />
         </div>
 
-        {/* Left Wooden Bowl Dates Backdrop */}
         <div
           aria-hidden="true"
           style={{
@@ -1222,36 +1342,34 @@ export default function ContactUsPage() {
             decoding="async"
             className="object-cover object-left"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7EE] via-transparent to-[#FAF7EE]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-transparent to-[#FAF6EE]/30" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Heading */}
           <div className="flex items-center justify-center gap-3">
-            <span className="h-[1.5px] w-16 bg-[#044714]/55 sm:w-24" />
+            <span className="h-[1.5px] w-16 bg-[#0E4D1B]/55 sm:w-24" />
             <div className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-b-2 border-[#F7CE18] bg-gradient-to-br from-[#0A5E1D] to-[#03300D] text-white shadow-sm">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border-b-2 border-[#D9A136] bg-gradient-to-br from-[#175C23] to-[#072E11] text-white shadow-sm">
                 <MapPin className="h-5 w-5" />
               </span>
               <h2 className="font-serif text-[32px] font-bold sm:text-[44px]">
-                <span className="text-[#044714]">Our Head </span>
-                <span className="text-[#9A1B12]">Office</span>
+                <span className="text-[#0E4D1B]">Our Head </span>
+                <span className="text-[#8F3D19]">Office</span>
               </h2>
             </div>
-            <span className="h-[1.5px] w-16 bg-[#044714]/55 sm:w-24" />
+            <span className="h-[1.5px] w-16 bg-[#0E4D1B]/55 sm:w-24" />
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
-            {/* Company & Address Card */}
-            <div className="flex flex-col overflow-hidden rounded-[20px] border border-[#E2D8C3] bg-[#FAF8F2] shadow-[0_10px_28px_rgba(4,71,20,0.08)] lg:col-span-4">
-              <div className="flex items-center gap-3 rounded-br-[24px] bg-gradient-to-r from-[#022E0C] via-[#054A15] to-[#0A5E1D] px-5 py-3.5 text-white shadow-xs">
-                <Building2 className="h-7 w-7 shrink-0 text-[#F7CE18]" />
+            <div className="flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] lg:col-span-4">
+              <div className="flex items-center gap-3 rounded-br-[24px] bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3.5 text-white shadow-xs">
+                <Building2 className="h-7 w-7 shrink-0 text-[#F4B41A]" />
                 <h3 className="font-serif text-[19px] font-bold tracking-[0.01em]">
                   JAK Gateway (Pvt.) Ltd.
                 </h3>
               </div>
-              <div className="m-5 flex flex-1 items-start gap-3 border-l-[3.5px] border-[#F7CE18] pl-4 text-[14px] font-bold leading-[1.6] text-[#141C17]">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#0B7A0C]" />
+              <div className="m-5 flex flex-1 items-start gap-3 border-l-[3.5px] border-[#D9A136] pl-4 text-[14px] font-bold leading-[1.6] text-[#141C17]">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#0E4D1B]" />
                 <p>
                   Flat 15, 2nd Floor, Ilaco House, State Life Building No.5,
                   <br />
@@ -1262,8 +1380,7 @@ export default function ContactUsPage() {
               </div>
             </div>
 
-            {/* Google Map Card */}
-            <div className="overflow-hidden rounded-[20px] border border-[#E2D8C3] bg-white shadow-[0_10px_28px_rgba(4,71,20,0.08)] lg:col-span-4">
+            <div className="overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] lg:col-span-4">
               <iframe
                 title="JAK Gateway (Pvt.) Ltd. — Saddar, Karachi Google Map"
                 src="https://www.google.com/maps?q=Abdullah+Haroon+Road,+Saddar,+Karachi,+Pakistan&output=embed"
@@ -1273,15 +1390,14 @@ export default function ContactUsPage() {
               />
             </div>
 
-            {/* Location, Hours & Google Maps Button Card */}
-            <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#E2D8C3] bg-[#FAF8F2] p-5 shadow-[0_10px_28px_rgba(4,71,20,0.08)] lg:col-span-4">
+            <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#EAE4D7] bg-white p-5 shadow-[0_10px_28px_rgba(14,77,27,0.08)] lg:col-span-4">
               <div className="space-y-3.5">
-                <div className="flex items-start gap-3 border-b border-[#E3DAC8] pb-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F3E5] text-[#0B7A0C]">
+                <div className="flex items-start gap-3 border-b border-[#EAE4D7] pb-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FAF6EE] text-[#0E4D1B]">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div className="text-left">
-                    <p className="font-serif text-[17px] font-bold leading-tight text-[#044714]">
+                    <p className="font-serif text-[17px] font-bold leading-tight text-[#0E4D1B]">
                       Location:
                     </p>
                     <p className="mt-0.5 text-[13.5px] font-semibold text-[#141C17]">
@@ -1291,11 +1407,11 @@ export default function ContactUsPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8F3E5] text-[#0B7A0C]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FAF6EE] text-[#0E4D1B]">
                     <Clock className="h-5 w-5" />
                   </span>
                   <div className="text-left">
-                    <p className="font-serif text-[17px] font-bold leading-tight text-[#044714]">
+                    <p className="font-serif text-[17px] font-bold leading-tight text-[#0E4D1B]">
                       Business Hours:
                     </p>
                     <p className="mt-0.5 text-[13px] font-semibold leading-snug text-[#141C17]">
@@ -1309,9 +1425,9 @@ export default function ContactUsPage() {
                 href="https://maps.google.com/?q=Flat+15,+2nd+Floor,+Ilaco+House,+Abdullah+Haroon+Road,+Saddar,+Karachi,+Pakistan"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#F7CE18]/40 bg-gradient-to-b from-[#0A5E1D] to-[#022E0C] px-5 py-3 text-[13.5px] font-extrabold text-white shadow-sm transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D9A136] bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3 text-[13.5px] font-extrabold text-white shadow-sm transition hover:brightness-105"
               >
-                <MapPin className="h-4 w-4 text-[#F7CE18]" />
+                <MapPin className="h-4 w-4 text-[#F4B41A]" />
                 <span>View on Google Maps</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -1319,7 +1435,6 @@ export default function ContactUsPage() {
           </div>
         </div>
 
-        {/* Bottom Gold Wave + Emerald Edge */}
         <div className="relative mt-8">
           <div
             aria-hidden="true"
@@ -1332,22 +1447,19 @@ export default function ContactUsPage() {
             >
               <path
                 d="M0,34 Q720,4 1440,32 L1440,48 L0,48 Z"
-                fill="#F7CE18"
+                fill="#D9A136"
               />
               <path
                 d="M0,41 Q720,13 1440,39 L1440,48 L0,48 Z"
-                fill="#02290C"
+                fill="#072E11"
               />
             </svg>
           </div>
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* 5. Final CTA (Business Partnership)                       */}
-      {/* ========================================================= */}
-      <section className="relative w-full overflow-hidden bg-[#02290C] font-sans text-white">
-        {/* Right-Side Container Port Image with Seamless Emerald Fade */}
+      {/* 5. Final CTA (Business Partnership) */}
+      <section className="relative w-full overflow-hidden bg-[#072E11] font-sans text-white">
         <div
           aria-hidden="true"
           style={{
@@ -1366,19 +1478,17 @@ export default function ContactUsPage() {
             decoding="async"
             className="object-cover object-right"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#012209]/70 via-transparent to-[#012209]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#062C0F]/70 via-transparent to-[#062C0F]/30" />
         </div>
 
-        {/* Deep Emerald Left Overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#012209] via-[#033A10]/92 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#062C0F] via-[#0E4D1B]/92 to-transparent"
         />
 
-        {/* Content */}
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 pt-9 pb-11 sm:px-8 lg:flex-row lg:items-center lg:py-12">
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-            <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-2xl border-2 border-white/90 bg-[#02290C]/75 text-white shadow-sm">
+            <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-[20px] border-2 border-[#D9A136]/80 bg-[#072E11]/75 text-white shadow-sm">
               <Handshake className="h-10 w-10 stroke-[2]" />
             </div>
 
@@ -1392,7 +1502,7 @@ export default function ContactUsPage() {
                 <span className="block text-white">
                   LET&apos;S BUILD A SUCCESSFUL
                 </span>
-                <span className="block text-[#F7CE18]">BUSINESS PARTNERSHIP</span>
+                <span className="block text-[#F4B41A]">BUSINESS PARTNERSHIP</span>
               </h2>
               <p className="mt-2.5 max-w-xl text-[14px] font-medium leading-[1.58] text-white/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)] sm:text-[16.5px]">
                 Partner with Indus Dates for premium Pakistani dates, dependable
@@ -1402,21 +1512,19 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          {/* Right Pill CTA Button */}
           <div className="shrink-0 self-start sm:self-center lg:self-end lg:pb-1">
             <a
               href="#quote-form"
-              className="group inline-flex items-center gap-3.5 rounded-full border border-[#FFE57F]/70 bg-gradient-to-b from-[#FFE24A] via-[#F7CE18] to-[#DFAA00] py-1.5 pr-1.5 pl-6 text-[15px] font-extrabold text-[#043610] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] sm:text-[17px]"
+              className="group inline-flex items-center gap-3.5 rounded-full border border-[#F4B41A]/70 bg-gradient-to-b from-[#F4B41A] via-[#D9A136] to-[#8F3D19] py-1.5 pr-1.5 pl-6 text-[15px] font-extrabold text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] sm:text-[17px]"
             >
               <span>Contact Our Export Team</span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#044714] text-white shadow-inner transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#072E11] text-[#F4B41A] shadow-inner transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight className="h-5 w-5 stroke-[2.6]" />
               </span>
             </a>
           </div>
         </div>
 
-        {/* Bottom Curved Gold Ribbon */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-5 overflow-hidden leading-none"
@@ -1428,11 +1536,11 @@ export default function ContactUsPage() {
           >
             <path
               d="M0,26 Q760,4 1440,22 L1440,36 L0,36 Z"
-              fill="#F7CE18"
+              fill="#D9A136"
             />
             <path
               d="M0,32 Q760,12 1440,29 L1440,36 L0,36 Z"
-              fill="#012209"
+              fill="#062C0F"
             />
           </svg>
         </div>

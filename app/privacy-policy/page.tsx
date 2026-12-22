@@ -7,6 +7,7 @@ import {
     Building2,
     Calendar,
     Cookie,
+    ArrowRight,
     Database,
     ExternalLink,
     FileText,
@@ -233,83 +234,179 @@ function PolicyRow({ section }: { section: PolicySection }) {
 export default function PrivacyPolicyPage() {
     return (
         <main className="min-h-screen bg-[#FCFBF7] text-[#141D17] font-sans">
-            {/* HERO BANNER */}
-            <header className="relative w-full overflow-hidden bg-[#063612] text-white">
-                <Image
-                    src="/hero.jpg"
-                    alt="Indus Dates palm grove and Pakistani dates"
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover object-right"
-                />
+        {/* HERO BANNER */}
+<header className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
+  {/* ================= MOBILE LAYOUT (< lg) ================= */}
+  <div className="block lg:hidden w-full">
+    <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
+      <Image
+        src="/mobile-hero.jpg"
+        alt="Indus Dates palm grove and Pakistani dates"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+      />
+    </div>
 
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(90deg, #043211 0%, #074A19 36%, rgba(7, 74, 25, 0.86) 54%, rgba(7, 74, 25, 0.25) 78%, rgba(7, 74, 25, 0.08) 100%)",
-                    }}
-                />
+    <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
+      <div className="inline-flex items-center justify-center gap-2">
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+        <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+          INDUS DATES
+        </span>
+        <span className="h-[2px] w-4 bg-[#E6A03C]" />
+      </div>
 
-                <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12 lg:py-12">
-                    <div className="max-w-[620px]">
-                        <div className="inline-flex items-center gap-2.5">
-                            <span className="text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-[#E6F4E8]">
-                                INDUS DATES
-                            </span>
-                            <span className="h-[3px] w-14 rounded-full bg-[#FFD000]" />
-                        </div>
+      <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+        <span className="text-[#114E1D]">Privacy </span>
+        <span className="text-[#8F3D19]">Policy</span>
+      </h1>
 
-                        <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
-                            Privacy Policy
-                        </h1>
+      <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
+        Your Privacy Matters to Us
+      </div>
 
-                        <p className="mt-2 text-lg sm:text-2xl font-extrabold text-[#FFD000]">
-                            Your Privacy Matters to Us
-                        </p>
+      <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
+        How We Handle Your Information with Trust, Transparency and Responsibility
+      </p>
 
-                        <p className="mt-2 max-w-[540px] text-sm sm:text-base font-medium leading-relaxed text-[#EEF6EF]">
-                            How We Handle Your Information with Trust, Transparency and Responsibility
-                        </p>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <Link
+          href="/contact-us#quote-form"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+        >
+          <span>Request a Quote</span>
+          <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </Link>
+        <Link
+          href="/contact-us"
+          className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+        >
+          <span>JAK Gateway (Pvt.) Ltd.</span>
+          <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+        </Link>
+      </div>
 
-                        <div className="mt-5 flex flex-wrap items-center gap-3">
-                            <Link
-                                href="/contact-us#quote-form"
-                                className="inline-flex items-center gap-2 rounded-xl border border-[#FFD000] bg-gradient-to-b from-[#E31E26] to-[#A50C12] px-5 py-2.5 text-sm font-black text-white shadow-md transition hover:brightness-110"
-                            >
-                                <span>Request a Quote</span>
-                            </Link>
-                            <span className="rounded-lg bg-black/25 px-3 py-2 text-xs font-bold text-[#E6F4E8] backdrop-blur-xs">
-                                Operator: JAK Gateway (Pvt.) Ltd.
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </header>
+      {/* Mobile 2x2 Highlights Grid */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+        {heroHighlights.slice(0, 4).map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
+              />
+              <span className="text-[11px] font-extrabold leading-tight text-[#111814] whitespace-pre-line">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
 
-            {/* TRUST STRIP */}
-            <section className="w-full border-y border-[#FFD000]/30 bg-gradient-to-r from-[#042B0E] via-[#0B5A18] to-[#063612] text-white">
-                <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/20">
-                        {heroHighlights.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                                <div
-                                    key={item.label}
-                                    className="flex items-center justify-center gap-3 px-4 py-3.5 text-left"
-                                >
-                                    <Icon className="h-6 w-6 shrink-0 text-[#FFD000]" strokeWidth={2.2} />
-                                    <span className="text-xs sm:text-[13px] font-extrabold leading-tight whitespace-pre-line text-white">
-                                        {item.label}
-                                    </span>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-            </section>
+  {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
+  <div className="hidden lg:block overflow-x-hidden">
+    <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+      <Image
+        src="/hero.jpg"
+        alt="Indus Dates palm grove and Pakistani dates"
+        fill
+        priority
+        decoding="async"
+        sizes="100vw"
+        className="object-cover object-[76%_58%]"
+      />
+
+      {/* Left White Shade Where Text Sits */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 36%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)",
+        }}
+      />
+
+      {/* Foreground Left Content */}
+      <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
+        <div className="max-w-[490px] space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="h-[2px] w-5 bg-[#E6A03C]" />
+            <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+              INDUS DATES
+            </span>
+          </div>
+
+          <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <span className="text-[#114E1D]">Privacy </span>
+            <span className="text-[#8F3D19]">Policy</span>
+          </h1>
+
+          <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+            Your Privacy Matters to Us
+          </div>
+
+          <p className="text-[13px] leading-[1.48] text-[#1C2620]">
+            How We Handle Your Information with Trust, Transparency and
+            Responsibility
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <Link
+              href="/contact-us#quote-form"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+            >
+              <span>Request a Quote</span>
+              <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </Link>
+            <Link
+              href="/contact-us"
+              className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+            >
+              <span>Operator: JAK Gateway (Pvt.) Ltd.</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Single Overlapping Desktop Trust Bar */}
+    <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
+      <div className="grid grid-cols-5 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+        {heroHighlights.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.label}
+              className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <Icon
+                strokeWidth={1.9}
+                className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+              />
+              <span className="text-[11.5px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#111814] whitespace-pre-line transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</header>
 
             {/* POLICY HEADER & 2-COLUMN CONTENT */}
             <section className="w-full bg-white py-9 sm:py-12">
