@@ -125,19 +125,7 @@ type ExportRoute = {
     align: "left" | "right";
     showLabel?: boolean;
 };
-const INCOTERM_IMAGES: Record<string, string> = {
-  EXW: "/export/1.EXW.png",
-  FCA: "/export/2.FCA.png",
-  FAS: "/export/3.FAS.png",
-  FOB: "/export/4.FOB.png",
-  CPT: "/export/5.CPT.png",
-  CIP: "/export/6.CIP.png",
-  CFR: "/export/7.CFR.png",
-  CIF: "/export/8.CIF.png",
-  DAP: "/export/9.DAP.png",
-  DPU: "/export/10.DPU.png",
-  DDP: "/export/11.DDP.png",
-};
+
 const PAKISTAN_ORIGIN = { x: 676, y: 152 };
 
 const mapRoutes: ExportRoute[] = [
@@ -1368,57 +1356,42 @@ export default function ExportMarketsPage() {
             <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
                 <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
-<div>
-  <div className="flex items-center justify-center gap-3">
-    <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
-    <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
-    <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
-      <span className="text-[#0E4D1B]">INCOTERMS </span>
-      <span className="text-[#8F3D19]">– 2026</span>
-    </h2>
-    <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
-  </div>
+                        <div>
+                            <div className="flex items-center justify-center gap-3">
+                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
+                                <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
+                                <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
+                                    <span className="text-[#0E4D1B]">INCOTERMS </span>
+                                    <span className="text-[#8F3D19]"> – 2026</span>
+                                </h2>
+                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
+                            </div>
 
-  {/* Larger 2-row grid so badges & text stay bold and never truncate */}
-  <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
-    {incoterms.map((term, idx) => {
-      const imgSrc = term.image ?? INCOTERM_IMAGES[term.code] ?? "/export/1.EXW.png";
-
-      return (
-        <div
-          key={term.code}
-          className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3 text-center shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)] ${
-            idx === incoterms.length - 1 ? "col-span-2 sm:col-span-1 xl:col-span-2" : ""
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
-          />
-
-          {/* Full-bleed white frame without inner inset shrinking the badge */}
-          <div className="relative flex h-36 sm:h-40 w-full items-center justify-center overflow-hidden rounded-xl border border-[#EFECE4] bg-white">
-            <img
-              src={encodeURI(imgSrc)}
-              alt={`${term.code} — ${term.name}`}
-              loading="lazy"
-              className="h-full w-full object-contain p-1 transition-transform duration-300 ease-out group-hover:scale-105"
-            />
-          </div>
-
-          <div className="mt-3 flex flex-1 flex-col items-center justify-between">
-            <span className="inline-flex items-center justify-center rounded-md bg-[#0E4D1B] px-3 py-1 text-xs font-extrabold tracking-wide text-white transition-colors duration-200 group-hover:bg-[#175C23]">
-              {term.code}
-            </span>
-            <span className="mt-1.5 text-xs sm:text-[13px] font-bold leading-snug text-[#2B352E]">
-              {term.name}
-            </span>
-          </div>
-        </div>
-      );
-    })}
-  </div>
-</div>
+                            <div className="mt-4 overflow-x-auto pb-1">
+                                <div className="grid min-w-[980px] xl:min-w-0 grid-cols-11 divide-x divide-[#EAE2D0] overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+                                    {incoterms.map((term) => {
+                                        const Icon = term.icon;
+                                        return (
+                                            <div
+                                                key={term.code}
+                                                className="group flex flex-col items-center justify-start px-2 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF6EE]"
+                                            >
+                                                <Icon
+                                                    strokeWidth={2.2}
+                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#0E4D1B] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#8F3D19]"
+                                                />
+                                                <span className="mt-2 text-sm sm:text-[15.5px] font-extrabold tracking-tight text-[#0E4D1B]">
+                                                    {term.code}
+                                                </span>
+                                                <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-bold leading-[1.2] text-[#2B352E]">
+                                                    {term.name}
+                                                </span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
                     </ScrollReveal>
 
                     <ScrollReveal delay={100}>
