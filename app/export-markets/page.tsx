@@ -125,7 +125,19 @@ type ExportRoute = {
     align: "left" | "right";
     showLabel?: boolean;
 };
-
+const INCOTERM_IMAGES: Record<string, string> = {
+  EXW: "/export/1.EXW.png",
+  FCA: "/export/2.FCA.png",
+  FAS: "/export/3.FAS.png",
+  FOB: "/export/4.FOB.png",
+  CPT: "/export/5.CPT.png",
+  CIP: "/export/6.CIP.png",
+  CFR: "/export/7.CFR.png",
+  CIF: "/export/8.CIF.png",
+  DAP: "/export/9.DAP.png",
+  DPU: "/export/10.DPU.png",
+  DDP: "/export/11.DDP.png",
+};
 const PAKISTAN_ORIGIN = { x: 676, y: 152 };
 
 const mapRoutes: ExportRoute[] = [
@@ -625,7 +637,7 @@ function ExportMarketsMapAndGrid({
                             <div className="grid lg:grid-cols-12 items-stretch">
                                 <div className="group relative min-h-[210px] lg:col-span-3 overflow-hidden bg-[#072E11]">
                                     <Image
-                                        src="/mobile-hero.jpg"
+                                        src="/export/feature.jpeg"
                                         alt="Pakistani Aseel dates in wooden bowl"
                                         fill
                                         sizes="(max-width: 1024px) 100vw, 25vw"
@@ -662,8 +674,8 @@ function ExportMarketsMapAndGrid({
                                                                         )
                                                                     }
                                                                     className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${isHighlighted
-                                                                            ? "bg-[#E9F1E4] text-[#0E4D1B] translate-x-0.5"
-                                                                            : "text-[#111814] hover:bg-[#FAF6EE] hover:translate-x-0.5"
+                                                                        ? "bg-[#E9F1E4] text-[#0E4D1B] translate-x-0.5"
+                                                                        : "text-[#111814] hover:bg-[#FAF6EE] hover:translate-x-0.5"
                                                                         }`}
                                                                 >
                                                                     <CountryFlag
@@ -852,238 +864,238 @@ export default function ExportMarketsPage() {
 
     return (
         <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans">
-         {/* 01. HERO BANNER + TRUST BAR */}
-<header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
-  {/* ================= MOBILE LAYOUT (< lg) ================= */}
-  <div className="block lg:hidden w-full">
-    <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
-      <Image
-        src="/export/Hero Banner 2.jpeg"
-        alt="Pakistani Aseel dates and international export container ship"
-        fill
-        priority
-        decoding="async"
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
-      />
-    </div>
+            {/* 01. HERO BANNER + TRUST BAR */}
+            <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
+                {/* ================= MOBILE LAYOUT (< lg) ================= */}
+                <div className="block lg:hidden w-full">
+                    <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
+                        <Image
+                            src="/export/Hero Banner 2.jpeg"
+                            alt="Pakistani Aseel dates and international export container ship"
+                            fill
+                            priority
+                            decoding="async"
+                            sizes="100vw"
+                            className="object-cover object-center"
+                        />
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+                        />
+                    </div>
 
-    <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
-      <div className="inline-flex items-center justify-center gap-2">
-        <span className="h-[2px] w-4 bg-[#E6A03C]" />
-        <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
-          EXPORT MARKETS
-        </span>
-        <span className="h-[2px] w-4 bg-[#E6A03C]" />
-      </div>
+                    <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
+                        <div className="inline-flex items-center justify-center gap-2">
+                            <span className="h-[2px] w-4 bg-[#E6A03C]" />
+                            <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                                EXPORT MARKETS
+                            </span>
+                            <span className="h-[2px] w-4 bg-[#E6A03C]" />
+                        </div>
 
-      <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
-        <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
-        <span className="text-[#8F3D19]">Global Markets</span>
-      </h1>
+                        <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+                            <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
+                            <span className="text-[#8F3D19]">Global Markets</span>
+                        </h1>
 
-      <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
-        Reliable Bulk &amp; FCL Worldwide Export Supply
-      </div>
+                        <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
+                            Reliable Bulk &amp; FCL Worldwide Export Supply
+                        </div>
 
-      <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
-        Connecting international importers, distributors and wholesale buyers
-        with premium Pakistani dates and reliable bulk export supply.
-      </p>
+                        <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
+                            Connecting international importers, distributors and wholesale buyers
+                            with premium Pakistani dates and reliable bulk export supply.
+                        </p>
 
-      {/* 2 Home-Style Buttons */}
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-        <Link
-          href="/contact-us#quote-form"
-          className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
-        >
-          <span>Request a Quote</span>
-          <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
-        </Link>
-        <Link
-          href="/quality-certifications"
-          className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
-        >
-          <span>Quality Standards</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
-        </Link>
-      </div>
+                        {/* 2 Home-Style Buttons */}
+                        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                            <Link
+                                href="/contact-us#quote-form"
+                                className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+                            >
+                                <span>Request a Quote</span>
+                                <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                            </Link>
+                            <Link
+                                href="/quality-certifications"
+                                className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+                            >
+                                <span>Quality Standards</span>
+                                <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                            </Link>
+                        </div>
 
-      {/* Animated Counters (Same as Before) */}
-      <div className="mt-3.5 flex items-center justify-center gap-3 overflow-x-auto pb-1 no-scrollbar">
-        {heroCounters.map((item, idx) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.label}
-              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
-            >
-              {idx > 0 && <span className="mr-1 h-6 w-px bg-[#E5DEC9]" />}
-              <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
-              <div className="leading-none text-left">
-                <span className="text-[16px] font-black text-[#8F3D19]">
-                  <AnimatedCounter
-                    target={item.target}
-                    suffix={item.suffix}
-                    duration={1600}
-                  />
-                </span>
-                <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
-                  {item.label}
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+                        {/* Animated Counters (Same as Before) */}
+                        <div className="mt-3.5 flex items-center justify-center gap-3 overflow-x-auto pb-1 no-scrollbar">
+                            {heroCounters.map((item, idx) => {
+                                const Icon = item.icon;
+                                return (
+                                    <div
+                                        key={item.label}
+                                        className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+                                    >
+                                        {idx > 0 && <span className="mr-1 h-6 w-px bg-[#E5DEC9]" />}
+                                        <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
+                                        <div className="leading-none text-left">
+                                            <span className="text-[16px] font-black text-[#8F3D19]">
+                                                <AnimatedCounter
+                                                    target={item.target}
+                                                    suffix={item.suffix}
+                                                    duration={1600}
+                                                />
+                                            </span>
+                                            <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
+                                                {item.label}
+                                            </span>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
 
-      {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
-        {trustBarItems.slice(0, 4).map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.label}
-              className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
-            >
-              <Icon
-                strokeWidth={1.9}
-                className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
-              />
-              <span className="text-[11px] font-extrabold leading-tight text-[#111814] whitespace-pre-line">
-                {item.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </div>
-
-  {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-  <div className="hidden lg:block overflow-x-hidden">
-    <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
-      <Image
-        src="/export/Hero Banner 2.jpeg"
-        alt="Pakistani Aseel dates and international export container ship"
-        fill
-        priority
-        decoding="async"
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-
-      {/* Left White Shade Where Text Sits */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[5]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 38%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 63%)",
-        }}
-      />
-
-      {/* Foreground Left Content */}
-      <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
-        <div className="max-w-[520px] space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="h-[2px] w-5 bg-[#E6A03C]" />
-            <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
-              EXPORT MARKETS
-            </span>
-          </div>
-
-          <h1 className="font-serif text-[34px] xl:text-[38px] font-bold tracking-[-0.025em] leading-[1.08]">
-            <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
-            <span className="text-[#8F3D19]">Global Markets</span>
-          </h1>
-
-          <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
-            Reliable Bulk &amp; FCL Worldwide Export Supply
-          </div>
-
-          <p className="text-[13px] leading-[1.48] text-[#1C2620]">
-            Connecting international importers, distributors and wholesale buyers
-            with premium Pakistani dates and reliable bulk export supply.
-          </p>
-
-          {/* 2 Home-Style Buttons */}
-          <div className="pt-1.5 flex flex-wrap items-center gap-3">
-            <Link
-              href="/contact-us#quote-form"
-              className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
-            >
-              <span>Request a Quote</span>
-              <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
-            </Link>
-            <Link
-              href="/quality-certifications"
-              className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
-            >
-              <span>Quality Standards</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
-            </Link>
-          </div>
-
-          {/* Animated Counters (Same as Before) */}
-          <div className="pt-1 flex items-center gap-3">
-            {heroCounters.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
-                >
-                  {idx > 0 && <span className="mr-1 h-6 w-px bg-[#D8D1C2]" />}
-                  <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
-                  <div className="leading-none">
-                    <span className="text-[17px] font-black text-[#8F3D19]">
-                      <AnimatedCounter
-                        target={item.target}
-                        suffix={item.suffix}
-                        duration={1600}
-                      />
-                    </span>
-                    <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
-                      {item.label}
-                    </span>
-                  </div>
+                        {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
+                        <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+                            {trustBarItems.slice(0, 4).map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                    <div
+                                        key={item.label}
+                                        className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+                                    >
+                                        <Icon
+                                            strokeWidth={1.9}
+                                            className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
+                                        />
+                                        <span className="text-[11px] font-extrabold leading-tight text-[#111814] whitespace-pre-line">
+                                            {item.label}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </div>
 
-    {/* Overlapping 6-Item Desktop Strip (Home Style) */}
-    <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-      <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
-        {trustBarItems.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.label}
-              className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <Icon
-                strokeWidth={1.9}
-                className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
-              />
-              <span className="text-[11px] font-extrabold leading-[1.18] tracking-[-0.01em] text-[#111814] whitespace-pre-line transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
-                {item.label}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </div>
-</header>
+                {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
+                <div className="hidden lg:block overflow-x-hidden">
+                    <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+                        <Image
+                            src="/export/Hero Banner 2.jpeg"
+                            alt="Pakistani Aseel dates and international export container ship"
+                            fill
+                            priority
+                            decoding="async"
+                            sizes="100vw"
+                            className="object-cover object-center"
+                        />
+
+                        {/* Left White Shade Where Text Sits */}
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-[5]"
+                            style={{
+                                background:
+                                    "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 38%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 63%)",
+                            }}
+                        />
+
+                        {/* Foreground Left Content */}
+                        <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
+                            <div className="max-w-[520px] space-y-2">
+                                <div className="flex items-center gap-2">
+                                    <span className="h-[2px] w-5 bg-[#E6A03C]" />
+                                    <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                                        EXPORT MARKETS
+                                    </span>
+                                </div>
+
+                                <h1 className="font-serif text-[34px] xl:text-[38px] font-bold tracking-[-0.025em] leading-[1.08]">
+                                    <span className="text-[#114E1D]">Bringing Premium Pakistani Dates to </span>
+                                    <span className="text-[#8F3D19]">Global Markets</span>
+                                </h1>
+
+                                <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+                                    Reliable Bulk &amp; FCL Worldwide Export Supply
+                                </div>
+
+                                <p className="text-[13px] leading-[1.48] text-[#1C2620]">
+                                    Connecting international importers, distributors and wholesale buyers
+                                    with premium Pakistani dates and reliable bulk export supply.
+                                </p>
+
+                                {/* 2 Home-Style Buttons */}
+                                <div className="pt-1.5 flex flex-wrap items-center gap-3">
+                                    <Link
+                                        href="/contact-us#quote-form"
+                                        className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+                                    >
+                                        <span>Request a Quote</span>
+                                        <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                                    </Link>
+                                    <Link
+                                        href="/quality-certifications"
+                                        className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+                                    >
+                                        <span>Quality Standards</span>
+                                        <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                                    </Link>
+                                </div>
+
+                                {/* Animated Counters (Same as Before) */}
+                                <div className="pt-1 flex items-center gap-3">
+                                    {heroCounters.map((item, idx) => {
+                                        const Icon = item.icon;
+                                        return (
+                                            <div
+                                                key={item.label}
+                                                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+                                            >
+                                                {idx > 0 && <span className="mr-1 h-6 w-px bg-[#D8D1C2]" />}
+                                                <Icon strokeWidth={2.2} className="h-5 w-5 text-[#0E4D1B]" />
+                                                <div className="leading-none">
+                                                    <span className="text-[17px] font-black text-[#8F3D19]">
+                                                        <AnimatedCounter
+                                                            target={item.target}
+                                                            suffix={item.suffix}
+                                                            duration={1600}
+                                                        />
+                                                    </span>
+                                                    <span className="ml-1 text-[10.5px] font-extrabold text-[#111814]">
+                                                        {item.label}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Overlapping 6-Item Desktop Strip (Home Style) */}
+                    <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
+                        <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+                            {trustBarItems.map((item) => {
+                                const Icon = item.icon;
+                                return (
+                                    <div
+                                        key={item.label}
+                                        className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                                    >
+                                        <Icon
+                                            strokeWidth={1.9}
+                                            className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+                                        />
+                                        <span className="text-[11px] font-extrabold leading-[1.18] tracking-[-0.01em] text-[#111814] whitespace-pre-line transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                                            {item.label}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            </header>
 
             {/* 02. GLOBAL EXPORT MAP & 03. FEATURED EXPORT MARKETS */}
             <ExportMarketsMapAndGrid
@@ -1356,42 +1368,57 @@ export default function ExportMarketsPage() {
             <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
                 <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
                     <ScrollReveal>
-                        <div>
-                            <div className="flex items-center justify-center gap-3">
-                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
-                                <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
-                                <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
-                                    <span className="text-[#0E4D1B]">INCOTERMS – </span>
-                                    <span className="text-[#8F3D19]">PREFERRED INCOTERM</span>
-                                </h2>
-                                <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
-                            </div>
+<div>
+  <div className="flex items-center justify-center gap-3">
+    <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
+    <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
+    <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
+      <span className="text-[#0E4D1B]">INCOTERMS </span>
+      <span className="text-[#8F3D19]">– 2026</span>
+    </h2>
+    <span className="h-[2.5px] w-12 sm:w-20 rounded-full bg-[#D9A136]" />
+  </div>
 
-                            <div className="mt-4 overflow-x-auto pb-1">
-                                <div className="grid min-w-[980px] xl:min-w-0 grid-cols-11 divide-x divide-[#EAE2D0] overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
-                                    {incoterms.map((term) => {
-                                        const Icon = term.icon;
-                                        return (
-                                            <div
-                                                key={term.code}
-                                                className="group flex flex-col items-center justify-start px-2 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF6EE]"
-                                            >
-                                                <Icon
-                                                    strokeWidth={2.2}
-                                                    className="h-8 w-8 sm:h-9 sm:w-9 text-[#0E4D1B] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#8F3D19]"
-                                                />
-                                                <span className="mt-2 text-sm sm:text-[15.5px] font-extrabold tracking-tight text-[#0E4D1B]">
-                                                    {term.code}
-                                                </span>
-                                                <span className="mt-0.5 text-[10.5px] sm:text-[11px] font-bold leading-[1.2] text-[#2B352E]">
-                                                    {term.name}
-                                                </span>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        </div>
+  {/* Larger 2-row grid so badges & text stay bold and never truncate */}
+  <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+    {incoterms.map((term, idx) => {
+      const imgSrc = term.image ?? INCOTERM_IMAGES[term.code] ?? "/export/1.EXW.png";
+
+      return (
+        <div
+          key={term.code}
+          className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3 text-center shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)] ${
+            idx === incoterms.length - 1 ? "col-span-2 sm:col-span-1 xl:col-span-2" : ""
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+          />
+
+          {/* Full-bleed white frame without inner inset shrinking the badge */}
+          <div className="relative flex h-36 sm:h-40 w-full items-center justify-center overflow-hidden rounded-xl border border-[#EFECE4] bg-white">
+            <img
+              src={encodeURI(imgSrc)}
+              alt={`${term.code} — ${term.name}`}
+              loading="lazy"
+              className="h-full w-full object-contain p-1 transition-transform duration-300 ease-out group-hover:scale-105"
+            />
+          </div>
+
+          <div className="mt-3 flex flex-1 flex-col items-center justify-between">
+            <span className="inline-flex items-center justify-center rounded-md bg-[#0E4D1B] px-3 py-1 text-xs font-extrabold tracking-wide text-white transition-colors duration-200 group-hover:bg-[#175C23]">
+              {term.code}
+            </span>
+            <span className="mt-1.5 text-xs sm:text-[13px] font-bold leading-snug text-[#2B352E]">
+              {term.name}
+            </span>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
                     </ScrollReveal>
 
                     <ScrollReveal delay={100}>

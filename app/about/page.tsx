@@ -104,19 +104,19 @@ const LEADERSHIP_TRUST_ITEMS = [
 const DATE_CATEGORIES: SpecializationCategory[] = [
   {
     title: "Pakistani Dates",
-    image: "/products/01.Our Core Products Pakistani Dates Indus Dates.png",
+    image: "/about/Pakistani Dates.png",
     href: "/our-dates#pakistani-dates",
     group: "dates",
   },
   {
     title: "Saudi Dates",
-    image: "/products/02.Our Core Product Royal Saudi Dates Indu Dates.png",
+    image: "/about/Saudi Dates.png",
     href: "/our-dates#saudi-dates",
     group: "dates",
   },
   {
     title: "Irani Dates",
-    image: "/products/03.Our Core Products Iranian Dates Indus Dates.png",
+    image: "/about/Iranian Dates.png",
     href: "/our-dates#irani-dates",
     group: "dates",
   },
@@ -125,31 +125,31 @@ const DATE_CATEGORIES: SpecializationCategory[] = [
 const VALUE_ADDED_CATEGORIES: SpecializationCategory[] = [
   {
     title: "Chopped Dates",
-    image: "/products/05.Our Core Products Dates Products Indus Dates.png",
+    image: "/about/Chopped Diced Dates.png",
     href: "/dates-products#diced-dates",
     group: "products",
   },
   {
     title: "Date Paste",
-    image: "/products/05.Our Core Products Dates Products Indus Dates.png",
+    image: "/about/Date Paste.png",
     href: "/dates-products#date-paste",
     group: "products",
   },
   {
     title: "Date Powder",
-    image: "/products/04.Our Core Products Dried Dates Indus Dates.png",
+    image: "/about/Date Powder.png",
     href: "/dates-products#powder-syrup",
     group: "products",
   },
   {
     title: "Date Syrup",
-    image: "/products/05.Our Core Products Dates Products Indus Dates.png",
+    image: "/about/Date Syrup.png",
     href: "/dates-products#powder-syrup",
     group: "products",
   },
   {
     title: "Center Cut Dates",
-    image: "/products/04.Our Core Products Dried Dates Indus Dates.png",
+    image: "/about/Center Cut Date.png",
     href: "/dates-products#sliced-dates",
     group: "products",
   },
@@ -162,7 +162,7 @@ const GLOBAL_OFFICES: GlobalOffice[] = [
     entity: "JAK Gateway LLC",
     status: "Operational",
     flagUrl: "https://flagcdn.com/w80/us.png",
-    cityImage: "/global/usa-austin.jpg",
+    cityImage: "/about/American Austin 1.jpeg",
   },
   {
     country: "Pakistan",
@@ -170,7 +170,7 @@ const GLOBAL_OFFICES: GlobalOffice[] = [
     entity: "JAK Gateway (Pvt) Ltd.",
     status: "Operational",
     flagUrl: "https://flagcdn.com/w80/pk.png",
-    cityImage: "/global/pakistan-karachi.jpg",
+    cityImage: "/about/Mazar E Quaid 2.jpeg",
   },
   {
     country: "Netherlands",
@@ -178,7 +178,7 @@ const GLOBAL_OFFICES: GlobalOffice[] = [
     entity: "JAK Gateway B.V.",
     status: "Operational",
     flagUrl: "https://flagcdn.com/w80/nl.png",
-    cityImage: "/global/netherlands-amsterdam.jpg",
+    cityImage: "/about/Netherlands Amsterdam 3.jpeg",
   },
   {
     country: "Sri Lanka",
@@ -186,7 +186,7 @@ const GLOBAL_OFFICES: GlobalOffice[] = [
     entity: "JAK Gateway (Pvt) Ltd. (Sri Lanka)",
     status: "Coming Soon",
     flagUrl: "https://flagcdn.com/w80/lk.png",
-    cityImage: "/global/srilanka-colombo.jpg",
+    cityImage: "/about/Lotus Tower Sri Lanka 4.jpeg",
   },
   {
     country: "UAE",
@@ -194,7 +194,7 @@ const GLOBAL_OFFICES: GlobalOffice[] = [
     entity: "JAK Gateway FZCO",
     status: "Coming Soon",
     flagUrl: "https://flagcdn.com/w80/ae.png",
-    cityImage: "/global/uae-dubai.jpg",
+    cityImage: "/about/Burj Khalifa 3.jpeg",
   },
 ];
 
@@ -274,6 +274,23 @@ function TeamAvatar({ member }: { member: TeamMember }) {
   );
 }
 
+function GlobalBrandLogo() {
+  const [logoSrc, setLogoSrc] = useState("/footer-logo.png");
+
+  return (
+    <div className="flex h-52 w-52 sm:h-56 sm:w-56 items-center justify-center rounded-2xl border border-[#EAE2D0] bg-white p-3 shadow-[0_8px_22px_rgba(14,77,27,0.07)]">
+      <img
+        src={logoSrc}
+        alt="Indus Dates — Premium by Nature"
+        onError={() => {
+          if (logoSrc !== "/logo.png") setLogoSrc("/logo.png");
+        }}
+        className="h-full w-full object-contain"
+      />
+    </div>
+  );
+}
+
 export default function AboutPage() {
   const roots = useScrollReveal();
   const team = useScrollReveal();
@@ -281,6 +298,7 @@ export default function AboutPage() {
   const mission = useScrollReveal();
   const global = useScrollReveal();
   const whyUs = useScrollReveal();
+  const cta = useScrollReveal();
 
   return (
     <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
@@ -288,45 +306,31 @@ export default function AboutPage() {
         @keyframes aboutReveal {
           0% {
             opacity: 0;
-            transform: translate3d(0, 22px, 0) scale(0.985);
+            transform: translate3d(0, 20px, 0) scale(0.985);
           }
           100% {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
-        @keyframes rootsFadeUp {
-          0% {
-            opacity: 0;
-            transform: translate3d(0, 18px, 0);
-          }
-          100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-          }
-        }
-        .about-hidden,
-        .roots-hidden {
+        .about-hidden {
           opacity: 0;
-          transform: translate3d(0, 22px, 0) scale(0.985);
+          transform: translate3d(0, 20px, 0) scale(0.985);
         }
         .about-visible {
           animation: aboutReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
-        .roots-reveal {
-          animation: rootsFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-          will-change: transform, opacity;
-        }
       `}</style>
-      {/* hero  */}
+
+      {/* 1. Hero */}
       <section
         id="about-hero"
         className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
       >
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
-          <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
+          <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#F4F1EA]">
             <Image
               src="/about/About US Hero Banner.png"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
@@ -334,7 +338,7 @@ export default function AboutPage() {
               priority
               decoding="async"
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-[78%_66%]"
             />
             <div
               aria-hidden="true"
@@ -366,7 +370,6 @@ export default function AboutPage() {
               export expertise and a commitment to global standards.
             </p>
 
-            {/* 2 Home-Style Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               <a
                 href="#roots-heritage"
@@ -384,7 +387,6 @@ export default function AboutPage() {
               </Link>
             </div>
 
-            {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
             <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
               {[
                 { icon: Award, line1: "4 Commercial", line2: "Grades" },
@@ -419,7 +421,7 @@ export default function AboutPage() {
 
         {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
         <div className="hidden lg:block overflow-x-hidden">
-          <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+          <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
             <Image
               src="/about/About US Hero Banner.png"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
@@ -427,21 +429,19 @@ export default function AboutPage() {
               priority
               decoding="async"
               sizes="100vw"
-              className="object-cover object-[76%_58%]"
+              className="object-cover object-[85%_72%]"
             />
 
-            {/* Left White Shade Where Text Sits */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-[5]"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 36%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)",
+                  "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 36%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 64%)",
               }}
             />
 
-            {/* Foreground Left Content */}
-            <div className="relative z-10 mx-auto flex min-h-[300px] xl:min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12">
+            <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
               <div className="max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
@@ -466,7 +466,6 @@ export default function AboutPage() {
                   standards.
                 </p>
 
-                {/* 2 Home-Style Buttons */}
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <a
                     href="#roots-heritage"
@@ -487,40 +486,15 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Overlapping 6-Item Desktop Strip (Home Style) */}
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
             <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {[
-                {
-                  icon: Award,
-                  title: "Aseel Dates Specialist",
-                  sub: "4 Commercial Grades",
-                },
-                {
-                  icon: MapPin,
-                  title: "Khairpur Origin",
-                  sub: "Sindh, Pakistan",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Hygienic Processing",
-                  sub: "Quality Inspection",
-                },
-                {
-                  icon: Briefcase,
-                  title: "Bulk Export Supply",
-                  sub: "Container & FCL Orders",
-                },
-                {
-                  icon: Package,
-                  title: "Private Label",
-                  sub: "Custom OEM Packaging",
-                },
-                {
-                  icon: Globe,
-                  title: "Global Distribution",
-                  sub: "Top 50+ Countries",
-                },
+                { icon: Award, title: "Aseel Dates Specialist", sub: "4 Commercial Grades" },
+                { icon: MapPin, title: "Khairpur Origin", sub: "Sindh, Pakistan" },
+                { icon: ShieldCheck, title: "Hygienic Processing", sub: "Quality Inspection" },
+                { icon: Briefcase, title: "Bulk Export Supply", sub: "Container & FCL Orders" },
+                { icon: Package, title: "Private Label", sub: "Custom OEM Packaging" },
+                { icon: Globe, title: "Global Distribution", sub: "Top 50+ Countries" },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -552,33 +526,27 @@ export default function AboutPage() {
       <section
         id="roots-heritage"
         ref={roots.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
+        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center lg:grid-cols-12">
-          <div className="relative h-[260px] w-full sm:h-[340px] lg:col-span-6 lg:h-[420px]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-9 lg:px-8">
+          <div className="group relative h-[260px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] sm:h-[340px] lg:col-span-6 lg:h-[400px]">
             <Image
               src="/about/Our Roots & Heritage 1.png"
               alt="Date palm orchards in Khairpur, Sindh with fresh Pakistani dates in wooden bowl"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               decoding="async"
-              className="object-cover object-left lg:object-center"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-28 bg-gradient-to-l from-[#FBF9F5] via-[#FBF9F5]/80 to-transparent lg:block"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF9F5] to-transparent lg:hidden"
-            />
+            <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
+              Khairpur, Sindh — Origin Groves
+            </span>
           </div>
 
           <div
-            className={`${roots.visible ? "roots-reveal" : "roots-hidden"
-              } relative z-10 px-4 py-8 text-left sm:px-6 lg:col-span-6 lg:py-12 lg:pl-6 lg:pr-8`}
+            className={`${
+              roots.visible ? "about-visible" : "about-hidden"
+            } relative z-10 text-left lg:col-span-6`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our Roots &amp; </span>
@@ -590,7 +558,7 @@ export default function AboutPage() {
               <span className="h-[3px] w-14 rounded-r-full bg-[#D9A136]" />
             </div>
 
-            <p className="mt-4 max-w-[540px] text-[13.5px] font-medium leading-[1.62] text-[#2B352E] sm:text-[15px]">
+            <p className="mt-4 max-w-[560px] text-[13.5px] font-medium leading-[1.62] text-[#2B352E] sm:text-[15px]">
               Our story begins in the heart of Sindh, Pakistan, particularly
               Khairpur - a region renowned for its rich date-growing heritage.
               Generations of cultivation, fertile lands and the expertise of local
@@ -605,12 +573,11 @@ export default function AboutPage() {
                   <div
                     key={item.line1 + item.line2}
                     style={{
-                      animationDelay: roots.visible
-                        ? `${120 + idx * 70}ms`
-                        : "0ms",
+                      animationDelay: roots.visible ? `${100 + idx * 70}ms` : "0ms",
                     }}
-                    className={`${roots.visible ? "roots-reveal" : "roots-hidden"
-                      } group flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
+                    className={`${
+                      roots.visible ? "about-visible" : "about-hidden"
+                    } group flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
                   >
                     <Icon
                       strokeWidth={1.8}
@@ -647,8 +614,9 @@ export default function AboutPage() {
         </div>
 
         <div
-          className={`${team.visible ? "about-visible" : "about-hidden"
-            } relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${
+            team.visible ? "about-visible" : "about-hidden"
+          } relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
             <div className="flex flex-col justify-start space-y-2.5 text-left lg:col-span-3 lg:pt-2">
@@ -684,13 +652,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-4">
               {TEAM_MEMBERS.map((member, idx) => {
                 const ExpertiseIcon =
-                  idx === 0
-                    ? Briefcase
-                    : idx === 1
-                      ? Handshake
-                      : idx === 2
-                        ? Settings
-                        : Globe;
+                  idx === 0 ? Briefcase : idx === 1 ? Handshake : idx === 2 ? Settings : Globe;
 
                 return (
                   <article
@@ -698,8 +660,9 @@ export default function AboutPage() {
                     style={{
                       animationDelay: team.visible ? `${idx * 75}ms` : "0ms",
                     }}
-                    className={`${team.visible ? "about-visible" : "about-hidden"
-                      } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
+                    className={`${
+                      team.visible ? "about-visible" : "about-hidden"
+                    } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
                   >
                     <span
                       aria-hidden="true"
@@ -746,10 +709,7 @@ export default function AboutPage() {
                     key={item.label}
                     className="flex items-center justify-center gap-2.5 px-2 text-left"
                   >
-                    <Icon
-                      strokeWidth={2}
-                      className="h-5 w-5 shrink-0 text-[#0E4D1B]"
-                    />
+                    <Icon strokeWidth={2} className="h-5 w-5 shrink-0 text-[#0E4D1B]" />
                     <span className="text-[11.5px] font-extrabold leading-tight text-[#111814]">
                       {item.label}
                     </span>
@@ -761,11 +721,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Our Specialization */}
+      {/* 4. Our Specialization (Dates + Value-Added Cards Restored) */}
       <section
         id="specialization"
         ref={spec.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
+        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
           <Image
@@ -778,31 +738,25 @@ export default function AboutPage() {
           />
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center lg:grid-cols-12">
-          <div className="relative h-[240px] w-full sm:h-[300px] lg:col-span-5 lg:h-[355px]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+          <div className="group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[365px]">
             <Image
               src={SPECIALIZATION_HERO_IMAGE}
               alt="Premium Pakistani dates in wooden bowl with palm trees"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               decoding="async"
-              className="object-cover object-left lg:object-center"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-28 bg-gradient-to-l from-[#FBF9F5] via-[#FBF9F5]/75 to-transparent lg:block"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FBF9F5] to-transparent lg:hidden"
-            />
+            <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
+              Export Varieties &amp; Value-Added Line
+            </span>
           </div>
 
           <div
-            className={`${spec.visible ? "about-visible" : "about-hidden"
-              } relative z-10 px-4 py-7 text-left sm:px-6 lg:col-span-7 lg:py-9 lg:pl-3 lg:pr-8`}
+            className={`${
+              spec.visible ? "about-visible" : "about-hidden"
+            } relative z-10 text-left lg:col-span-7`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our </span>
@@ -827,76 +781,69 @@ export default function AboutPage() {
               wholesale, food manufacturing and export markets.
             </p>
 
-            <div className="mt-5 flex flex-col gap-2.5 xl:flex-row xl:items-stretch">
-              <div className="grid grid-cols-3 gap-2 xl:w-[37.5%]">
-                {DATE_CATEGORIES.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    style={{
-                      animationDelay: spec.visible ? `${70 + idx * 50}ms` : "0ms",
-                    }}
-                    className={`${spec.visible ? "about-visible" : "about-hidden"
-                      }`}
-                  >
+            <div className="mt-5 flex flex-col gap-3 xl:flex-row xl:items-stretch">
+              {/* Dates Group */}
+              <div className="rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-2.5 xl:w-[39%]">
+                <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8F3D19]">
+                  Dates Varieties
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {DATE_CATEGORIES.map((item, idx) => (
                     <Link
+                      key={item.title}
                       href={item.href}
-                      className="group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]"
+                      style={{
+                        animationDelay: spec.visible ? `${70 + idx * 50}ms` : "0ms",
+                      }}
+                      className={`${
+                        spec.visible ? "about-visible" : "about-hidden"
+                      } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
-                      <div className="relative h-[54px] w-full overflow-hidden rounded-lg bg-white">
-                        <Image
+                      <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
+                        <img
                           src={item.image}
                           alt={item.title}
-                          fill
-                          sizes="120px"
-                          decoding="async"
-                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <span className="mt-1.5 flex min-h-[28px] items-center justify-center px-0.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
-                        {item.title.replace(" ", "\n")}
+                      <span className="mt-1.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
+                        {item.title}
                       </span>
                     </Link>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
-              <div
-                aria-hidden="true"
-                className="hidden w-[1px] bg-[#E5DEC9] xl:block"
-              />
-
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 xl:flex-1">
-                {VALUE_ADDED_CATEGORIES.map((item, idx) => (
-                  <div
-                    key={item.title}
-                    style={{
-                      animationDelay: spec.visible
-                        ? `${220 + idx * 50}ms`
-                        : "0ms",
-                    }}
-                    className={`${spec.visible ? "about-visible" : "about-hidden"
-                      }`}
-                  >
+              {/* Value-Added Products Group */}
+              <div className="rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-2.5 xl:flex-1">
+                <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#0E4D1B]">
+                  Value-Added Date Products
+                </p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                  {VALUE_ADDED_CATEGORIES.map((item, idx) => (
                     <Link
+                      key={item.title}
                       href={item.href}
-                      className="group relative flex h-full flex-col items-center justify-between overflow-hidden rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]"
+                      style={{
+                        animationDelay: spec.visible ? `${220 + idx * 50}ms` : "0ms",
+                      }}
+                      className={`${
+                        spec.visible ? "about-visible" : "about-hidden"
+                      } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
-                      <div className="relative h-[54px] w-full overflow-hidden rounded-lg bg-white">
-                        <Image
+                      <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
+                        <img
                           src={item.image}
                           alt={item.title}
-                          fill
-                          sizes="120px"
-                          decoding="async"
-                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <span className="mt-1.5 flex min-h-[28px] items-center justify-center px-0.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
-                        {item.title.replace(" ", "\n")}
+                      <span className="mt-1.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
+                        {item.title}
                       </span>
                     </Link>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -907,7 +854,7 @@ export default function AboutPage() {
       <section
         id="mission-vision"
         ref={mission.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
+        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
           <Image
@@ -920,31 +867,25 @@ export default function AboutPage() {
           />
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center lg:grid-cols-12">
-          <div className="relative h-[240px] w-full sm:h-[300px] lg:col-span-5 lg:h-[350px]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+          <div className="group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[345px]">
             <Image
               src="/about/Our Mission & Vision.jpeg"
               alt="Sunset over date palm groves with fresh dates in wooden bowl"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               decoding="async"
-              className="object-cover object-left lg:object-center"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-28 bg-gradient-to-l from-[#FBF9F5] via-[#FBF9F5]/75 to-transparent lg:block"
-            />
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#FBF9F5] to-transparent lg:hidden"
-            />
+            <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
+              Purpose-Driven Export Growth
+            </span>
           </div>
 
           <div
-            className={`${mission.visible ? "about-visible" : "about-hidden"
-              } relative z-10 px-4 py-7 text-left sm:px-6 lg:col-span-7 lg:py-9 lg:pl-3 lg:pr-8`}
+            className={`${
+              mission.visible ? "about-visible" : "about-hidden"
+            } relative z-10 text-left lg:col-span-7`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our Mission &amp; </span>
@@ -957,13 +898,13 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch">
-              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-4 shadow-[0_3px_12px_rgba(14,77,27,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_12px_24px_rgba(14,77,27,0.09)]">
+              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#F4EFE4] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
                     <Target className="h-6 w-6 stroke-[2]" />
                   </div>
                   <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[15.5px] font-extrabold leading-none text-white shadow-xs">
@@ -983,13 +924,13 @@ export default function AboutPage() {
                 className="hidden w-[2px] self-stretch rounded-full bg-[#D9A136]/75 sm:block"
               />
 
-              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-4 shadow-[0_3px_12px_rgba(14,77,27,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:bg-white hover:shadow-[0_12px_24px_rgba(14,77,27,0.09)]">
+              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#F4EFE4] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
                     <Eye className="h-6 w-6 stroke-[2]" />
                   </div>
                   <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[15.5px] font-extrabold leading-none text-white shadow-xs">
@@ -1014,22 +955,14 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b-[8px] border-[#0E4D1B] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div
-          className={`${global.visible ? "about-visible" : "about-hidden"
-            } mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${
+            global.visible ? "about-visible" : "about-hidden"
+          } mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="flex flex-col items-center justify-center lg:col-span-3 lg:border-r lg:border-[#DDD5C4] lg:pr-5">
-              <div className="relative h-44 w-44">
-                <Image
-                  src="/footer-logo.png"
-                  alt="Indus Dates — Premium by Nature"
-                  fill
-                  sizes="176px"
-                  decoding="async"
-                  className="object-contain"
-                />
-              </div>
-              <span className="mt-1 inline-flex items-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-3.5 py-1 text-[10px] font-bold tracking-wide text-[#FFD800] shadow-xs">
+              <GlobalBrandLogo />
+              <span className="mt-2 inline-flex w-52 sm:w-56 items-center justify-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-3.5 py-1.5 text-center text-[10.5px] font-bold tracking-wide text-[#FFD800] shadow-xs">
                 A Brand of JAK Gateway (Pvt) Ltd.
               </span>
             </div>
@@ -1061,7 +994,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="relative h-40 w-full sm:h-44 lg:col-span-4">
+            <div className="relative h-44 w-full sm:h-48 lg:col-span-4">
               <Image
                 src="/footer-map.png"
                 alt="JAK Gateway global business network map"
@@ -1082,8 +1015,9 @@ export default function AboutPage() {
                   style={{
                     animationDelay: global.visible ? `${idx * 70}ms` : "0ms",
                   }}
-                  className={`${global.visible ? "about-visible" : "about-hidden"
-                    } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
+                  className={`${
+                    global.visible ? "about-visible" : "about-hidden"
+                  } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
                 >
                   <span
                     aria-hidden="true"
@@ -1131,10 +1065,11 @@ export default function AboutPage() {
 
                     <div className="mt-2.5 flex justify-center">
                       <span
-                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${isOperational
-                          ? "bg-[#E9F1E4] text-[#0E4D1B]"
-                          : "bg-[#FAF0CA] text-[#7A3B12]"
-                          }`}
+                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${
+                          isOperational
+                            ? "bg-[#E9F1E4] text-[#0E4D1B]"
+                            : "bg-[#FAF0CA] text-[#7A3B12]"
+                        }`}
                       >
                         {isOperational ? (
                           <CheckCircle2 className="h-4 w-4 shrink-0 fill-[#0E4D1B] text-white" />
@@ -1159,22 +1094,19 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
       >
         <div
-          className={`${whyUs.visible ? "about-visible" : "about-hidden"
-            } mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
+          className={`${
+            whyUs.visible ? "about-visible" : "about-hidden"
+          } mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="relative h-[220px] w-full overflow-hidden rounded-2xl border border-[#EAE2D0] sm:h-[260px] lg:col-span-4 lg:h-[295px]">
+            <div className="group relative h-[220px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_8px_22px_rgba(14,77,27,0.08)] sm:h-[260px] lg:col-span-4 lg:h-[295px]">
               <Image
-                src="/mobile-hero.jpg"
+                src="/about/Why Choose Indus Dates.jpeg"
                 alt="Freshly graded Pakistani dates in wooden bowl"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 decoding="async"
-                className="object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 hidden w-20 bg-gradient-to-l from-[#FBF9F5] via-[#FBF9F5]/75 to-transparent lg:block"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
 
@@ -1214,7 +1146,7 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE] p-5 text-center shadow-2xs lg:col-span-3">
+            <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#EAE2D0] bg-white p-5 text-center shadow-[0_6px_18px_rgba(14,77,27,0.06)] lg:col-span-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E9F1E4] text-[#0E4D1B]">
                 <Handshake strokeWidth={1.9} className="h-7 w-7" />
               </div>
@@ -1228,10 +1160,10 @@ export default function AboutPage() {
               </p>
               <Link
                 href="/contact-us#quote-form"
-                className="group mt-1 inline-flex items-center gap-2 rounded-xl bg-[#0E4D1B] px-5 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.04em] text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#175C23] hover:shadow-md"
+                className="group mt-1 inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#176124] to-[#0E4619] px-5 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.04em] text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md"
               >
                 <span>Become a Partner</span>
-                <ArrowRight className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 text-[#F5D227] transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -1259,62 +1191,51 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 8. CTA — Let's Grow Together */}
-      <section className="relative w-full overflow-hidden bg-[#072E11] font-sans text-white">
+      {/* 8. CTA — Elevated Home-Theme Banner */}
+      <section
+        ref={cta.ref}
+        className="relative w-full overflow-hidden bg-[#072E11] font-sans text-white"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #062C0F 0%, #0A4016 48%, #072E11 100%)",
+              "radial-gradient(circle at 78% 35%, rgba(217, 161, 54, 0.18) 0%, transparent 48%), linear-gradient(115deg, #05260D 0%, #0E4D1B 56%, #072E11 100%)",
           }}
         />
 
         <div
-          aria-hidden="true"
-          style={{
-            WebkitMaskImage:
-              "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 100%)",
-            maskImage:
-              "linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 100%)",
-          }}
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[36%] lg:block"
+          className={`${
+            cta.visible ? "about-visible" : "about-hidden"
+          } relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-12 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-8 lg:px-8 lg:pt-12 lg:pb-14`}
         >
-          <Image
-            src="/mobile-hero.jpg"
-            alt="Premium Pakistani dates in wooden bowl"
-            fill
-            sizes="36vw"
-            decoding="async"
-            className="object-cover object-left"
-          />
-        </div>
+          <div className="group relative hidden h-[265px] w-full overflow-hidden rounded-2xl border-2 border-[#D9A136]/55 bg-[#06280E] shadow-[0_14px_32px_rgba(0,0,0,0.35)] lg:col-span-4 lg:block">
+            <Image
+              src="/mobile-hero.jpg"
+              alt="Premium Pakistani dates in wooden bowl"
+              fill
+              sizes="33vw"
+              decoding="async"
+              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+            <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#4A1C12]/95 px-3 py-1 text-[10px] font-bold tracking-wide text-[#FFD800] ring-1 ring-[#D9A136]/60">
+              Khairpur Export Grade
+            </span>
+          </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-9 pb-12 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:px-8 lg:pt-11 lg:pb-14">
-          <div className="hidden lg:col-span-3 lg:block" />
-
-          <div className="flex flex-col items-center text-center lg:col-span-9">
-            <div className="flex w-full max-w-2xl items-center justify-center gap-3">
-              <span className="hidden h-[2px] flex-1 rounded-full bg-[#D9A136]/75 sm:block" />
-              <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white sm:text-[12px]">
-                <Container className="h-4 w-4 shrink-0 text-[#F5D227]" />
-                <span>
-                  Looking to Import{" "}
-                  <span className="text-[#F5D227]">
-                    Premium Pakistani Dates
-                  </span>
-                  ?
-                </span>
-              </div>
-              <span className="hidden h-[2px] flex-1 rounded-full bg-[#D9A136]/75 sm:block" />
+          <div className="flex flex-col items-center text-center lg:col-span-8">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D9A136]/50 bg-[#05260D]/80 px-4 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#F5D227]">
+              <Container className="h-3.5 w-3.5 shrink-0" />
+              <span>Global B2B Export Partnership</span>
             </div>
 
-            <h2 className="mt-2 font-sans text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[44px] lg:text-[48px]">
-              <span className="text-white">Let&apos;s Grow </span>
+            <h2 className="mt-3 font-sans text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[44px] lg:text-[48px]">
+              <span className="text-[#FBF9F5]">Let&apos;s Grow </span>
               <span className="text-[#F5D227]">Together</span>
             </h2>
 
-            <p className="mt-3.5 max-w-[670px] text-[13.5px] font-medium leading-[1.58] text-[#E5EFE7] sm:text-[15px]">
+            <p className="mt-3 max-w-[670px] text-[13.5px] font-medium leading-[1.58] text-[#E5EFE7] sm:text-[15px]">
               Partner with Indus Dates for premium Pakistani dates, competitive
               export pricing and consistent quality. Discover dependable export
               solutions tailored to international importers and distributors.
@@ -1323,40 +1244,41 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href="/contact-us#quote-form"
-                className="group inline-flex items-center gap-2 rounded-xl border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.04em] text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg sm:text-[13px]"
+                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#1A732B] to-[#0E4619] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.04em] text-white ring-1 ring-[#F5D227]/75 shadow-[0_8px_20px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-xl sm:text-[13px]"
               >
-                <Container className="h-4 w-4 shrink-0 text-white" />
+                <Container className="h-4 w-4 shrink-0 text-[#F5D227]" />
                 <span>Request Your Wholesale Quote</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
 
               <Link
                 href="/contact-us"
-                className="group inline-flex items-center gap-2 rounded-xl border border-white/40 bg-[#083814]/90 px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.04em] text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D227]/70 hover:bg-[#0B471A] sm:text-[13px]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-[#D9A136] bg-[#FBF9F5] px-6 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.04em] text-[#7A3B12] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FAF6EE] sm:text-[13px]"
               >
-                <Headphones className="h-4 w-4 shrink-0 text-[#F5D227]" />
+                <Headphones className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
                 <span>Contact Our Export Team</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
 
-            <div className="mt-7 w-full max-w-4xl rounded-xl border border-white/20 bg-[#06280E]/80 px-4 py-3.5 backdrop-blur-[2px]">
+            <div className="mt-7 w-full max-w-4xl rounded-xl border border-[#D9A136]/40 bg-[#05260D]/85 px-4 py-3.5 backdrop-blur-[2px]">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-white/20">
                 {CTA_TRUST_BAR.map((item, idx) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.line1 + item.line2}
-                      className={`flex items-center justify-center gap-2 px-2 text-left ${idx === CTA_TRUST_BAR.length - 1
-                        ? "col-span-2 sm:col-span-1"
-                        : ""
-                        }`}
+                      className={`flex items-center justify-center gap-2 px-2 text-left ${
+                        idx === CTA_TRUST_BAR.length - 1
+                          ? "col-span-2 sm:col-span-1"
+                          : ""
+                      }`}
                     >
                       <Icon
                         strokeWidth={2}
                         className="h-5 w-5 shrink-0 text-[#F5D227]"
                       />
-                      <span className="text-[11px] font-bold leading-[1.2] text-white">
+                      <span className="text-[11px] font-bold leading-[1.2] text-[#FBF9F5]">
                         {item.line1}
                         <br />
                         {item.line2}
