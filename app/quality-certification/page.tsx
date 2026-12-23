@@ -259,7 +259,7 @@ export default function QualityAndCertificationsPage() {
   <div className="block lg:hidden w-full">
     <div className="relative h-[190px] sm:h-[220px] w-full overflow-hidden bg-[#F4F1EA]">
       <Image
-        src="/mobile-hero.jpg"
+        src="/hero1.jpeg"
         alt="Quality inspection of Pakistani Aseel dates"
         fill
         priority
@@ -343,7 +343,7 @@ export default function QualityAndCertificationsPage() {
   <div className="hidden lg:block overflow-x-hidden">
     <div className="relative min-h-[300px] xl:min-h-[320px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
       <Image
-        src="/hero.jpg"
+        src="/hero1.jpeg"
         alt="Quality inspection of Pakistani Aseel dates"
         fill
         priority
@@ -1299,78 +1299,151 @@ export default function QualityAndCertificationsPage() {
                 </ScrollReveal>
             </section>
 
-            {/* 11. FINAL CTA */}
-            <section className="relative w-full overflow-hidden border-t border-[#E5DEC9] bg-[#072E11] text-white">
+         {/* 11. FINAL CTA */}
+      <section
+        id="final-cta"
+        className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
+              {/* Desktop Container Ship Image Shifted Right */}
+              <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
                 <Image
-                    src="/cta-banner.jpg"
-                    alt="International cargo ship and port cranes for Pakistani dates export"
-                    fill
-                    sizes="100vw"
-                    className="object-cover object-[72%_center]"
+                  src="/cta-banner.jpg"
+                  alt="International cargo ship and port cranes for Pakistani dates export"
+                  fill
+                  sizes="(max-width: 1279px) 60vw, 62vw"
+                  decoding="async"
+                  className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
                 />
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(90deg, #062C0F 0%, #0A4016 38%, rgba(10, 64, 22, 0.88) 52%, rgba(143, 61, 25, 0.34) 68%, rgba(10, 64, 22, 0.08) 85%)",
-                    }}
-                />
+              </div>
 
-                <ScrollReveal className="relative z-10 mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
-                    <div className="max-w-xl">
-                        <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.25)]">
-                            Ready to Source{" "}
-                            <span className="block text-[#F5D227]">
-                                Premium Pakistani Dates?
+              {/* Mobile Subtle Background Image */}
+              <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
+                <Image
+                  src="/cta-mobile.jpg"
+                  alt="International cargo ship and port cranes for Pakistani dates export"
+                  fill
+                  sizes="100vw"
+                  decoding="async"
+                  className="object-cover object-center"
+                />
+              </div>
+
+              {/* Left-to-Right Forest Green Gradient Overlay */}
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #062C0F 0%, #0A4016 42%, rgba(10,64,22,0.85) 54%, rgba(10,64,22,0.12) 68%, rgba(10,64,22,0.0) 100%)",
+                }}
+                className="pointer-events-none absolute inset-0 z-0"
+              />
+
+              {/* Subtle Gloss Sweep Across Banner on Hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
+              />
+
+              {/* Banner Content */}
+              <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
+                <div className="w-full lg:w-fit max-w-full space-y-4">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
+                    {/* Left: Eyebrow + Headline + Subtitle */}
+                    <div className="max-w-[420px] text-left">
+                      <div className="flex items-center gap-2">
+                        <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
+                        <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/95 sm:text-[11px]">
+                          GLOBAL EXPORT SUPPLY
+                        </span>
+                      </div>
+
+                      <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
+                        Ready to Source
+                        <br />
+                        <span className="text-[#F5D227]">
+                          Premium Pakistani Dates?
+                        </span>
+                      </h2>
+
+                      <p className="mt-1.5 text-[11.5px] font-medium leading-[1.45] text-[#E5EFE7] sm:text-[12.5px]">
+                        Partner with Indus Dates for carefully selected dates,
+                        consistent quality grades and reliable export supply
+                        solutions.
+                      </p>
+                    </div>
+
+                    {/* Vertical Divider Right Next to Heading */}
+                    <div className="hidden h-24 w-[1px] shrink-0 bg-white/25 lg:block" />
+
+                    {/* Action Buttons Directly Beside Heading */}
+                    <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+                      <Link
+                        href="/contact-us#quote-form"
+                        className="group/btn inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
+                          <Container className="h-3.5 w-3.5 shrink-0 text-white transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
+                          <span>REQUEST A QUOTE</span>
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                      </Link>
+
+                      <Link
+                        href="/contact-us"
+                        className="group/btn inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-white/40 bg-[#083814]/90 px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D227]/70 hover:bg-[#0B471A] active:scale-[0.98]"
+                      >
+                        <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
+                          <Globe className="h-3.5 w-3.5 shrink-0 text-[#86EFAC] transition-transform duration-200 group-hover/btn:scale-110" />
+                          <span>CONTACT SALES</span>
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Bottom 5-Item Tight Trust Strip */}
+                  <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
+                      {[
+                        { label: "Bulk Export Supply (FCL Only)", icon: Container },
+                        { label: "Export-Grade Quality", icon: Award },
+                        { label: "Competitive Wholesale Pricing", icon: Coins },
+                        { label: "Worldwide Export Solutions", icon: Globe },
+                        { label: "Reliable Long-Term Supply", icon: Handshake },
+                      ].map((item, idx) => {
+                        const Icon = item.icon;
+                        return (
+                          <div
+                            key={item.label}
+                            className={`group/item flex items-center gap-1.5 text-left ${
+                              idx === 0
+                                ? "sm:pr-2.5"
+                                : idx === 4
+                                  ? "sm:pl-2.5"
+                                  : "sm:px-2.5"
+                            }`}
+                          >
+                            <Icon
+                              strokeWidth={2}
+                              className="h-4 w-4 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110"
+                            />
+                            <span className="whitespace-nowrap text-[11.5px] font-bold leading-none text-white">
+                              {item.label}
                             </span>
-                        </h2>
-
-                        <div className="mt-3 border-l-[3px] border-[#D9A136] pl-3.5">
-                            <p className="max-w-lg text-[13px] sm:text-[15px] font-medium leading-[1.45] text-[#F5EFE0]">
-                                Partner with Indus Dates for carefully selected dates, consistent
-                                quality grades and reliable export supply solutions.
-                            </p>
-                        </div>
+                          </div>
+                        );
+                      })}
                     </div>
-
-                    <div className="mt-6 flex flex-col lg:flex-row items-stretch lg:items-center gap-3.5">
-                        <div className="grid flex-1 grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E5DEC9] rounded-[18px] bg-white px-2 py-2 text-[#111814] shadow-[0_8px_20px_rgba(0,0,0,0.18)]">
-                            {[
-                                { label: "Bulk Export Supply\n(FCL Only)", icon: Container },
-                                { label: "Export-Grade\nQuality", icon: Award },
-                                { label: "Competitive\nWholesale Pricing", icon: Coins },
-                                { label: "Worldwide\nExport Solutions", icon: Globe },
-                                { label: "Reliable\nLong-Term Supply", icon: Handshake },
-                            ].map((item) => {
-                                const Icon = item.icon;
-                                return (
-                                    <div
-                                        key={item.label}
-                                        className="group flex flex-col items-center justify-center px-3 py-1 text-center transition-transform duration-200 hover:-translate-y-0.5"
-                                    >
-                                        <Icon
-                                            strokeWidth={2.2}
-                                            className="h-6 w-6 text-[#0E4D1B] transition-transform duration-300 group-hover:scale-110"
-                                        />
-                                        <span className="mt-1 text-[10.5px] sm:text-[11.5px] font-extrabold leading-[1.15] whitespace-pre-line">
-                                            {item.label}
-                                        </span>
-                                    </div>
-                                );
-                            })}
-                        </div>
-
-                        <Link
-                            href="/contact-us#quote-form"
-                            className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-xl border-2 border-[#F4B41A] bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-7 py-3.5 text-base sm:text-[18px] font-extrabold uppercase tracking-wide text-white shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
-                        >
-                            <span>Request a Quote</span>
-                            <ArrowRight className="h-5 w-5 stroke-[2.6] text-[#F4B41A]" />
-                        </Link>
-                    </div>
-                </ScrollReveal>
-            </section>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
 
             {/* CERTIFICATE PREVIEW MODAL */}
             {selectedCert && (
