@@ -544,9 +544,8 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${
-              roots.visible ? "about-visible" : "about-hidden"
-            } relative z-10 text-left lg:col-span-6`}
+            className={`${roots.visible ? "about-visible" : "about-hidden"
+              } relative z-10 text-left lg:col-span-6`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our Roots &amp; </span>
@@ -575,9 +574,8 @@ export default function AboutPage() {
                     style={{
                       animationDelay: roots.visible ? `${100 + idx * 70}ms` : "0ms",
                     }}
-                    className={`${
-                      roots.visible ? "about-visible" : "about-hidden"
-                    } group flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
+                    className={`${roots.visible ? "about-visible" : "about-hidden"
+                      } group flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
                   >
                     <Icon
                       strokeWidth={1.8}
@@ -602,21 +600,20 @@ export default function AboutPage() {
         ref={team.ref}
         className="relative overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        <div className="pointer-events-none absolute -bottom-2 left-0 z-0 h-32 w-48 sm:h-40 sm:w-60 opacity-90">
+        {/* <div className="pointer-events-none absolute -bottom-2 left-0 z-0 h-32 w-48 sm:h-40 sm:w-60 opacity-90">
           <Image
             src={LEAF_IMAGE_SRC}
             alt="Decorative palm leaf"
             fill
             sizes="240px"
             decoding="async"
-            className="object-contain object-left-bottom"
+            className="object-contain object-left-bottom -scale-y-100 rotate-[-12deg] origin-bottom-left"
           />
-        </div>
+        </div> */}
 
         <div
-          className={`${
-            team.visible ? "about-visible" : "about-hidden"
-          } relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${team.visible ? "about-visible" : "about-hidden"
+            } relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
             <div className="flex flex-col justify-start space-y-2.5 text-left lg:col-span-3 lg:pt-2">
@@ -660,9 +657,8 @@ export default function AboutPage() {
                     style={{
                       animationDelay: team.visible ? `${idx * 75}ms` : "0ms",
                     }}
-                    className={`${
-                      team.visible ? "about-visible" : "about-hidden"
-                    } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
+                    className={`${team.visible ? "about-visible" : "about-hidden"
+                      } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
                   >
                     <span
                       aria-hidden="true"
@@ -754,9 +750,8 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${
-              spec.visible ? "about-visible" : "about-hidden"
-            } relative z-10 text-left lg:col-span-7`}
+            className={`${spec.visible ? "about-visible" : "about-hidden"
+              } relative z-10 text-left lg:col-span-7`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our </span>
@@ -795,9 +790,8 @@ export default function AboutPage() {
                       style={{
                         animationDelay: spec.visible ? `${70 + idx * 50}ms` : "0ms",
                       }}
-                      className={`${
-                        spec.visible ? "about-visible" : "about-hidden"
-                      } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
+                      className={`${spec.visible ? "about-visible" : "about-hidden"
+                        } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
                       <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
                         <img
@@ -827,9 +821,8 @@ export default function AboutPage() {
                       style={{
                         animationDelay: spec.visible ? `${220 + idx * 50}ms` : "0ms",
                       }}
-                      className={`${
-                        spec.visible ? "about-visible" : "about-hidden"
-                      } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
+                      className={`${spec.visible ? "about-visible" : "about-hidden"
+                        } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
                       <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
                         <img
@@ -883,9 +876,8 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${
-              mission.visible ? "about-visible" : "about-hidden"
-            } relative z-10 text-left lg:col-span-7`}
+            className={`${mission.visible ? "about-visible" : "about-hidden"
+              } relative z-10 text-left lg:col-span-7`}
           >
             <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
               <span className="text-[#0E4D1B]">Our Mission &amp; </span>
@@ -955,9 +947,8 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b-[8px] border-[#0E4D1B] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div
-          className={`${
-            global.visible ? "about-visible" : "about-hidden"
-          } mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${global.visible ? "about-visible" : "about-hidden"
+            } mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="flex flex-col items-center justify-center lg:col-span-3 lg:border-r lg:border-[#DDD5C4] lg:pr-5">
@@ -994,14 +985,14 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="relative h-44 w-full sm:h-48 lg:col-span-4">
+            <div className="group relative h-44 w-full sm:h-48 lg:col-span-4 cursor-pointer">
               <Image
                 src="/footer-map.png"
                 alt="JAK Gateway global business network map"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 decoding="async"
-                className="object-contain object-center"
+                className="object-contain object-center transition-all duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 group-hover:drop-shadow-[0_12px_24px_rgba(217,161,54,0.35)]"
               />
             </div>
           </div>
@@ -1015,9 +1006,8 @@ export default function AboutPage() {
                   style={{
                     animationDelay: global.visible ? `${idx * 70}ms` : "0ms",
                   }}
-                  className={`${
-                    global.visible ? "about-visible" : "about-hidden"
-                  } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
+                  className={`${global.visible ? "about-visible" : "about-hidden"
+                    } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
                 >
                   <span
                     aria-hidden="true"
@@ -1065,11 +1055,10 @@ export default function AboutPage() {
 
                     <div className="mt-2.5 flex justify-center">
                       <span
-                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${
-                          isOperational
-                            ? "bg-[#E9F1E4] text-[#0E4D1B]"
-                            : "bg-[#FAF0CA] text-[#7A3B12]"
-                        }`}
+                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${isOperational
+                          ? "bg-[#E9F1E4] text-[#0E4D1B]"
+                          : "bg-[#FAF0CA] text-[#7A3B12]"
+                          }`}
                       >
                         {isOperational ? (
                           <CheckCircle2 className="h-4 w-4 shrink-0 fill-[#0E4D1B] text-white" />
@@ -1094,9 +1083,8 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
       >
         <div
-          className={`${
-            whyUs.visible ? "about-visible" : "about-hidden"
-          } mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
+          className={`${whyUs.visible ? "about-visible" : "about-hidden"
+            } mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="group relative h-[220px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_8px_22px_rgba(14,77,27,0.08)] sm:h-[260px] lg:col-span-4 lg:h-[295px]">
@@ -1191,16 +1179,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-     {/* 8. CTA — Elevated Home-Theme Banner */}
+      {/* 8. CTA — Elevated Home-Theme Banner */}
       <section
         ref={cta.ref}
         className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
-            className={`${
-              cta.visible ? "about-visible" : "about-hidden"
-            } group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl`}
+            className={`${cta.visible ? "about-visible" : "about-hidden"
+              } group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl`}
           >
             {/* Desktop Container Ship Image Shifted Right */}
             <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
@@ -1305,13 +1292,12 @@ export default function AboutPage() {
                       return (
                         <div
                           key={item.line1 + item.line2}
-                          className={`group/item flex items-center gap-1.5 text-left ${
-                            idx === 0
-                              ? "sm:pr-2.5"
-                              : idx === CTA_TRUST_BAR.length - 1
-                                ? "sm:pl-2.5"
-                                : "sm:px-2.5"
-                          }`}
+                          className={`group/item flex items-center gap-1.5 text-left ${idx === 0
+                            ? "sm:pr-2.5"
+                            : idx === CTA_TRUST_BAR.length - 1
+                              ? "sm:pl-2.5"
+                              : "sm:px-2.5"
+                            }`}
                         >
                           <Icon
                             strokeWidth={2}

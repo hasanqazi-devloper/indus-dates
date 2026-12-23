@@ -632,7 +632,7 @@ export default function ContactUsPage() {
         id="quote-form"
         className="relative w-full overflow-hidden bg-[#FAF6EE] font-sans"
       >
-        <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
+        {/* <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
           <Image
             src="/footer-leaf.png"
             alt="Decorative palm leaf"
@@ -672,7 +672,7 @@ export default function ContactUsPage() {
             className="object-cover object-right"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE]/80 via-transparent to-[#FAF6EE]/30" />
-        </div>
+        </div> */}
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 pt-9 pb-7 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -1305,7 +1305,7 @@ export default function ContactUsPage() {
 
       {/* 4. Our Head Office */}
       <section className="relative w-full overflow-hidden bg-[#FAF6EE] pt-10 font-sans">
-        <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
+        {/* <div className="pointer-events-none absolute -top-2 -left-4 z-10 hidden h-32 w-48 sm:block">
           <Image
             src="/footer-leaf.png"
             alt="Decorative palm leaf"
@@ -1345,7 +1345,7 @@ export default function ContactUsPage() {
             className="object-cover object-left"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-transparent to-[#FAF6EE]/30" />
-        </div>
+        </div> */}
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-3">
