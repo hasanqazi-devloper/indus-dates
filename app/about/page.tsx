@@ -82,14 +82,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Muhammad Nasir",
     role: "Director – Operations",
     focus: "Supply Chain, Logistics & Export Operations",
-    photo: "/about/Nasir.jpeg",
+    photo: "/about/Nasir.png",
     fallbackPhoto: "/testimonials/Thomas Becker.jpeg",
   },
   {
     name: "Sareena Khan",
     role: "Director – Export Division",
     focus: "Client Relations & International Market Development",
-    photo: "/about/Sareena.jpeg",
+    photo: "/about/Khan.png",
     fallbackPhoto: "/testimonials/Farah Rahman.jpeg",
   },
 ];
@@ -323,14 +323,14 @@ export default function AboutPage() {
         }
       `}</style>
 
-      {/* 1. Hero */}
+    {/* 1. Hero */}
       <section
         id="about-hero"
         className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
       >
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
-          <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#F4F1EA]">
+          <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
               src="/about/About US Hero Banner.png"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
@@ -342,7 +342,7 @@ export default function AboutPage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent z-10"
             />
           </div>
 
@@ -360,7 +360,7 @@ export default function AboutPage() {
               <span className="text-[#8F3D19]">Indus Dates</span>
             </h1>
 
-            <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#FFD800] shadow-2xs">
+            <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
               A Legacy of Quality. A Commitment to Global Trade.
             </div>
 
@@ -421,7 +421,7 @@ export default function AboutPage() {
 
         {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
         <div className="hidden lg:block overflow-x-hidden">
-          <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+          <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
               src="/about/About US Hero Banner.png"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
@@ -432,12 +432,13 @@ export default function AboutPage() {
               className="object-cover object-[85%_72%]"
             />
 
+            {/* Forest Green Left-to-Right Gradient Shadow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-[5]"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 36%, rgba(255,255,255,0.38) 52%, rgba(255,255,255,0) 64%)",
+                  "linear-gradient(90deg, rgba(6,44,15,0.97) 0%, rgba(10,64,22,0.92) 36%, rgba(10,64,22,0.48) 54%, rgba(10,64,22,0) 68%)",
               }}
             />
 
@@ -445,21 +446,21 @@ export default function AboutPage() {
               <div className="max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
-                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
                     ABOUT US
                   </span>
                 </div>
 
                 <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
-                  <span className="text-[#114E1D]">About </span>
-                  <span className="text-[#8F3D19]">Indus Dates</span>
+                  <span className="text-white">About </span>
+                  <span className="text-[#F4B41A]">Indus Dates</span>
                 </h1>
 
-                <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+                <div className="inline-block rounded-full border border-[#F4B41A]/35 bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
                   A Legacy of Quality. A Commitment to Global Trade.
                 </div>
 
-                <p className="text-[13px] leading-[1.48] text-[#1C2620]">
+                <p className="text-[13px] leading-[1.48] text-[#E5EFE7]">
                   Specializing in premium Pakistani dates, Indus Dates delivers
                   carefully processed, quality-graded products to international
                   markets, backed by export expertise and a commitment to global
@@ -469,14 +470,14 @@ export default function AboutPage() {
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <a
                     href="#roots-heritage"
-                    className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] border border-[#F4B41A]/40 px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
                   >
                     <span>Our Brand Story</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </a>
                   <Link
                     href="/contact-us#quote-form"
-                    className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-md border border-white/50 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4B41A] hover:bg-white hover:shadow-sm active:scale-[0.98]"
                   >
                     <span>Request a Quote</span>
                     <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
