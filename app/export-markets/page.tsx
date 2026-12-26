@@ -1254,7 +1254,7 @@ export default function ExportMarketsPage() {
                 <div className="grid sm:grid-cols-12 items-stretch">
                   <div className="relative h-52 sm:h-auto min-h-[225px] sm:col-span-6 overflow-hidden bg-[#4A1C12]">
                     <Image
-                      src="/export/Express Air Freight.png"
+                      src="/export/Express Air Freight.jpeg"
                       alt="Express air freight cargo aircraft"
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"

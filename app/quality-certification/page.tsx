@@ -527,7 +527,7 @@ export default function QualityAndCertificationsPage() {
 
             <div className="lg:col-span-5">
               <PictureCard
-                src="/q&c/Our Quality & Commitment.png"
+                src="/q&c/Our Quality  Commitment.jpeg"
                 alt="Quality specialist inspecting Pakistani Aseel dates"
                 tag="Quality Lab"
                 caption="Batch inspection & grading verification"
@@ -544,7 +544,7 @@ export default function QualityAndCertificationsPage() {
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/Dates Sourcing & Origin 1.jpeg"
+                src="/q&c/Dates Sourcing  Origin 1.jpeg"
                 alt="Dates palm trees orchard in Khairpur, Sindh, Pakistan"
                 tag="Khairpur Groves"
                 caption="Sindh heritage date orchards"
@@ -599,14 +599,14 @@ export default function QualityAndCertificationsPage() {
               <div className="flex lg:hidden items-center gap-3 pt-2">
                 <div className="w-1/2">
                   <PictureCard
-                    src="/q&c/map.png"
+                    src="/q&c/map.jpeg"
                     alt="Pakistan map highlighting Sindh and Khairpur origin"
                     frameClass="h-24"
                   />
                 </div>
                 <div className="w-1/2">
                   <PictureCard
-                    src="/q&c/fort.png"
+                    src="/q&c/Faiz Mahal Dates Sourcing  Origin  2.jpeg"
                     alt="Faiz Mahal historic palace, Khairpur, Sindh"
                     frameClass="h-24"
                   />
@@ -616,7 +616,7 @@ export default function QualityAndCertificationsPage() {
 
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/Faiz Mahal Dates Sourcing & Origin  1.jpeg"
+                src="/q&c/Faiz Mahal Dates Sourcing  Origin  2.jpeg"
                 alt="Faiz Mahal historic palace, Khairpur, Sindh"
                 tag="Heritage"
                 caption="Faiz Mahal, Khairpur, Sindh"
@@ -633,7 +633,7 @@ export default function QualityAndCertificationsPage() {
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/Harvesting & Post Harvest 2.jpeg"
+                src="/q&c/Harvesting  Post Harvest 2.jpeg"
                 alt="Harvesting dates carefully in Pakistan"
                 tag="Harvest"
                 caption="Careful orchard picking"
@@ -932,7 +932,7 @@ export default function QualityAndCertificationsPage() {
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/Food Safety & Hygiene Standards.jpeg"
+                src="/q&c/Food Safety  Hygiene Standards.jpeg"
                 alt="Hygienic dates processing facility"
                 tag="Food Safety"
                 caption="Sanitized processing line"
@@ -1003,7 +1003,7 @@ export default function QualityAndCertificationsPage() {
             {/* Left Column: Picture Card + Balanced CTA Button */}
             <div className="flex flex-col justify-between gap-3.5 lg:col-span-3">
               <PictureCard
-                src="/q&c/Export Ready Packaging & Storage.jpeg"
+                src="/q&c/Export Ready Packaging  Storage.jpeg"
                 alt="Indus Dates export cartons and pouches"
                 tag="Export Packs"
                 caption="FCL cartons & moisture liners"
@@ -1105,7 +1105,7 @@ export default function QualityAndCertificationsPage() {
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/OEM 1.png"
+                src="/q&c/OEM 1.jpeg"
                 alt="Your brand private label dates packaging"
                 tag="OEM / ODM"
                 caption="Custom retail & bulk packs"
@@ -1193,7 +1193,7 @@ export default function QualityAndCertificationsPage() {
           <div className="grid items-start gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
-                src="/q&c/Our Quality & Commitment.png"
+                src="/q&c/Our Quality  Commitment.jpeg"
                 alt="Laboratory microscope inspection for quality verification"
                 tag="Lab Verified"
                 caption="Independent quality testing"

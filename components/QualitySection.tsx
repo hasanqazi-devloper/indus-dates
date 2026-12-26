@@ -14,7 +14,7 @@ import {
   Package,
 } from "lucide-react";
 
-const EXPORT_IMAGE = "/indus-branding.jpg";
+const EXPORT_IMAGE = "/indus-packing.jpeg";
 
 const numberedSpecs = [
   {

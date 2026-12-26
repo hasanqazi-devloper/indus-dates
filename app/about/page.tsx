@@ -54,7 +54,7 @@ interface GlobalOffice {
 }
 
 const LEAF_IMAGE_SRC = "/footer-leaf.png";
-const SPECIALIZATION_HERO_IMAGE = "/about/Our Specialization 2.png";
+const SPECIALIZATION_HERO_IMAGE = "/about/Our Specialization 2.jpeg";
 
 const ROOTS_TRUST_ITEMS = [
   { icon: TreePalm, line1: "Rich", line2: "Heritage" },
@@ -89,7 +89,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Sareena Khan",
     role: "Director – Export Division",
     focus: "Client Relations & International Market Development",
-    photo: "/about/Khan.png",
+    photo: "/about/Khan.jpeg",
     fallbackPhoto: "/testimonials/Farah Rahman.jpeg",
   },
 ];
@@ -104,19 +104,19 @@ const LEADERSHIP_TRUST_ITEMS = [
 const DATE_CATEGORIES: SpecializationCategory[] = [
   {
     title: "Pakistani Dates",
-    image: "/about/Pakistani Dates.png",
+    image: "/about/Pakistani Dates.jpeg",
     href: "/our-dates#pakistani-dates",
     group: "dates",
   },
   {
     title: "Saudi Dates",
-    image: "/about/Saudi Dates.png",
+    image: "/about/Saudi Dates.jpeg",
     href: "/our-dates#saudi-dates",
     group: "dates",
   },
   {
     title: "Irani Dates",
-    image: "/about/Iranian Dates.png",
+    image: "/about/Iranian Dates.jpeg",
     href: "/our-dates#irani-dates",
     group: "dates",
   },
@@ -125,31 +125,31 @@ const DATE_CATEGORIES: SpecializationCategory[] = [
 const VALUE_ADDED_CATEGORIES: SpecializationCategory[] = [
   {
     title: "Chopped Dates",
-    image: "/about/Chopped Diced Dates.png",
+    image: "/about/Chopped Diced Dates.jpeg",
     href: "/dates-products#diced-dates",
     group: "products",
   },
   {
     title: "Date Paste",
-    image: "/about/Date Paste.png",
+    image: "/about/Date Paste.jpeg",
     href: "/dates-products#date-paste",
     group: "products",
   },
   {
     title: "Date Powder",
-    image: "/about/Date Powder.png",
+    image: "/about/Date Powder.jpeg",
     href: "/dates-products#powder-syrup",
     group: "products",
   },
   {
     title: "Date Syrup",
-    image: "/about/Date Syrup.png",
+    image: "/about/Date Syrup.jpeg",
     href: "/dates-products#powder-syrup",
     group: "products",
   },
   {
     title: "Center Cut Dates",
-    image: "/about/Center Cut Date.png",
+    image: "/about/Center Cut Date.jpeg",
     href: "/dates-products#sliced-dates",
     group: "products",
   },
@@ -531,7 +531,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-9 lg:px-8">
           <div className="group relative h-[260px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] sm:h-[340px] lg:col-span-6 lg:h-[400px]">
             <Image
-              src="/about/Our Roots & Heritage 1.png"
+              src="/about/Our Roots  Heritage 1.jpeg"
               alt="Date palm orchards in Khairpur, Sindh with fresh Pakistani dates in wooden bowl"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
