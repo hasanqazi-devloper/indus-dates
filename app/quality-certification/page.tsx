@@ -11,12 +11,14 @@ import {
   Container,
   FileText,
   Globe,
+  ClipboardCheck,
   Handshake,
   Layers,
   Leaf,
   MapPin,
   Package,
   Search,
+  FileCheck2,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -240,9 +242,8 @@ function ScrollReveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      } ${className}`}
+      className={`transition-all duration-700 ease-out will-change-transform ${visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+        } ${className}`}
     >
       {children}
     </div>
@@ -490,7 +491,7 @@ export default function QualityAndCertificationsPage() {
 
               <div className="mt-3.5 inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-2 shadow-sm">
                 <p className="text-[15px] sm:text-[19px] font-extrabold tracking-[-0.01em] text-white">
-                  Quality Is at the Heart of{" "}
+                  Quality is at the Heart of{" "}
                   <span className="text-[#F4B41A]">Everything We Do.</span>
                 </p>
               </div>
@@ -582,20 +583,19 @@ export default function QualityAndCertificationsPage() {
                 </p>
               </div>
 
-              <div className="inline-flex items-center overflow-hidden rounded-full border-2 border-[#D9A136] bg-[#0E4D1B] shadow-xs">
-                <div className="flex items-center justify-center bg-[#8F3D19] px-3.5 py-1.5">
+              <div className="inline-flex items-stretch overflow-hidden rounded-full border-2 border-[#D9A136] bg-[#0E4D1B] shadow-xs">
+                <div className="flex shrink-0 items-center justify-center self-stretch bg-[#8F3D19] px-4">
                   <MapPin className="h-4 w-4 text-white" />
                 </div>
-                <div className="px-4 py-1.5">
-                  <span className="text-[12px] sm:text-[13px] font-extrabold uppercase tracking-wide text-[#F4B41A]">
+                <div className="flex items-center px-4 py-2">
+                  <span className="text-[12px] sm:text-[13px] font-extrabold uppercase tracking-wide leading-none text-[#F4B41A]">
                     ORIGIN:{" "}
-                    <span className="text-white font-bold normal-case">
+                    <span className="font-bold normal-case text-white">
                       Khairpur, Sindh – Pakistan.
                     </span>
                   </span>
                 </div>
               </div>
-
               <div className="flex lg:hidden items-center gap-3 pt-2">
                 <div className="w-1/2">
                   <PictureCard
@@ -777,35 +777,38 @@ export default function QualityAndCertificationsPage() {
       {/* 06. DATE GRADES & CLASSIFICATION */}
       <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12 font-sans">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
-            <div className="flex-1 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
-                <h2 className="font-serif text-[24px] sm:text-[30px] font-bold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
-                  Date Grades &amp;{" "}
-                  <span className="text-[#8F3D19]">Classification</span>
-                </h2>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8">
+            {/* Left Column: Heading + 4 Grade Cards */}
+            <div className="flex flex-1 flex-col justify-between space-y-4">
+              <div className="space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                  <h2 className="font-serif text-[24px] sm:text-[30px] font-bold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
+                    Date Grades &amp;{" "}
+                    <span className="text-[#8F3D19]">Classification</span>
+                  </h2>
+                </div>
+
+                <div className="inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-1.5 shadow-2xs">
+                  <p className="text-[12.5px] sm:text-[14px] font-extrabold text-white leading-tight">
+                    Multiple Grades to Meet{" "}
+                    <span className="text-[#F4B41A]">
+                      International Buyer Requirements.
+                    </span>
+                  </p>
+                </div>
+
+                <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.5] text-[#1A241D]">
+                    Indus Dates offers different Aseel Dates grades to accommodate
+                    varying product requirements, moisture levels, sizing, and
+                    international market preferences.
+                  </p>
+                </div>
               </div>
 
-              <div className="inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-1.5 shadow-2xs">
-                <p className="text-[12.5px] sm:text-[14px] font-extrabold text-white leading-tight">
-                  Multiple Grades to Meet{" "}
-                  <span className="text-[#F4B41A]">
-                    International Buyer Requirements.
-                  </span>
-                </p>
-              </div>
-
-              <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                <p className="text-[12.5px] sm:text-[13.5px] leading-[1.5] text-[#1A241D]">
-                  Indus Dates offers different Aseel Dates grades to accommodate
-                  varying product requirements, moisture levels, sizing, and
-                  international market preferences.
-                </p>
-              </div>
-
-              <div className="pt-1">
-                <div className="flex items-center gap-3 mb-4">
+              <div className="flex flex-1 flex-col justify-end pt-1">
+                <div className="mb-4 flex items-center gap-3">
                   <span className="h-[1.5px] flex-1 bg-[#E5DEC9]" />
                   <span className="inline-block rounded-full bg-[#0E4D1B] px-4 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
                     Available Date Grades
@@ -817,7 +820,7 @@ export default function QualityAndCertificationsPage() {
                   {dateGrades.map((grade) => (
                     <div
                       key={grade.badge}
-                      className={`group overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-2 shadow-[0_4px_12px_rgba(10,41,18,0.04)] ${cardAnim}`}
+                      className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-2 shadow-[0_4px_12px_rgba(10,41,18,0.04)] ${cardAnim}`}
                     >
                       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FBF9F5]">
                         <Image
@@ -834,7 +837,7 @@ export default function QualityAndCertificationsPage() {
                         <h3 className="text-[13px] font-extrabold text-[#0E4D1B]">
                           {grade.name}
                         </h3>
-                        <p className="mt-1 text-[11px] leading-tight text-[#4A554E] min-h-[32px]">
+                        <p className="mt-1 min-h-[32px] text-[11px] leading-tight text-[#4A554E]">
                           {grade.desc}
                         </p>
                       </div>
@@ -844,45 +847,65 @@ export default function QualityAndCertificationsPage() {
               </div>
             </div>
 
-            <div className="w-full lg:w-[280px] shrink-0 space-y-4">
+            {/* Right Column: Compact Product Options + Custom Sizing CTA */}
+            <div className="flex w-full shrink-0 flex-col justify-between gap-3.5 lg:w-[280px]">
               <div
-                className={`rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-sm ${cardAnim}`}
+                className={`flex flex-1 flex-col justify-between rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-sm ${cardAnim}`}
               >
-                <div className="mx-auto w-fit rounded-full bg-[#0E4D1B] px-4 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-white">
-                  Available Product Options
+                <div>
+                  <div className="mx-auto w-fit rounded-full bg-[#0E4D1B] px-4 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-white">
+                    Available Product Options
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-1">
+                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
+                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#E5DEC9] bg-white">
+                        <Image
+                          src="/q&c/pitted.jpeg"
+                          alt="Pitted Dates with seeds removed"
+                          fill
+                          sizes="(max-width: 1024px) 45vw, 260px"
+                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
+                        Pitted Dates
+                      </span>
+                      <span className="text-[10px] text-[#5C665F]">
+                        Seeds Removed
+                      </span>
+                    </div>
+
+                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
+                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#E5DEC9] bg-white">
+                        <Image
+                          src="/q&c/un-pitted.jpeg"
+                          alt="Unpitted Dates with natural seeds"
+                          fill
+                          sizes="(max-width: 1024px) 45vw, 260px"
+                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
+                        Unpitted Dates
+                      </span>
+                      <span className="text-[10px] text-[#5C665F]">
+                        With Natural Seeds
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-3.5 grid grid-cols-2 gap-2.5 lg:grid-cols-1">
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] px-2 py-3.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                    <CheckCircle2 className="h-5 w-5 text-[#0E4D1B]" />
-                    <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
-                      Pitted Dates
-                    </span>
-                    <span className="text-[10px] text-[#5C665F]">
-                      Seeds Removed
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] px-2 py-3.5 text-center transition-transform duration-200 hover:-translate-y-0.5">
-                    <CheckCircle2 className="h-5 w-5 text-[#0E4D1B]" />
-                    <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
-                      Unpitted Dates
-                    </span>
-                    <span className="text-[10px] text-[#5C665F]">
-                      With Natural Seeds
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-[#FAF6EE] p-3 border border-[#E5DEC9]">
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8F3D19]" />
-                  <p className="text-[11px] leading-[1.4] font-semibold text-[#2B372F]">
+                  <p className="text-[10.5px] font-semibold leading-[1.35] text-[#2B372F]">
                     Final grading and acceptance criteria are strictly subject to
                     agreed product specifications and buyer requirements.
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#0E4D1B]/15 bg-gradient-to-b from-[#072E11] to-[#0A3D16] p-4 text-white shadow-xs">
+              <div className="rounded-2xl border border-[#0E4D1B]/15 bg-gradient-to-b from-[#072E11] to-[#0A3D16] p-3.5 text-white shadow-xs">
                 <h4 className="font-serif text-[14px] font-bold text-[#F4B41A]">
                   Need Custom Sizing?
                 </h4>
@@ -892,7 +915,7 @@ export default function QualityAndCertificationsPage() {
                 </p>
                 <Link
                   href="/contact-us#quote-form"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F4B41A] py-1.5 text-[11px] font-extrabold text-[#072E11] transition hover:brightness-105"
+                  className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F4B41A] py-1.5 text-[11px] font-extrabold text-[#072E11] transition hover:brightness-105"
                 >
                   <span>Request Grade Specs</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -955,9 +978,8 @@ export default function QualityAndCertificationsPage() {
                     >
                       <Icon
                         strokeWidth={2.2}
-                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${
-                          isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
-                        }`}
+                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
+                          }`}
                       />
                       <h3 className="mt-2 text-[12px] font-extrabold leading-tight text-[#111814]">
                         {item.title}
@@ -977,8 +999,9 @@ export default function QualityAndCertificationsPage() {
       {/* 08. EXPORT-READY PACKAGING & STORAGE */}
       <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-3">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            {/* Left Column: Picture Card + Balanced CTA Button */}
+            <div className="flex flex-col justify-between gap-3.5 lg:col-span-3">
               <PictureCard
                 src="/q&c/Export Ready Packaging & Storage.jpeg"
                 alt="Indus Dates export cartons and pouches"
@@ -986,9 +1009,18 @@ export default function QualityAndCertificationsPage() {
                 caption="FCL cartons & moisture liners"
                 frameClass="h-[235px]"
               />
+
+              <Link
+                href="/contact-us#quote-form"
+                className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#F4B41A]/35 bg-[#0E4D1B] px-4 py-3 text-[11.5px] font-extrabold uppercase tracking-[0.05em] text-white shadow-[0_6px_16px_rgba(14,77,27,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A3A14] hover:shadow-[0_10px_22px_rgba(14,77,27,0.24)] active:scale-[0.98]"
+              >
+                <span>Request Packaging Quote</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-9 space-y-4">
+            {/* Right Column: Heading + 3 Equal Feature Cards */}
+            <div className="flex flex-col justify-between space-y-4 lg:col-span-9">
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
@@ -999,13 +1031,13 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-1.5 shadow-2xs">
-                  <p className="text-[13px] sm:text-[14.5px] font-extrabold text-white leading-tight">
+                  <p className="text-[13px] sm:text-[14.5px] font-extrabold leading-tight text-white">
                     Protecting Product Quality from{" "}
                     <span className="text-[#F4B41A]">Packing to Delivery.</span>
                   </p>
                 </div>
 
-                <div className="border-l-[3px] border-[#0E4D1B] pl-3.5 max-w-2xl">
+                <div className="max-w-2xl border-l-[3px] border-[#0E4D1B] pl-3.5">
                   <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
                     We focus on suitable packaging and storage solutions to protect
                     dates during handling, transportation and international shipment.
@@ -1013,7 +1045,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-3.5">
+              <div className="grid gap-3.5 sm:grid-cols-3">
                 <div
                   className={`rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_2px_6px_rgba(14,77,27,0.04)] ${cardAnim}`}
                 >
@@ -1364,23 +1396,21 @@ export default function QualityAndCertificationsPage() {
                   <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                       {[
-                        { label: "Bulk Export Supply (FCL Only)", icon: Container },
-                        { label: "Export-Grade Quality", icon: Award },
-                        { label: "Competitive Wholesale Pricing", icon: Coins },
-                        { label: "Worldwide Export Solutions", icon: Globe },
-                        { label: "Reliable Long-Term Supply", icon: Handshake },
+                        { label: "Food Safety", icon: ShieldCheck },
+                        { label: "Hygiene Standards", icon: Sparkles },
+                        { label: "Regulatory Compliance", icon: FileCheck2 },
+                        { label: "Quality Control", icon: ClipboardCheck },
                       ].map((item, idx) => {
                         const Icon = item.icon;
                         return (
                           <div
                             key={item.label}
-                            className={`group/item flex items-center gap-1.5 text-left ${
-                              idx === 0
-                                ? "sm:pr-2.5"
-                                : idx === 4
-                                  ? "sm:pl-2.5"
-                                  : "sm:px-2.5"
-                            }`}
+                            className={`group/item flex items-center gap-1.5 text-left ${idx === 0
+                              ? "sm:pr-2.5"
+                              : idx === 4
+                                ? "sm:pl-2.5"
+                                : "sm:px-2.5"
+                              }`}
                           >
                             <Icon
                               strokeWidth={2}
