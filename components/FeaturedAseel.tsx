@@ -44,7 +44,7 @@ interface VarietySlide {
   packaging: ReactNode;
   loadingOptions: string;
   moq: ReactNode;
-  fileBase: string;
+  imageSrc: string;
   href: string;
 }
 
@@ -52,7 +52,7 @@ const varietySlides: VarietySlide[] = [
   {
     id: "aseel-gaq",
     eyebrow: "FEATURED PRODUCTS",
-    headingGreen: "Commercial Aseel Dates",
+    headingGreen: "Premium Aseel Dates",
     headingBrown: "- GAQ",
     categoryPill: "PAKISTANI DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
@@ -84,13 +84,13 @@ const varietySlides: VarietySlide[] = [
         20-Foot Container (Available on Request)
       </>
     ),
-    fileBase: "01.Featured Product Aseel Dates GAQ Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/gaq.jpeg`,
     href: "/our-dates#pakistani-dates",
   },
   {
     id: "aseel-faq",
     eyebrow: "FEATURED PRODUCTS",
-    headingGreen: "Commercial Aseel Dates",
+    headingGreen: "Premium Aseel Dates",
     headingBrown: "- FAQ",
     categoryPill: "PAKISTANI DATES",
     flagUrl: "https://flagcdn.com/w80/pk.png",
@@ -122,13 +122,13 @@ const varietySlides: VarietySlide[] = [
         20-Foot Container (Available on Request)
       </>
     ),
-    fileBase: "02.Featured Product Aseel Dates FAQ Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/faq.jpeg`,
     href: "/our-dates#pakistani-dates",
   },
   {
     id: "saudi-dates",
     eyebrow: "FEATURED PRODUCTS",
-    headingGreen: "Royal",
+    headingGreen: "Premium",
     headingBrown: "Saudi Dates",
     categoryPill: "SAUDI DATES",
     flagUrl: "https://flagcdn.com/w80/sa.png",
@@ -154,13 +154,13 @@ const varietySlides: VarietySlide[] = [
     ),
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "03.Featured Product Royal Saudi Dates Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/saudi.jpeg`,
     href: "/our-dates#saudi-dates",
   },
   {
     id: "irani-dates",
     eyebrow: "FEATURED PRODUCTS",
-    headingGreen: "Selected",
+    headingGreen: "Premium",
     headingBrown: "Iranian Dates",
     categoryPill: "IRANIAN DATES",
     flagUrl: "https://flagcdn.com/w80/ir.png",
@@ -186,7 +186,7 @@ const varietySlides: VarietySlide[] = [
     ),
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "04.Featured Product Iranian Dates Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/irani.jpeg`,
     href: "/our-dates#irani-dates",
   },
   {
@@ -212,7 +212,7 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "06.Featured Product Brown Dry Dates Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/${encodeURIComponent("brown dry dates.jpeg")}`,
     href: "/our-dates#dried-chuhara",
   },
   {
@@ -238,35 +238,20 @@ const varietySlides: VarietySlide[] = [
     packaging: "50 kg Jute (Hessian) with Food-Grade Inner Lining.",
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
-    fileBase: "05.Featured Product Yellow Dry Dates Indus Dates",
+    imageSrc: `${FEATURE_FOLDER}/${encodeURIComponent("yellow dry dates.jpeg")}`,
     href: "/our-dates#dried-chuhara",
   },
 ];
 
-const EXTENSIONS = [".png", ".jpg", ".jpeg", ".webp"];
-
-function getFeatureSrc(fileBase: string, extIndex = 0): string {
-  const ext = EXTENSIONS[extIndex] ?? ".png";
-  return `${FEATURE_FOLDER}/${encodeURIComponent(`${fileBase}${ext}`)}`;
-}
-
 export default function FeaturedAseel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [extMap, setExtMap] = useState<Record<string, number>>({});
   const [imgFailed, setImgFailed] = useState<Record<string, boolean>>({});
 
   const current = varietySlides[activeIndex];
-  const currentExtIdx = extMap[current.id] ?? 0;
-  const currentSrc = getFeatureSrc(current.fileBase, currentExtIdx);
 
   const handleImgError = () => {
-    const nextIdx = currentExtIdx + 1;
-    if (nextIdx < EXTENSIONS.length) {
-      setExtMap((prev) => ({ ...prev, [current.id]: nextIdx }));
-    } else {
-      setImgFailed((prev) => ({ ...prev, [current.id]: true }));
-    }
+    setImgFailed((prev) => ({ ...prev, [current.id]: true }));
   };
 
   const handlePrev = () => {
@@ -398,7 +383,7 @@ export default function FeaturedAseel() {
                 <div className="relative h-full w-full overflow-hidden rounded-[16px]">
                   {!imgFailed[current.id] ? (
                     <Image
-                      src={currentSrc}
+                      src={current.imageSrc}
                       alt={`${current.titleGreen} ${current.titleBrown}`}
                       fill
                       sizes="(max-width: 1023px) 92vw, 430px"
@@ -409,7 +394,7 @@ export default function FeaturedAseel() {
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center p-4 text-center text-xs font-bold text-[#8F3D19]">
-                      Missing in {FEATURE_FOLDER}: {current.fileBase}
+                      Missing image: {current.imageSrc}
                     </div>
                   )}
 

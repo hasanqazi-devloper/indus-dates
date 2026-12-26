@@ -31,7 +31,7 @@ const categories: CategoryItem[] = [
       "Aseel, Begum Jungi, Turbat Mix and Organic Dates from Pakistan.",
     href: "/our-dates#pakistani-dates",
     image: getProductImageSrc(
-      "01.Our Core Products Pakistani Dates Indus Dates.png"
+      "Pakistani Dates.jpeg"
     ),
     flag: {
       src: "https://flagcdn.com/w80/pk.png",
@@ -43,7 +43,7 @@ const categories: CategoryItem[] = [
     description: "Premium varieties including Sukri, Medjool, Amber and Ajwa.",
     href: "/our-dates#saudi-dates",
     image: getProductImageSrc(
-      "02.Our Core Product Royal Saudi Dates Indu Dates.png"
+      "Saudi Dates.jpeg"
     ),
     flag: {
       src: "https://flagcdn.com/w80/sa.png",
@@ -56,7 +56,7 @@ const categories: CategoryItem[] = [
       "Popular Iranian varieties such as Mazafati, Zahedi and Rabbi.",
     href: "/our-dates#irani-dates",
     image: getProductImageSrc(
-      "03.Our Core Products Iranian Dates Indus Dates.png"
+      "Irani Dates.jpeg"
     ),
     flag: {
       src: "https://flagcdn.com/w80/ir.png",
@@ -69,7 +69,7 @@ const categories: CategoryItem[] = [
       "Value-added date products like paste, diced, sliced, powder and syrup.",
     href: "/dates-products",
     image: getProductImageSrc(
-      "05.Our Core Products Dates Products Indus Dates.png"
+      "Date Products.jpeg"
     ),
   },
   {
@@ -78,7 +78,7 @@ const categories: CategoryItem[] = [
       "Naturally dried dates (Brown & Yellow) with long shelf life and high nutrition.",
     href: "/our-dates#dried-chuhara",
     image: getProductImageSrc(
-      "04.Our Core Products Dried Dates Indus Dates.png"
+      "Dried Dates.jpeg"
     ),
   },
 ];
@@ -166,14 +166,14 @@ export default function DateCategories() {
 
           {/* Right Side: Map (Same Size) + Vertical Brown Accent + Label */}
           <div className="hidden md:flex items-center gap-4 shrink-0">
-            <div className="relative h-40 w-64">
+            <div className="relative h-40 w-64 overflow-hidden">
               <Image
                 src="/footer-map.png"
                 alt="Global export map from Pakistan"
                 fill
                 sizes="256px"
                 decoding="async"
-                className="object-contain transition-transform duration-500 ease-out hover:scale-[1.03]"
+                className="object-contain transition-transform duration-300 ease-out hover:scale-[1.03] [backface-visibility:hidden] will-change-transform"
               />
             </div>
 
@@ -197,9 +197,8 @@ export default function DateCategories() {
               style={{
                 animationDelay: cardsVisible ? `${idx * 90}ms` : "0ms",
               }}
-              className={`${
-                cardsVisible ? "category-card-reveal" : "category-card-hidden"
-              } group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#D9A136] hover:shadow-[0_18px_34px_rgba(23,92,35,0.14)]`}
+              className={`${cardsVisible ? "category-card-reveal" : "category-card-hidden"
+                } group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#D9A136] hover:shadow-[0_18px_34px_rgba(23,92,35,0.14)]`}
             >
               {/* Top Gradient Accent Bar */}
               <span
