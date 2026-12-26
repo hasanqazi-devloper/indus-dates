@@ -42,7 +42,7 @@ const trustBarItems = [
   { icon: Search, label: "Careful Quality\nInspection" },
   { icon: Leaf, label: "Hygienic\nHandling" },
   { icon: Package, label: "Food Safety\nStandards" },
-  { icon: Globe, label: "Quality\nAssurance" },
+ { icon: Award, label: "Quality\nAssurance" },
 ];
 
 const commitmentItems = [
