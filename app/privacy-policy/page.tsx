@@ -437,7 +437,7 @@ export default function PrivacyPolicyPage() {
                   </strong>{" "}
                   is a brand owned and operated by{" "}
                   <strong className="font-extrabold text-[#0E4D1B]">
-                    JAK Gateway (Pvt.) Ltd.
+                    JAK Gateway (Pvt) Ltd.
                   </strong>
                   , supplying premium Pakistani dates to global markets with
                   trust, quality and consistency. Our business focuses on{" "}
