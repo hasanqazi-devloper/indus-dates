@@ -41,8 +41,8 @@ const trustBarItems = [
   { icon: Layers, label: "Multiple Quality\nGrades" },
   { icon: Search, label: "Careful Quality\nInspection" },
   { icon: Leaf, label: "Hygienic\nHandling" },
-  { icon: Package, label: "Export-Ready\nPackaging" },
-  { icon: Globe, label: "Reliable Global\nSupply" },
+  { icon: Package, label: "Food Safety\nStandards" },
+  { icon: Globe, label: "Quality\nAssurance" },
 ];
 
 const commitmentItems = [
