@@ -56,13 +56,13 @@ const heroSlides: HeroSlide[] = [
     pillBadge: "Aseel Dates, Dried Dates & Date Products",
     description: (
       <>
-        <strong className="font-bold text-[#0A2912]">Indus Dates</strong>, a
+        <strong className="font-bold text-white">Indus Dates</strong>, a
         premium Pakistani dates brand of{" "}
-        <strong className="font-bold text-[#0A2912]">
+        <strong className="font-bold text-white">
           JAK Gateway (Pvt) Ltd.
         </strong>
         , specializes in quality Aseel Dates from{" "}
-        <strong className="font-semibold text-[#0A2912]">
+        <strong className="font-semibold text-[#F4B41A]">
           Khairpur, Sindh
         </strong>
         . We also supply selected Saudi and Iranian dates, offering multiple
@@ -82,8 +82,8 @@ const heroSlides: HeroSlide[] = [
     desktopImage: "/hero1.jpeg",
     mobileImage: "/hero1.jpeg",
     imageAlt: "Pakistani Aseel dates in wooden bowl with palm trees",
-    desktopImageClass: "object-[76%_58%]",
-    mobileObjectClass: "object-center",
+    desktopImageClass: "object-[65%_22%]",
+    mobileObjectClass: "object-[50%_22%]",
   },
   {
     id: "origin-palm-trees",
@@ -105,8 +105,8 @@ const heroSlides: HeroSlide[] = [
     desktopImage: "/sec-hero.jpeg",
     mobileImage: "/sec-hero.jpeg",
     imageAlt: "Date palm trees and harvest origin in Khairpur, Sindh, Pakistan",
-    desktopImageClass: "object-[78%_54%] scale-[1.12] origin-right",
-    mobileObjectClass: "object-[78%_55%]",
+    desktopImageClass: "object-[65%_18%]",
+    mobileObjectClass: "object-[50%_18%]",
   },
   {
     id: "factory-quality",
@@ -129,8 +129,8 @@ const heroSlides: HeroSlide[] = [
     mobileImage: "/3rd-hero.jpeg",
     imageAlt:
       "Indus Dates processing facility, quality inspection and export storage",
-    desktopImageClass: "object-[80%_52%] scale-[1.1] origin-right",
-    mobileObjectClass: "object-[50%_38%]",
+    desktopImageClass: "object-[62%_14%]",
+    mobileObjectClass: "object-[50%_14%]",
   },
   {
     id: "tailored-global-supply",
@@ -153,8 +153,8 @@ const heroSlides: HeroSlide[] = [
     desktopImage: "/hero4.jpeg",
     mobileImage: "/hero4.jpeg",
     imageAlt: "Global export supply chain and container transport from Pakistan",
-    desktopImageClass: "object-[80%_55%] scale-[1.1] origin-right",
-    mobileObjectClass: "object-[55%_58%]",
+    desktopImageClass: "object-[65%_20%]",
+    mobileObjectClass: "object-[50%_20%]",
   },
 ];
 
@@ -229,8 +229,8 @@ function ActionButton({
 }) {
   const baseClass =
     variant === "primary"
-      ? "group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
-      : "group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]";
+      ? "group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] border border-[#F4B41A]/40 px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
+      : "group/btn inline-flex items-center gap-1.5 rounded-md border border-white/50 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4B41A] hover:bg-white hover:shadow-sm active:scale-[0.98]";
 
   const content = (
     <>
@@ -244,7 +244,7 @@ function ActionButton({
       <span>{label}</span>
       <ArrowRight
         className={`h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-1 ${
-          variant === "primary" ? "text-white" : "text-[#7A3B12]"
+          variant === "primary" ? "text-[#F4B41A]" : "text-[#7A3B12]"
         }`}
       />
     </>
@@ -292,12 +292,12 @@ export default function Hero() {
       id="hero"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
+      className="relative z-0 w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
     >
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
         {/* Smooth Horizontal Image Track */}
-        <div className="relative h-[225px] sm:h-[265px] w-full overflow-hidden bg-[#F4F1EA]">
+        <div className="relative h-[225px] sm:h-[265px] w-full overflow-hidden bg-[#072E11]">
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
             className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
@@ -323,7 +323,7 @@ export default function Hero() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FBF9F5] to-transparent z-10"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#072E11]/90 via-[#072E11]/40 to-transparent z-10"
           />
 
           {/* Mobile Prev / Next Arrows */}
@@ -457,7 +457,7 @@ export default function Hero() {
 
       {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
       <div className="hidden lg:block overflow-x-hidden">
-        <div className="relative min-h-[455px] w-full overflow-hidden border-b border-[#E5DEC9] bg-[#F4F1EA]">
+        <div className="relative min-h-[455px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
           {/* Smooth Horizontal Desktop Image Track */}
           <div
             style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
@@ -482,13 +482,13 @@ export default function Hero() {
             ))}
           </div>
 
-          {/* Tight Left White Shade Only Where Text Sits */}
+          {/* Forest Green Left-to-Right Gradient Shade */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-[5]"
             style={{
               background:
-                "linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.74) 28%, rgba(255,255,255,0.18) 42%, rgba(255,255,255,0) 48%)",
+                "linear-gradient(90deg, rgba(6,44,15,0.97) 0%, rgba(10,64,22,0.92) 36%, rgba(10,64,22,0.48) 54%, rgba(10,64,22,0) 68%)",
             }}
           />
 
@@ -497,7 +497,7 @@ export default function Hero() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous hero slide"
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#E5DEC9] bg-white/95 text-[#111814] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#8F3D19] hover:text-[#8F3D19] active:scale-95 cursor-pointer"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-[#072E11]/85 text-white shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#F4B41A] hover:text-[#F4B41A] active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -516,31 +516,31 @@ export default function Hero() {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
-                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
                     {current.eyebrow}
                   </span>
                 </div>
 
                 <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
-                  <span className="text-[#114E1D]">{current.headingGreen}</span>
+                  <span className="text-white">{current.headingGreen}</span>
                   {current.headingBrown && (
-                    <span className="text-[#8F3D19]">
+                    <span className="text-[#F4B41A]">
                       {current.headingBrown}
                     </span>
                   )}
                   <br />
-                  <span className="text-[#0E4619]">
+                  <span className="text-white">
                     {current.headingLine2Green}
                   </span>
                   {current.headingLine2Brown && (
-                    <span className="text-[#8F3D19]">
+                    <span className="text-[#F4B41A]">
                       {current.headingLine2Brown}
                     </span>
                   )}
                   {current.headingLine3Brown && (
                     <>
                       <br />
-                      <span className="text-[#8F3D19]">
+                      <span className="text-[#F4B41A]">
                         {current.headingLine3Brown}
                       </span>
                     </>
@@ -548,12 +548,12 @@ export default function Hero() {
                 </h1>
 
                 {current.pillBadge && (
-                  <div className="inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+                  <div className="inline-block rounded-full border border-[#F4B41A]/35 bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
                     {current.pillBadge}
                   </div>
                 )}
 
-                <p className="text-[13.5px] leading-[1.52] text-[#1C2620]">
+                <p className="text-[13.5px] leading-[1.52] text-[#E5EFE7]">
                   {current.description}
                 </p>
               </div>
@@ -586,8 +586,8 @@ export default function Hero() {
                       aria-label={`Go to slide ${idx + 1}: ${slide.headingGreen}`}
                       className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                         idx === activeIndex
-                          ? "w-6 bg-[#0E4D1B]"
-                          : "w-2 bg-[#C8C3B8] hover:bg-[#8F3D19]"
+                          ? "w-6 bg-[#F4B41A]"
+                          : "w-2 bg-white/45 hover:bg-white/80"
                       }`}
                     />
                   ))}
