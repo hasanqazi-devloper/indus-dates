@@ -82,7 +82,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Muhammad Nasir",
     role: "Director – Operations",
     focus: "Supply Chain, Logistics & Export Operations",
-    photo: "/about/Nasir.png",
+    photo: "/about/Nasir.jpeg",
     fallbackPhoto: "/testimonials/Thomas Becker.jpeg",
   },
   {
@@ -215,11 +215,10 @@ const WHY_TRUST_BAR = [
 ];
 
 const CTA_TRUST_BAR = [
-  { icon: PackageCheck, line1: "Bulk Export", line2: "Supply" },
-  { icon: Award, line1: "Export-Grade", line2: "Quality" },
-  { icon: Handshake, line1: "Competitive", line2: "Wholesale Pricing" },
-  { icon: Globe, line1: "Worldwide Export", line2: "Solutions" },
-  { icon: CalendarCheck, line1: "Reliable", line2: "Long-Term Supply" },
+  { icon: PackageCheck, line1: "Bulk", line2: "Supply" },
+  { icon: Handshake, line1: "Wholesale", line2: "Pricing" },
+  { icon: Globe, line1: "Export", line2: "Solutions" },
+  { icon: CalendarCheck, line1: "Long-Term", line2: "Supply" },
 ];
 
 function useScrollReveal(threshold = 0.14) {
@@ -423,7 +422,7 @@ export default function AboutPage() {
         <div className="hidden lg:block overflow-x-hidden">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
-              src="/about/About US Hero Banner.png"
+              src="/about/About US Hero Banner.jpeg"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
               fill
               priority
@@ -724,7 +723,7 @@ export default function AboutPage() {
         ref={spec.ref}
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
+        {/* <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
           <Image
             src={LEAF_IMAGE_SRC}
             alt="Decorative palm leaf"
@@ -733,7 +732,7 @@ export default function AboutPage() {
             decoding="async"
             className="object-contain object-right-top"
           />
-        </div>
+        </div> */}
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[365px]">
