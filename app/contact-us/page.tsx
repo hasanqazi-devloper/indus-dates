@@ -8,6 +8,7 @@ import {
   Phone,
   MessageCircle,
   Handshake,
+  PackageCheck,
   Building2,
   MapPin,
   Clock,
@@ -33,6 +34,15 @@ import {
   Briefcase,
   ChevronDown,
 } from "lucide-react";
+
+const HERO_TRUST_BAR = [
+  { icon: Clock, title: "Fast Quotation", sub: "Within 1 Business Day" },
+  { icon: Ship, title: "Bulk Export Supply", sub: "Container & FCL Orders" },
+  { icon: Coins, title: "Wholesale Pricing", sub: "Direct Origin Rates" },
+  { icon: Award, title: "Export-Grade Quality", sub: "4 Commercial Grades" },
+  { icon: PackageCheck, title: "Private Label", sub: "Custom OEM Packaging" },
+  { icon: Globe, title: "Global Distribution", sub: "Top 50+ Countries" },
+];
 
 const BUSINESS_TYPES = [
   "Importer",
@@ -219,7 +229,7 @@ export default function ContactUsPage() {
 
   return (
     <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
-      {/* 1. Hero Banner – Contact US + 2 Home-Style Buttons + Trust Bar (UNCHANGED) */}
+      {/* 1. Hero Banner – Contact US + 2 Home-Style Buttons + Unified Trust Bar */}
       <section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
@@ -283,30 +293,25 @@ export default function ContactUsPage() {
               </a>
             </div>
 
-            {/* Mobile 2x2 Clean Highlights Grid (Home Style) */}
+            {/* Mobile 2x3 Clean Highlights Grid */}
             <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
-              {[
-                { icon: Ship, line1: "FCL & Bulk", line2: "Supply" },
-                { icon: Award, line1: "Export-Grade", line2: "Quality" },
-                { icon: Globe, line1: "Global Trade", line2: "50+ Countries" },
-                { icon: Clock, line1: "Fast RFQ", line2: "1-Day Reply" },
-              ].map((item) => {
+              {HERO_TRUST_BAR.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
-                    key={item.line1}
+                    key={item.title}
                     className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
                   >
                     <Icon
                       strokeWidth={1.9}
                       className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
                     />
-                    <div className="leading-tight min-w-0">
+                    <div className="min-w-0 leading-tight">
                       <p className="text-[11.5px] font-extrabold text-[#111814]">
-                        {item.line1}
+                        {item.title}
                       </p>
-                      <p className="text-[11px] font-bold text-[#111814]">
-                        {item.line2}
+                      <p className="mt-0.5 text-[10.5px] font-medium text-[#637067]">
+                        {item.sub}
                       </p>
                     </div>
                   </div>
@@ -387,56 +392,25 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          {/* Overlapping 6-Item Desktop Strip (Home Style) */}
+          {/* Overlapping 6-Item Desktop Strip (Exact 1–6 Order, Safe Wrapping) */}
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
             <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
-              {[
-                {
-                  icon: Ship,
-                  title: "Bulk Export Supply",
-                  sub: "Container & FCL Orders",
-                },
-                {
-                  icon: Award,
-                  title: "Export-Grade Quality",
-                  sub: "4 Commercial Grades",
-                },
-                {
-                  icon: Coins,
-                  title: "Wholesale Pricing",
-                  sub: "Direct Origin Rates",
-                },
-                {
-                  icon: Package,
-                  title: "Private Label",
-                  sub: "Custom OEM Packaging",
-                },
-                {
-                  icon: Globe,
-                  title: "Global Distribution",
-                  sub: "Top 50+ Countries",
-                },
-                {
-                  icon: Clock,
-                  title: "Fast Quotation",
-                  sub: "Within 1 Business Day",
-                },
-              ].map((item) => {
+              {HERO_TRUST_BAR.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group/desk flex items-center gap-2 px-3 py-1 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <Icon
                       strokeWidth={1.9}
-                      className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+                      className="h-6 w-6 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19] xl:h-7 xl:w-7"
                     />
-                    <div className="leading-tight min-w-0">
-                      <p className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#111814] whitespace-nowrap transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                    <div className="min-w-0 leading-tight">
+                      <p className="text-[11px] font-extrabold tracking-[-0.01em] text-[#111814] transition-colors duration-200 group-hover/desk:text-[#0E4D1B] xl:text-[11.5px] xl:whitespace-nowrap">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] whitespace-nowrap">
+                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] xl:whitespace-nowrap">
                         {item.sub}
                       </p>
                     </div>
@@ -448,7 +422,7 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* 2. GET IN TOUCH (Reference Layout) */}
+      {/* 2. GET IN TOUCH */}
       <section className="w-full border-b border-[#E5DEC9] bg-[#FAF6EE] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-4">
@@ -536,18 +510,25 @@ export default function ContactUsPage() {
             <div className="flex flex-wrap items-center gap-4">
               <span>
                 🇵🇰 PK:{" "}
-                <a href="tel:+923001276620" className="font-bold text-[#0E4D1B] hover:underline">
+                <a
+                  href="tel:+923001276620"
+                  className="font-bold text-[#0E4D1B] hover:underline"
+                >
                   +92 300 1276620
                 </a>
               </span>
               <span>
                 🇺🇸 USA:{" "}
-                <a href="tel:+15126786123" className="font-bold text-[#0E4D1B] hover:underline">
+                <a
+                  href="tel:+15126786123"
+                  className="font-bold text-[#0E4D1B] hover:underline"
+                >
                   +1 512 678 6123
                 </a>
               </span>
               <span className="inline-flex items-center gap-1">
-                <Printer className="h-3.5 w-3.5 text-[#0E4D1B]" /> Fax: +1 737 727 4774
+                <Printer className="h-3.5 w-3.5 text-[#0E4D1B]" /> Fax: +1 737
+                727 4774
               </span>
             </div>
             <span className="text-[11.5px] text-[#536057]">
@@ -557,7 +538,7 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* 3. REQUEST A QUOTE (Reference Split Photo + Form Card) */}
+      {/* 3. REQUEST A QUOTE */}
       <section id="quote-form" className="w-full bg-[#FBF9F5] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
@@ -689,7 +670,10 @@ export default function ContactUsPage() {
                     required
                     value={formData.phoneWhatsapp}
                     onChange={(e) =>
-                      setFormData({ ...formData, phoneWhatsapp: e.target.value })
+                      setFormData({
+                        ...formData,
+                        phoneWhatsapp: e.target.value,
+                      })
                     }
                     placeholder="Enter phone number"
                     className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
@@ -799,7 +783,8 @@ export default function ContactUsPage() {
                   >
                     <Container className="h-3.5 w-3.5 text-[#0E4D1B]" />
                     <span>
-                      Required Quantity <span className="text-[#C82333]">*</span>
+                      Required Quantity{" "}
+                      <span className="text-[#C82333]">*</span>
                     </span>
                   </label>
                   <div className="relative">
@@ -877,7 +862,10 @@ export default function ContactUsPage() {
                     required
                     value={formData.preferredPort}
                     onChange={(e) =>
-                      setFormData({ ...formData, preferredPort: e.target.value })
+                      setFormData({
+                        ...formData,
+                        preferredPort: e.target.value,
+                      })
                     }
                     placeholder="Enter destination port"
                     className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
@@ -1090,7 +1078,7 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* 4. OUR HEAD OFFICE (Reference Horizontal 3-Column Card) */}
+      {/* 4. OUR HEAD OFFICE */}
       <section className="w-full border-t border-[#E5DEC9] bg-[#FAF6EE] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 rounded-3xl border border-[#D8E2D9] bg-white p-5 shadow-[0_10px_24px_rgba(14,77,27,0.08)] lg:grid-cols-12 lg:items-center lg:p-6">
@@ -1157,7 +1145,7 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* 5. Final CTA (Business Partnership — UNCHANGED) */}
+      {/* 5. Final CTA (Business Partnership) */}
       <section
         id="partnership-cta"
         className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
@@ -1222,7 +1210,9 @@ export default function ContactUsPage() {
                     <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
                       LET&apos;S BUILD A SUCCESSFUL
                       <br />
-                      <span className="text-[#F5D227]">BUSINESS PARTNERSHIP</span>
+                      <span className="text-[#F5D227]">
+                        BUSINESS PARTNERSHIP
+                      </span>
                     </h2>
 
                     <p className="mt-1.5 text-[11.5px] font-medium leading-[1.45] text-[#E5EFE7] sm:text-[12.5px]">

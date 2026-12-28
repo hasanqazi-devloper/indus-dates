@@ -68,9 +68,8 @@ function ScrollReveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      } ${className}`}
+      className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        } ${className}`}
     >
       {children}
     </div>
@@ -343,7 +342,7 @@ function IncotermsSlider({ items }: { items: IncotermItem[] }) {
         <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
         <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
           <span className="text-[#0E4D1B]">INCOTERMS </span>
-          <span className="text-[#8F3D19]">– 2026</span>
+          <span className="text-[#8F3D19]">– 2020</span>
         </h2>
         <span className="h-[2.5px] w-8 sm:w-14 rounded-full bg-[#D9A136]" />
       </div>
@@ -630,9 +629,8 @@ function ExportMarketsMapAndGrid({
                               x={route.align === "right" ? route.x - 8 : route.x + 8}
                               y={route.y + 3.5}
                               textAnchor={route.align === "right" ? "end" : "start"}
-                              className={`text-[10.5px] font-black ${
-                                isActive ? "fill-[#0E4D1B]" : "fill-[#111814]"
-                              }`}
+                              className={`text-[10.5px] font-black ${isActive ? "fill-[#0E4D1B]" : "fill-[#111814]"
+                                }`}
                               opacity={activeCountry && !isActive ? 0.42 : 1}
                               style={{
                                 paintOrder: "stroke",
@@ -690,11 +688,13 @@ function ExportMarketsMapAndGrid({
         {/* 03. FEATURED EXPORT MARKETS */}
         <ScrollReveal delay={100}>
           <div className="relative">
-            <div className="relative z-10 inline-flex items-center gap-2.5 rounded-t-2xl rounded-br-2xl bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-6 py-2.5 text-white shadow-sm">
-              <Globe className="h-5 w-5 text-[#F4B41A]" />
-              <span className="text-sm sm:text-base font-extrabold uppercase tracking-wide">
-                24+ FEATURED EXPORT MARKETS
-              </span>
+            <div className="grid lg:grid-cols-12">
+              <div className="relative z-10 flex w-full items-center justify-center lg:justify-start gap-2.5 rounded-t-2xl rounded-br-2xl lg:rounded-br-none bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-2.5 text-white shadow-sm lg:col-span-3">
+                <Globe className="h-5 w-5 shrink-0 text-[#F4B41A]" />
+                <span className="text-xs sm:text-[14px] font-extrabold uppercase tracking-wide whitespace-nowrap">
+                  24+ FEATURED EXPORT MARKETS
+                </span>
+              </div>
             </div>
 
             <div className="-mt-1 overflow-hidden rounded-b-[20px] rounded-tr-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)]">
@@ -706,10 +706,6 @@ function ExportMarketsMapAndGrid({
                     fill
                     sizes="(max-width: 1024px) 100vw, 25vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 hidden w-12 lg:block bg-gradient-to-r from-transparent to-white"
                   />
                 </div>
 
@@ -737,11 +733,10 @@ function ExportMarketsMapAndGrid({
                                       activeCountry === market.name ? null : market.name
                                     )
                                   }
-                                  className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${
-                                    isHighlighted
+                                  className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${isHighlighted
                                       ? "bg-[#E9F1E4] text-[#0E4D1B] translate-x-0.5"
                                       : "text-[#111814] hover:bg-[#FAF6EE] hover:translate-x-0.5"
-                                  }`}
+                                    }`}
                                 >
                                   <CountryFlag
                                     iso2={market.iso2}
@@ -929,7 +924,7 @@ export default function ExportMarketsPage() {
 
   return (
     <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans">
-  {/* 01. HERO BANNER + TRUST BAR */}
+      {/* 01. HERO BANNER + TRUST BAR */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
@@ -1668,13 +1663,12 @@ export default function ExportMarketsPage() {
                           <div
                             key={item.label}
                             style={{ animationDelay: `${idx * 70}ms` }}
-                            className={`export-cta-highlight-anim group/item flex items-center gap-1.5 text-left ${
-                              idx === 0
-                                ? "sm:pr-2.5"
-                                : idx === 3
-                                  ? "sm:pl-2.5"
-                                  : "sm:px-2.5"
-                            }`}
+                            className={`export-cta-highlight-anim group/item flex items-center gap-1.5 text-left ${idx === 0
+                              ? "sm:pr-2.5"
+                              : idx === 3
+                                ? "sm:pl-2.5"
+                                : "sm:px-2.5"
+                              }`}
                           >
                             <Icon
                               strokeWidth={2}
