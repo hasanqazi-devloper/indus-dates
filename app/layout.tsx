@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SiteLoader from "@/components/loading";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -20,6 +21,14 @@ export const metadata: Metadata = {
   },
   description:
     "Indus Dates, a brand of JAK Gateway (Pvt.) Ltd., exports premium Pakistani Aseel dates from Khairpur alongside Saudi, Irani, dried Chuhara, and industrial date paste, diced, powder & syrup worldwide.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/fav.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "INDUS DATES | Premium By Nature — Global B2B Date Exporter",
     description:
@@ -68,6 +77,7 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema),
           }}
         />
+        <SiteLoader />
         <Navbar />
         <main className="flex-grow w-full relative z-10 flex flex-col items-center justify-start">
           <div className="w-full mx-auto flex flex-col items-stretch justify-start">
