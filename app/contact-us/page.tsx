@@ -24,7 +24,6 @@ import {
   Container,
   CreditCard,
   User,
-  AtSign,
   Award,
   CheckCircle2,
   Coins,
@@ -33,6 +32,7 @@ import {
   Printer,
   Briefcase,
   ChevronDown,
+  Hash,
 } from "lucide-react";
 
 const HERO_TRUST_BAR = [
@@ -184,7 +184,6 @@ export default function ContactUsPage() {
   const [captchaInput, setCaptchaInput] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "submitted">("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const [showExtraFields, setShowExtraFields] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -227,13 +226,18 @@ export default function ContactUsPage() {
     setErrorMsg("");
   };
 
+  const inputClass =
+    "w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
+  const selectClass =
+    "w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
+
   return (
     <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
       {/* 1. Hero Banner – Contact US + 2 Home-Style Buttons + Unified Trust Bar */}
       <section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
-        <div className="block lg:hidden w-full">
-          <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
+        <div className="block w-full lg:hidden">
+          <div className="relative h-[215px] w-full overflow-hidden bg-[#072E11] sm:h-[250px]">
             <Image
               src="/hero1.jpeg"
               alt="Indus Dates container export and fresh Pakistani dates"
@@ -246,29 +250,29 @@ export default function ContactUsPage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent z-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent"
             />
           </div>
 
           <div className="relative z-20 mx-auto w-full max-w-xl px-4 pt-2 text-center">
             <div className="inline-flex items-center justify-center gap-2">
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
-              <span className="text-[10px] font-extrabold tracking-[0.14em] text-[#111814] uppercase">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#111814]">
                 CONTACT US
               </span>
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+            <h1 className="mt-1.5 font-serif text-[26px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[31px]">
               <span className="block text-[#114E1D]">Your Next Shipment</span>
               <span className="block text-[#8F3D19]">Starts Here</span>
             </h1>
 
-            <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
+            <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs sm:text-[11px]">
               Ready to Make Indus Dates Your Next Trusted Supplier?
             </div>
 
-            <p className="mt-2 text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1C2620]">
+            <p className="mt-2 text-[12.5px] leading-[1.48] text-[#1C2620] sm:text-[13px]">
               From premium Pakistani Aseel Dates to full-container export orders,
               let&apos;s discuss your requirements and turn your next sourcing
               opportunity into a successful business partnership.
@@ -293,7 +297,6 @@ export default function ContactUsPage() {
               </a>
             </div>
 
-            {/* Mobile 2x3 Clean Highlights Grid */}
             <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
               {HERO_TRUST_BAR.map((item) => {
                 const Icon = item.icon;
@@ -322,8 +325,8 @@ export default function ContactUsPage() {
         </div>
 
         {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden lg:block overflow-x-hidden">
-          <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
+        <div className="hidden overflow-x-hidden lg:block">
+          <div className="relative min-h-[320px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11] xl:min-h-[340px]">
             <Image
               src="/hero1.jpeg"
               alt="Indus Dates container export and fresh Pakistani dates"
@@ -335,7 +338,6 @@ export default function ContactUsPage() {
               className="object-cover object-[76%_58%]"
             />
 
-            {/* Forest Green Left-to-Right Gradient Shadow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-[5]"
@@ -345,17 +347,16 @@ export default function ContactUsPage() {
               }}
             />
 
-            {/* Foreground Left Content */}
-            <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
+            <div className="relative z-10 mx-auto flex min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12 xl:min-h-[340px]">
               <div className="max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
-                  <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
+                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#F4B41A]">
                     CONTACT US
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <h1 className="font-serif text-[38px] font-bold leading-[1.08] tracking-[-0.025em] xl:text-[42px]">
                   <span className="block text-white">Your Next Shipment</span>
                   <span className="block text-[#F4B41A]">Starts Here</span>
                 </h1>
@@ -370,10 +371,10 @@ export default function ContactUsPage() {
                   opportunity into a successful business partnership.
                 </p>
 
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#quote-form"
-                    className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] border border-[#F4B41A]/40 px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#F4B41A]/40 bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
                   >
                     <span>Request a Quote</span>
                     <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -392,7 +393,6 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          {/* Overlapping 6-Item Desktop Strip (Exact 1–6 Order, Safe Wrapping) */}
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
             <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {HERO_TRUST_BAR.map((item) => {
@@ -423,32 +423,32 @@ export default function ContactUsPage() {
       </section>
 
       {/* 2. GET IN TOUCH */}
-      <section className="w-full border-b border-[#E5DEC9] bg-[#FAF6EE] py-8 sm:py-10">
+      <section className="w-full border-b border-[#E5DEC9] bg-[#FAF6EE] py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center gap-4">
             <span className="h-[1.5px] w-16 bg-[#0E4D1B]/45 sm:w-28" />
-            <h2 className="font-serif text-[28px] font-bold tracking-[-0.02em] text-[#0E4D1B] sm:text-[34px]">
+            <h2 className="font-serif text-[26px] font-bold tracking-[-0.02em] text-[#0E4D1B] sm:text-[32px]">
               Get in Touch
             </h2>
             <span className="h-[1.5px] w-16 bg-[#0E4D1B]/45 sm:w-28" />
           </div>
-          <p className="mt-1.5 text-center text-[13.5px] font-medium text-[#37433B]">
+          <p className="mt-1 text-center text-[13px] font-medium text-[#37433B]">
             We&apos;re here to help with your wholesale and export inquiries.
           </p>
 
-          <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <a
               href="mailto:inquiry@indusdates.com"
-              className="group flex items-center gap-3.5 rounded-2xl border border-[#DCE5DD] bg-white p-4 shadow-[0_6px_18px_rgba(14,77,27,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
+              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#177A2C] to-[#0B4A18] text-white shadow-xs">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
                 <Mail className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] font-extrabold text-[#111814]">
+                <h3 className="text-[13.5px] font-bold text-[#111814]">
                   Email Us
                 </h3>
-                <p className="truncate text-[12.5px] font-semibold text-[#3C4840]">
+                <p className="truncate text-[12px] font-medium text-[#4A554E]">
                   inquiry@indusdates.com
                 </p>
               </div>
@@ -456,16 +456,16 @@ export default function ContactUsPage() {
 
             <a
               href="tel:+923001276620"
-              className="group flex items-center gap-3.5 rounded-2xl border border-[#DCE5DD] bg-white p-4 shadow-[0_6px_18px_rgba(14,77,27,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
+              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#177A2C] to-[#0B4A18] text-white shadow-xs">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
                 <Phone className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] font-extrabold text-[#111814]">
+                <h3 className="text-[13.5px] font-bold text-[#111814]">
                   Call Us
                 </h3>
-                <p className="text-[12.5px] font-semibold text-[#3C4840]">
+                <p className="text-[12px] font-medium text-[#4A554E]">
                   +92 300 1276620
                 </p>
               </div>
@@ -475,53 +475,58 @@ export default function ContactUsPage() {
               href="https://wa.me/923001276620"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-3.5 rounded-2xl border border-[#DCE5DD] bg-white p-4 shadow-[0_6px_18px_rgba(14,77,27,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
+              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#177A2C] to-[#0B4A18] text-white shadow-xs">
-                <MessageCircle className="h-5 w-5" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1DA851] text-white">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-5 w-5 fill-current"
+                >
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.44-4.43 9.86-9.87 9.86Zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                </svg>
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] font-extrabold text-[#111814]">
+                <h3 className="text-[13.5px] font-bold text-[#111814]">
                   WhatsApp
                 </h3>
-                <p className="text-[12.5px] font-semibold text-[#3C4840]">
+                <p className="text-[12px] font-medium text-[#4A554E]">
                   +92 300 1276620
                 </p>
               </div>
             </a>
 
-            <div className="flex items-center gap-3.5 rounded-2xl border border-[#DCE5DD] bg-white p-4 shadow-[0_6px_18px_rgba(14,77,27,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#177A2C] to-[#0B4A18] text-white shadow-xs">
+            <div className="flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
                 <Handshake className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] font-extrabold text-[#111814]">
+                <h3 className="text-[13.5px] font-bold text-[#111814]">
                   Business Inquiries
                 </h3>
-                <p className="text-[11.5px] font-medium leading-snug text-[#3C4840]">
+                <p className="text-[11.5px] font-medium leading-snug text-[#4A554E]">
                   We welcome importers, wholesalers and distributors worldwide.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Secondary Direct Lines Strip */}
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5DEC9] bg-white px-4 py-2.5 text-[12px] font-semibold text-[#243028]">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5DEC9] bg-white px-4 py-2 text-[12px] font-medium text-[#243028]">
             <div className="flex flex-wrap items-center gap-4">
               <span>
-                🇵🇰 PK:{" "}
+                PK:{" "}
                 <a
                   href="tel:+923001276620"
-                  className="font-bold text-[#0E4D1B] hover:underline"
+                  className="font-semibold text-[#0E4D1B] hover:underline"
                 >
                   +92 300 1276620
                 </a>
               </span>
               <span>
-                🇺🇸 USA:{" "}
+                USA:{" "}
                 <a
                   href="tel:+15126786123"
-                  className="font-bold text-[#0E4D1B] hover:underline"
+                  className="font-semibold text-[#0E4D1B] hover:underline"
                 >
                   +1 512 678 6123
                 </a>
@@ -577,14 +582,16 @@ export default function ContactUsPage() {
                   <h2 className="font-serif text-[26px] font-bold leading-tight text-[#111814] sm:text-[30px]">
                     Request a Quote
                   </h2>
-                  <p className="mt-0.5 text-[13px] font-medium text-[#47534B]">
-                    Share your requirements and our export team will get back to
-                    you with a competitive quotation.
+                  <p className="mt-0.5 text-[12.5px] font-medium text-[#47534B]">
+                    Submit your inquiry, and our export team will get back to you
+                    with a competitive, tailored quotation based on your product
+                    specifications and business requirements.
                   </p>
                 </div>
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {/* 1. Full Name | Company Name */}
                 <div>
                   <label
                     htmlFor="rfq-fullName"
@@ -603,8 +610,8 @@ export default function ContactUsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, fullName: e.target.value })
                     }
-                    placeholder="Enter your name"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    placeholder="Enter full name"
+                    className={inputClass}
                   />
                 </div>
 
@@ -627,8 +634,136 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, companyName: e.target.value })
                     }
                     placeholder="Enter company name"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    className={inputClass}
                   />
+                </div>
+
+                {/* 2. Business Type | Business Address */}
+                <div>
+                  <label
+                    htmlFor="rfq-businessType"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <Briefcase className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>Business Type</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="rfq-businessType"
+                      value={formData.businessType}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          businessType: e.target.value,
+                        })
+                      }
+                      className={selectClass}
+                    >
+                      <option value="">Select business type</option>
+                      {BUSINESS_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="rfq-businessAddress"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>Business Address</span>
+                  </label>
+                  <input
+                    id="rfq-businessAddress"
+                    type="text"
+                    value={formData.businessAddress}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        businessAddress: e.target.value,
+                      })
+                    }
+                    placeholder="Enter business address"
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* 3. City | ZIP / Postal Code */}
+                <div>
+                  <label
+                    htmlFor="rfq-city"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <Building2 className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>City</span>
+                  </label>
+                  <input
+                    id="rfq-city"
+                    type="text"
+                    value={formData.city}
+                    onChange={(e) =>
+                      setFormData({ ...formData, city: e.target.value })
+                    }
+                    placeholder="Enter city"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="rfq-zipCode"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <Hash className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>ZIP / Postal Code</span>
+                  </label>
+                  <input
+                    id="rfq-zipCode"
+                    type="text"
+                    value={formData.zipCode}
+                    onChange={(e) =>
+                      setFormData({ ...formData, zipCode: e.target.value })
+                    }
+                    placeholder="Enter ZIP / postal code"
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* 4. Country | Email Address */}
+                <div>
+                  <label
+                    htmlFor="rfq-country"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <Globe className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>
+                      Country <span className="text-[#C82333]">*</span>
+                    </span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="rfq-country"
+                      required
+                      value={formData.country}
+                      onChange={(e) =>
+                        setFormData({ ...formData, country: e.target.value })
+                      }
+                      className={selectClass}
+                    >
+                      <option value="">Select country</option>
+                      {COUNTRIES.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
+                  </div>
                 </div>
 
                 <div>
@@ -649,11 +784,12 @@ export default function ContactUsPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    placeholder="Enter your email"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    placeholder="Enter email address"
+                    className={inputClass}
                   />
                 </div>
 
+                {/* 5. Phone / WhatsApp | Product of Interest */}
                 <div>
                   <label
                     htmlFor="rfq-phone"
@@ -675,40 +811,9 @@ export default function ContactUsPage() {
                         phoneWhatsapp: e.target.value,
                       })
                     }
-                    placeholder="Enter phone number"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    placeholder="Enter phone / WhatsApp"
+                    className={inputClass}
                   />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="rfq-country"
-                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
-                  >
-                    <Globe className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                    <span>
-                      Country <span className="text-[#C82333]">*</span>
-                    </span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="rfq-country"
-                      required
-                      value={formData.country}
-                      onChange={(e) =>
-                        setFormData({ ...formData, country: e.target.value })
-                      }
-                      className="w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
-                    >
-                      <option value="">Select your country</option>
-                      {COUNTRIES.map((country) => (
-                        <option key={country} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
-                  </div>
                 </div>
 
                 <div>
@@ -718,7 +823,8 @@ export default function ContactUsPage() {
                   >
                     <Package className="h-3.5 w-3.5 text-[#C82333]" />
                     <span>
-                      Product <span className="text-[#C82333]">*</span>
+                      Product of Interest{" "}
+                      <span className="text-[#C82333]">*</span>
                     </span>
                   </label>
                   <div className="relative">
@@ -732,9 +838,9 @@ export default function ContactUsPage() {
                           productOfInterest: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                      className={selectClass}
                     >
-                      <option value="">Select product</option>
+                      <option value="">Select product of interest</option>
                       {PRODUCT_OPTIONS.map((product) => (
                         <option key={product} value={product}>
                           {product}
@@ -745,27 +851,25 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
+                {/* 6. Date Grade | Estimated Quantity */}
                 <div>
                   <label
                     htmlFor="rfq-grade"
                     className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
                   >
                     <Award className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                    <span>
-                      Date Grade <span className="text-[#C82333]">*</span>
-                    </span>
+                    <span>Date Grade</span>
                   </label>
                   <div className="relative">
                     <select
                       id="rfq-grade"
-                      required
                       value={formData.dateGrade}
                       onChange={(e) =>
                         setFormData({ ...formData, dateGrade: e.target.value })
                       }
-                      className="w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                      className={selectClass}
                     >
-                      <option value="">Select grade</option>
+                      <option value="">Select date grade</option>
                       {DATE_GRADES.map((grade) => (
                         <option key={grade} value={grade}>
                           {grade}
@@ -782,15 +886,11 @@ export default function ContactUsPage() {
                     className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
                   >
                     <Container className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                    <span>
-                      Required Quantity{" "}
-                      <span className="text-[#C82333]">*</span>
-                    </span>
+                    <span>Estimated Quantity</span>
                   </label>
                   <div className="relative">
                     <select
                       id="rfq-quantity"
-                      required
                       value={formData.estimatedQuantity}
                       onChange={(e) =>
                         setFormData({
@@ -798,9 +898,9 @@ export default function ContactUsPage() {
                           estimatedQuantity: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                      className={selectClass}
                     >
-                      <option value="">Enter quantity (e.g. 1 × 40ft)</option>
+                      <option value="">Select estimated quantity</option>
                       {ESTIMATED_QUANTITIES.map((qty) => (
                         <option key={qty} value={qty}>
                           {qty}
@@ -811,21 +911,18 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
+                {/* 7. Packing Required | Preferred Port / Destination */}
                 <div>
                   <label
                     htmlFor="rfq-packing"
                     className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
                   >
                     <Package className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                    <span>
-                      Packaging Requirements{" "}
-                      <span className="text-[#C82333]">*</span>
-                    </span>
+                    <span>Packing Required</span>
                   </label>
                   <div className="relative">
                     <select
                       id="rfq-packing"
-                      required
                       value={formData.packingRequired}
                       onChange={(e) =>
                         setFormData({
@@ -833,9 +930,9 @@ export default function ContactUsPage() {
                           packingRequired: e.target.value,
                         })
                       }
-                      className="w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                      className={selectClass}
                     >
-                      <option value="">Select packaging</option>
+                      <option value="">Select packing required</option>
                       {PACKING_OPTIONS.map((pack) => (
                         <option key={pack} value={pack}>
                           {pack}
@@ -852,14 +949,11 @@ export default function ContactUsPage() {
                     className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
                   >
                     <Ship className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                    <span>
-                      Destination Port <span className="text-[#C82333]">*</span>
-                    </span>
+                    <span>Preferred Port / Destination</span>
                   </label>
                   <input
                     id="rfq-port"
                     type="text"
-                    required
                     value={formData.preferredPort}
                     onChange={(e) =>
                       setFormData({
@@ -867,154 +961,97 @@ export default function ContactUsPage() {
                         preferredPort: e.target.value,
                       })
                     }
-                    placeholder="Enter destination port"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    placeholder="Enter port / destination"
+                    className={inputClass}
+                  />
+                </div>
+
+                {/* 8. Preferred Incoterm | Payment Terms */}
+                <div>
+                  <label
+                    htmlFor="rfq-incoterm"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>Preferred Incoterm</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="rfq-incoterm"
+                      value={formData.preferredIncoterm}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          preferredIncoterm: e.target.value,
+                        })
+                      }
+                      className={selectClass}
+                    >
+                      <option value="">Select preferred incoterm</option>
+                      {INCOTERMS.map((term) => (
+                        <option key={term} value={term}>
+                          {term}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="rfq-payment"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <CreditCard className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>Payment Terms</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="rfq-payment"
+                      value={formData.paymentTerms}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          paymentTerms: e.target.value,
+                        })
+                      }
+                      className={selectClass}
+                    >
+                      <option value="">Select payment terms</option>
+                      {PAYMENT_TERMS.map((term) => (
+                        <option key={term} value={term}>
+                          {term}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#0E4D1B]" />
+                  </div>
+                </div>
+
+                {/* 9. Full-width Message / Require More Info */}
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="rfq-message"
+                    className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                    <span>Message / Require More Info</span>
+                  </label>
+                  <textarea
+                    id="rfq-message"
+                    rows={2}
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    placeholder="Tell us more about your product, quantity, packaging or export requirements..."
+                    className="w-full rounded-2xl border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
               </div>
 
-              {/* Optional Extended Trade Fields Toggle */}
-              <div className="mt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowExtraFields((prev) => !prev)}
-                  className="text-[11.5px] font-extrabold text-[#0E4D1B] underline underline-offset-4 hover:text-[#8F3D19] cursor-pointer"
-                >
-                  {showExtraFields
-                    ? "Hide Business Address, Incoterms & Payment Terms"
-                    : "+ Add Business Address, Incoterms & Payment Terms"}
-                </button>
-
-                {showExtraFields && (
-                  <div className="mt-3 grid grid-cols-1 gap-3 rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] p-3.5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="rfq-businessType"
-                        className="mb-1 flex items-center gap-1.5 text-[11.5px] font-bold text-[#1B241E]"
-                      >
-                        <Briefcase className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                        <span>Business Type</span>
-                      </label>
-                      <select
-                        id="rfq-businessType"
-                        value={formData.businessType}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            businessType: e.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border border-[#CBD5CD] bg-white px-3 py-1.5 text-[12px]"
-                      >
-                        <option value="">Select business type</option>
-                        {BUSINESS_TYPES.map((type) => (
-                          <option key={type} value={type}>
-                            {type}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="rfq-incoterm"
-                        className="mb-1 flex items-center gap-1.5 text-[11.5px] font-bold text-[#1B241E]"
-                      >
-                        <FileText className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                        <span>Preferred Incoterm</span>
-                      </label>
-                      <select
-                        id="rfq-incoterm"
-                        value={formData.preferredIncoterm}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            preferredIncoterm: e.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border border-[#CBD5CD] bg-white px-3 py-1.5 text-[12px]"
-                      >
-                        <option value="">Select incoterm</option>
-                        {INCOTERMS.map((term) => (
-                          <option key={term} value={term}>
-                            {term}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="rfq-payment"
-                        className="mb-1 flex items-center gap-1.5 text-[11.5px] font-bold text-[#1B241E]"
-                      >
-                        <CreditCard className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                        <span>Payment Terms</span>
-                      </label>
-                      <select
-                        id="rfq-payment"
-                        value={formData.paymentTerms}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            paymentTerms: e.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border border-[#CBD5CD] bg-white px-3 py-1.5 text-[12px]"
-                      >
-                        <option value="">Select payment terms</option>
-                        {PAYMENT_TERMS.map((term) => (
-                          <option key={term} value={term}>
-                            {term}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="rfq-city"
-                        className="mb-1 flex items-center gap-1.5 text-[11.5px] font-bold text-[#1B241E]"
-                      >
-                        <AtSign className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                        <span>City &amp; Postal Code</span>
-                      </label>
-                      <input
-                        id="rfq-city"
-                        type="text"
-                        value={`${formData.city}${formData.zipCode ? ` ${formData.zipCode}` : ""}`}
-                        onChange={(e) =>
-                          setFormData({ ...formData, city: e.target.value })
-                        }
-                        placeholder="City / Postal code"
-                        className="w-full rounded-lg border border-[#CBD5CD] bg-white px-3 py-1.5 text-[12px]"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-3.5">
-                <label
-                  htmlFor="rfq-message"
-                  className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-[#1B241E]"
-                >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                  <span>Additional Message (Optional)</span>
-                </label>
-                <textarea
-                  id="rfq-message"
-                  rows={2}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  placeholder="Tell us more about your requirements..."
-                  className="w-full rounded-2xl border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
-                />
-              </div>
-
-              {/* Compact Captcha Row */}
+              {/* 10. Captcha Code | Security verification */}
               <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-1 items-center gap-2">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
@@ -1024,7 +1061,7 @@ export default function ContactUsPage() {
                     required
                     value={captchaInput}
                     onChange={(e) => setCaptchaInput(e.target.value)}
-                    placeholder="Enter 5-digit code"
+                    placeholder="Enter 5-digit captcha code"
                     className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-1.5 text-[12px] outline-none focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
@@ -1036,7 +1073,7 @@ export default function ContactUsPage() {
                     type="button"
                     onClick={handleRefreshCaptcha}
                     aria-label="Refresh captcha code"
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#CBD5CD] bg-white text-[#0E4D1B] hover:bg-[#FAF6EE] cursor-pointer"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#CBD5CD] bg-white text-[#0E4D1B] hover:bg-[#FAF6EE]"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                   </button>
@@ -1053,25 +1090,31 @@ export default function ContactUsPage() {
                 <p className="mt-3 flex items-center gap-2 rounded-xl border border-[#0E4D1B]/25 bg-[#FAF6EE] px-4 py-2 text-[12px] font-bold text-[#0E4D1B]">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>
-                    Thank you! Your inquiry has been received. Our export team
-                    will respond within one business day.
+                    Thank you! Your inquiry has been received. Our team aims to
+                    respond to all business inquiries within one business day.
                   </span>
                 </p>
               )}
 
+              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-medium text-[#525E56]">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#0E4D1B]" />
+                <span>
+                  Your information is kept confidential &amp; secure and will only
+                  be used for business communication.
+                </span>
+              </p>
+
               <button
                 type="submit"
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0B4A18] via-[#136B24] to-[#0B4A18] px-6 py-3 text-[14.5px] font-extrabold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer"
+                className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0B4A18] via-[#136B24] to-[#0B4A18] px-6 py-3 text-[14.5px] font-extrabold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
               >
                 <Send className="h-4 w-4 text-[#F4B41A]" />
                 <span>Submit Inquiry</span>
               </button>
 
-              <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#525E56]">
-                <Lock className="h-3.5 w-3.5 text-[#0E4D1B]" />
-                <span>
-                  Confidential export inquiry · Response within 1 business day.
-                </span>
+              <p className="mt-2 text-center text-[11px] font-semibold text-[#37433B]">
+                Our team aims to respond to all business inquiries within one
+                business day.
               </p>
             </form>
           </div>
@@ -1082,28 +1125,26 @@ export default function ContactUsPage() {
       <section className="w-full border-t border-[#E5DEC9] bg-[#FAF6EE] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 rounded-3xl border border-[#D8E2D9] bg-white p-5 shadow-[0_10px_24px_rgba(14,77,27,0.08)] lg:grid-cols-12 lg:items-center lg:p-6">
-            {/* Left Address */}
-            <div className="space-y-2 lg:col-span-4">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-[#F4B41A]">
+            <div className="space-y-2.5 lg:col-span-4">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-[#F4B41A]">
                   <MapPin className="h-5 w-5" />
                 </span>
-                <div>
-                  <h2 className="font-serif text-2xl font-bold leading-tight text-[#111814]">
+                <div className="space-y-0.5">
+                  <h2 className="font-serif text-[22px] font-bold leading-snug text-[#111814] sm:text-[24px]">
                     Our Head Office
                   </h2>
-                  <p className="text-[12.5px] font-extrabold text-[#0E4D1B]">
+                  <p className="font-sans text-[16px] font-bold leading-snug text-[#0E4D1B] sm:text-[17px]">
                     JAK Gateway (Pvt.) Ltd.
                   </p>
                 </div>
               </div>
-              <p className="border-l-[3px] border-[#D9A136] pl-3 text-[12.5px] font-semibold leading-relaxed text-[#2C372F]">
+              <p className="border-l-[3px] border-[#D9A136] pl-3 text-[12.5px] font-medium leading-relaxed text-[#2C372F]">
                 Flat 15, 2nd Floor, Ilaco House, State Life Building No.5,
                 Abdullah Haroon Road, Saddar, Karachi – 74400, Sindh, Pakistan.
               </p>
             </div>
 
-            {/* Middle Map */}
             <div className="overflow-hidden rounded-2xl border border-[#E5DEC9] lg:col-span-5">
               <iframe
                 title="JAK Gateway (Pvt.) Ltd. — Saddar, Karachi Google Map"
@@ -1114,7 +1155,6 @@ export default function ContactUsPage() {
               />
             </div>
 
-            {/* Right Metadata + CTA */}
             <div className="flex flex-col justify-between gap-3 lg:col-span-3">
               <div className="space-y-2 rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] p-3.5 text-[12px]">
                 <div className="flex items-center gap-2 font-bold text-[#141C17]">
@@ -1148,12 +1188,11 @@ export default function ContactUsPage() {
       {/* 5. Final CTA (Business Partnership) */}
       <section
         id="partnership-cta"
-        className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
+        className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
-            {/* Desktop Container Ship Image Shifted Right */}
-            <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
+            <div className="pointer-events-none hidden h-full w-[58%] select-none lg:absolute lg:top-0 lg:right-0 lg:block lg:w-[60%] xl:w-[62%]">
               <Image
                 src="/cta-banner.jpg"
                 alt="Container vessel at port for bulk export partnership"
@@ -1165,7 +1204,6 @@ export default function ContactUsPage() {
               />
             </div>
 
-            {/* Mobile Subtle Background Image */}
             <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
               <Image
                 src="/cta-mobile.jpg"
@@ -1178,7 +1216,6 @@ export default function ContactUsPage() {
               />
             </div>
 
-            {/* Left-to-Right Forest Green Gradient Overlay */}
             <div
               aria-hidden="true"
               style={{
@@ -1188,17 +1225,14 @@ export default function ContactUsPage() {
               className="pointer-events-none absolute inset-0 z-0"
             />
 
-            {/* Subtle Gloss Sweep Across Banner on Hover */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
             />
 
-            {/* Banner Content */}
             <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
-              <div className="w-full lg:w-fit max-w-full space-y-4">
+              <div className="w-full max-w-full space-y-4 lg:w-fit">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
-                  {/* Left: Eyebrow + Headline + Subtitle */}
                   <div className="max-w-[420px] text-left">
                     <div className="flex items-center gap-2">
                       <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
@@ -1222,10 +1256,8 @@ export default function ContactUsPage() {
                     </p>
                   </div>
 
-                  {/* Vertical Divider Right Next to Heading */}
                   <div className="hidden h-24 w-[1px] shrink-0 bg-white/25 lg:block" />
 
-                  {/* Action Buttons Directly Beside Heading */}
                   <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
                     <a
                       href="#quote-form"
@@ -1251,7 +1283,6 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                {/* Bottom 4-Item Tight Trust Strip */}
                 <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
                   <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                     {[
