@@ -26,21 +26,13 @@ import {
   Truck,
 } from "lucide-react";
 
-function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
+function useScrollReveal(threshold = 0.12) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const node = ref.current;
+    if (!node) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -51,25 +43,47 @@ function ScrollReveal({
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(entry.target);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px -40px 0px" }
     );
 
-    observer.observe(el);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
+function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  direction = "up",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: "up" | "left";
+}) {
+  const { ref, visible } = useScrollReveal();
+  const hiddenClass =
+    direction === "left" ? "about-hidden-left" : "about-hidden";
+  const visibleClass =
+    direction === "left" ? "about-visible-left" : "about-visible";
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        } ${className}`}
+      style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      className={`${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
     </div>
@@ -86,30 +100,53 @@ function AnimatedCounter({
   duration?: number;
 }) {
   const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    let startTime: number | null = null;
-    let frameId: number;
+    const el = ref.current;
+    if (!el) return;
 
-    const tick = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(eased * target));
+    const startAnim = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
 
-      if (progress < 1) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        setCount(target);
-      }
+      let startTime: number | null = null;
+      let frameId: number;
+
+      const tick = (timestamp: number) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.floor(eased * target));
+
+        if (progress < 1) {
+          frameId = requestAnimationFrame(tick);
+        } else {
+          setCount(target);
+        }
+      };
+
+      frameId = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frameId);
     };
 
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startAnim();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [target, duration]);
 
   return (
-    <span className="tabular-nums">
+    <span ref={ref} className="tabular-nums">
       {count}
       {suffix}
     </span>
@@ -220,7 +257,7 @@ function CountryFlag({ iso2, name }: { iso2: string; name: string }) {
 
   if (failed) {
     return (
-      <span className="inline-flex h-5 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#E5DEC9] bg-[#0E4D1B] text-[10px] font-black uppercase text-[#F4B41A]">
+      <span className="inline-flex h-5 w-8 shrink-0 items-center justify-center rounded-[3px] border border-[#EAE4D7] bg-[#0E4D1B] text-[10px] font-black uppercase text-[#F4B41A]">
         {iso2}
       </span>
     );
@@ -235,7 +272,7 @@ function CountryFlag({ iso2, name }: { iso2: string; name: string }) {
       height={20}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-5 w-8 shrink-0 rounded-[3px] border border-[#E5DEC9] object-cover shadow-2xs"
+      className="h-5 w-8 shrink-0 rounded-[3px] border border-[#EAE4D7] object-cover shadow-2xs"
     />
   );
 }
@@ -326,50 +363,33 @@ function IncotermsSlider({ items }: { items: IncotermItem[] }) {
 
   return (
     <div>
-      <style>{`
-        @keyframes incoterms-marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
-
       <div className="flex items-center justify-center gap-3">
-        <span className="h-[2.5px] w-8 sm:w-14 rounded-full bg-[#D9A136]" />
+        <span className="h-[3px] w-10 sm:w-14 rounded-l-full bg-[#0E4D1B]" />
         <Layers className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 text-[#0E4D1B]" />
-        <h2 className="text-base sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-[-0.02em]">
+        <h2 className="font-sans text-[26px] sm:text-[34px] lg:text-[38px] font-extrabold uppercase tracking-[-0.025em]">
           <span className="text-[#0E4D1B]">INCOTERMS </span>
           <span className="text-[#8F3D19]">– 2020</span>
         </h2>
-        <span className="h-[2.5px] w-8 sm:w-14 rounded-full bg-[#D9A136]" />
+        <span className="h-[3px] w-10 sm:w-14 rounded-r-full bg-[#D9A136]" />
       </div>
 
-      {/* Infinite seamless marquee: smooth non-stop scroll, pauses on hover */}
-      <div className="group/marquee relative mt-4 w-full overflow-x-hidden overflow-y-visible py-4">
-        <div
-          className="flex w-max gap-3.5 pr-3.5 will-change-transform group-hover/marquee:[animation-play-state:paused]"
-          style={{
-            animation: "incoterms-marquee 28s linear infinite",
-          }}
-        >
+      <div className="incoterms-marquee-wrap relative mt-4 w-full overflow-hidden py-4">
+        <div className="incoterms-track">
           {loopItems.map((term, idx) => (
             <div
               key={`${term.code}-${idx}`}
-              className="group relative flex w-[155px] sm:w-[175px] lg:w-[188px] shrink-0 flex-col overflow-visible rounded-2xl border border-[#EAE4D7] bg-white p-2.5 text-center shadow-[0_6px_16px_rgba(16,42,23,0.05)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:z-10 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.13)]"
+              className="group relative mr-3.5 flex w-[155px] sm:w-[175px] lg:w-[188px] shrink-0 flex-col overflow-visible rounded-2xl border border-[#EAE4D7] bg-white p-2.5 text-center shadow-[0_6px_16px_rgba(16,42,23,0.05)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:z-10 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.13)]"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 rounded-t-2xl bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
               />
 
-              <div className="relative flex h-28 sm:h-32 w-full items-center justify-center overflow-hidden rounded-xl border border-[#EFECE4] bg-white">
+              <div className="relative flex h-28 sm:h-32 w-full items-center justify-center overflow-hidden rounded-xl border border-[#EAE4D7] bg-white">
                 <img
                   src={encodeURI(term.image)}
                   alt={`${term.code} — ${term.name}`}
-                  loading="lazy"
+                  loading="eager"
                   className="h-full w-full object-contain p-1 transition-transform duration-300 ease-out group-hover:scale-105"
                 />
               </div>
@@ -468,10 +488,10 @@ function ExportMarketsMapAndGrid({
               className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
             />
             <div className="grid items-center gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-3 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#E5DEC9] pb-4 lg:pb-0 lg:pr-5">
+              <div className="lg:col-span-3 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#EAE4D7] pb-4 lg:pb-0 lg:pr-5">
                 <div className="flex items-center gap-2">
                   <span className="h-[2.5px] w-7 rounded-full bg-[#D9A136]" />
-                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#0E4D1B]">
+                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0E4D1B]">
                     WORLDWIDE REACH
                   </span>
                 </div>
@@ -479,7 +499,7 @@ function ExportMarketsMapAndGrid({
                   GLOBAL
                   <span className="block text-[#8F3D19]">EXPORT MAP</span>
                 </h2>
-                <p className="mt-2.5 max-w-[260px] text-[13px] sm:text-[14px] font-medium leading-[1.45] text-[#2B352E]">
+                <p className="mt-2.5 max-w-[260px] text-[13px] sm:text-[14.5px] font-medium leading-[1.45] text-[#2B352E]">
                   Our premium Pakistani dates are exported to{" "}
                   <strong className="font-extrabold text-[#B9121D]">50+ countries</strong>{" "}
                   across North America, Europe, Middle East, Asia, Africa and Oceania.
@@ -498,7 +518,7 @@ function ExportMarketsMapAndGrid({
               </div>
 
               <div className="lg:col-span-9">
-                <div className="relative overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]">
+                <div className="relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE]">
                   <Image
                     src="/export/wordMap.jpeg"
                     alt="World map export destinations from Pakistan"
@@ -629,8 +649,9 @@ function ExportMarketsMapAndGrid({
                               x={route.align === "right" ? route.x - 8 : route.x + 8}
                               y={route.y + 3.5}
                               textAnchor={route.align === "right" ? "end" : "start"}
-                              className={`text-[10.5px] font-black ${isActive ? "fill-[#0E4D1B]" : "fill-[#111814]"
-                                }`}
+                              className={`text-[10.5px] font-black ${
+                                isActive ? "fill-[#0E4D1B]" : "fill-[#111814]"
+                              }`}
                               opacity={activeCountry && !isActive ? 0.42 : 1}
                               style={{
                                 paintOrder: "stroke",
@@ -710,7 +731,7 @@ function ExportMarketsMapAndGrid({
                 </div>
 
                 <div className="lg:col-span-9 p-3 sm:p-4">
-                  <div className="overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white">
+                  <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#EAE4D7]">
                       {[0, 1, 2, 3].map((colIndex) => {
                         const colMarkets = featuredMarkets.filter(
@@ -733,10 +754,11 @@ function ExportMarketsMapAndGrid({
                                       activeCountry === market.name ? null : market.name
                                     )
                                   }
-                                  className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${isHighlighted
+                                  className={`group/item flex cursor-pointer items-center gap-3 px-4 py-2 text-[13px] sm:text-[13.5px] font-extrabold transition-all duration-200 ${
+                                    isHighlighted
                                       ? "bg-[#E9F1E4] text-[#0E4D1B] translate-x-0.5"
                                       : "text-[#111814] hover:bg-[#FAF6EE] hover:translate-x-0.5"
-                                    }`}
+                                  }`}
                                 >
                                   <CountryFlag
                                     iso2={market.iso2}
@@ -923,7 +945,79 @@ export default function ExportMarketsPage() {
   const [activeCountry, setActiveCountry] = useState<string | null>(null);
 
   return (
-    <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans">
+    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
+      <style>{`
+        @keyframes aboutReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes incoterms-marquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
+        }
+        .about-visible {
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .incoterms-track {
+          display: flex;
+          width: max-content;
+          animation: incoterms-marquee 28s linear infinite;
+          will-change: transform;
+        }
+        @media (hover: hover) {
+          .incoterms-marquee-wrap:hover .incoterms-track {
+            animation-play-state: paused;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+          .incoterms-track {
+            animation: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
+
       {/* 01. HERO BANNER + TRUST BAR */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
@@ -953,7 +1047,7 @@ export default function ExportMarketsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Global </span>
               <span className="text-[#8F3D19]">Export Markets</span>
             </h1>
@@ -1029,7 +1123,7 @@ export default function ExportMarketsPage() {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
-              <div className="max-w-[490px] space-y-2">
+              <div className="about-visible max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
@@ -1037,7 +1131,7 @@ export default function ExportMarketsPage() {
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
                   <span className="text-white">Global </span>
                   <span className="text-[#F4B41A]">Export Markets</span>
                 </h1>
@@ -1097,19 +1191,19 @@ export default function ExportMarketsPage() {
           </div>
 
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-            <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+            <div className="grid grid-cols-3 xl:grid-cols-6 divide-y xl:divide-y-0 xl:divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {trustBarItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.label}
-                    className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group/desk flex items-center gap-2.5 px-3 py-1 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <Icon
                       strokeWidth={1.9}
                       className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
                     />
-                    <span className="text-[11px] font-extrabold leading-[1.18] tracking-[-0.01em] text-[#111814] whitespace-pre-line transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                    <span className="text-[11px] font-extrabold leading-[1.18] tracking-[-0.01em] text-[#111814] whitespace-pre-line truncate transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
                       {item.label}
                     </span>
                   </div>
@@ -1132,14 +1226,14 @@ export default function ExportMarketsPage() {
           <ScrollReveal>
             <div className="text-center">
               <div className="inline-flex items-center gap-3">
-                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
-                <h2 className="font-sans text-2xl sm:text-3xl lg:text-[36px] font-extrabold uppercase tracking-[-0.025em]">
+                <span className="h-[3px] w-10 sm:w-14 rounded-l-full bg-[#0E4D1B]" />
+                <h2 className="font-sans text-[26px] sm:text-[34px] lg:text-[38px] font-extrabold uppercase tracking-[-0.025em]">
                   <span className="text-[#0E4D1B]">SHIPPING </span>
                   <span className="text-[#8F3D19]">METHODS</span>
                 </h2>
-                <span className="h-[2.5px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
+                <span className="h-[3px] w-10 sm:w-14 rounded-r-full bg-[#D9A136]" />
               </div>
-              <p className="mt-1 text-sm sm:text-base font-extrabold text-[#1F2923]">
+              <p className="mt-1 text-sm sm:text-[14.5px] font-medium text-[#2B352E]">
                 Reliable Global Shipping Solutions
               </p>
             </div>
@@ -1160,11 +1254,11 @@ export default function ExportMarketsPage() {
                       strokeWidth={2.2}
                       className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 text-[#0E4D1B] transition-transform duration-300 group-hover:scale-110"
                     />
-                    <div className="border-l border-[#E5DEC9] pl-3.5 leading-tight">
-                      <p className="text-sm sm:text-[16px] font-extrabold tracking-tight text-[#0E4D1B]">
+                    <div className="border-l border-[#EAE4D7] pl-3.5 leading-tight">
+                      <p className="text-[14.5px] sm:text-[16px] font-extrabold tracking-tight text-[#0E4D1B]">
                         {method.title}
                       </p>
-                      <p className={`mt-0.5 text-xs sm:text-[13.5px] font-extrabold ${method.accent}`}>
+                      <p className={`mt-0.5 text-[11.5px] sm:text-[13px] font-extrabold ${method.accent}`}>
                         {method.subtitle}
                       </p>
                     </div>
@@ -1175,7 +1269,7 @@ export default function ExportMarketsPage() {
           </ScrollReveal>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <ScrollReveal delay={80}>
+            <ScrollReveal delay={70} direction="left">
               <div className="group h-full overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.13)]">
                 <div className="relative flex items-center justify-between bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-5 py-3 text-white">
                   <div className="flex items-center gap-3.5">
@@ -1226,7 +1320,7 @@ export default function ExportMarketsPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={160}>
+            <ScrollReveal delay={140}>
               <div className="group h-full overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(143,61,25,0.14)]">
                 <div className="relative flex items-center justify-between bg-gradient-to-r from-[#4A1C12] via-[#8F3D19] to-[#9A4E1A] px-5 py-3 text-white">
                   <div className="flex items-center gap-3.5">
@@ -1261,7 +1355,7 @@ export default function ExportMarketsPage() {
                     <ul className="relative w-full space-y-3.5 text-[13px] sm:text-[14px] font-extrabold leading-snug text-[#111814]">
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#E5DEC9]"
+                        className="pointer-events-none absolute left-[10px] top-3 bottom-3 w-[1.5px] bg-[#EAE4D7]"
                       />
                       {airFreightPoints.map((point) => (
                         <li key={point} className="relative flex items-start gap-3">
@@ -1308,7 +1402,7 @@ export default function ExportMarketsPage() {
                   {portsOfLoading.map((port) => (
                     <div
                       key={port.name}
-                      className="group relative flex-1 min-h-[168px] overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#072E11]"
+                      className="group relative flex-1 min-h-[168px] overflow-hidden rounded-2xl border border-[#EAE4D7] bg-[#072E11]"
                     >
                       <Image
                         src={port.image}
@@ -1356,10 +1450,10 @@ export default function ExportMarketsPage() {
                     {podRegions.map((group) => (
                       <div
                         key={group.region}
-                        className="flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white shadow-[0_2px_8px_rgba(17,24,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_8px_18px_rgba(14,77,27,0.1)]"
+                        className="flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_2px_8px_rgba(17,24,20,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_8px_18px_rgba(14,77,27,0.1)]"
                       >
                         <div
-                          className={`flex flex-col items-center justify-center bg-gradient-to-b ${group.tone} px-2 py-3 text-center border-b border-[#EAE2D0]`}
+                          className={`flex flex-col items-center justify-center bg-gradient-to-b ${group.tone} px-2 py-3 text-center border-b border-[#EAE4D7]`}
                         >
                           <RegionLandmarkIcon region={group.region} />
                           <h3 className="mt-1.5 text-[11px] sm:text-[12px] font-extrabold uppercase leading-tight tracking-tight text-[#0E4D1B]">
@@ -1413,7 +1507,7 @@ export default function ExportMarketsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5DEC9] bg-[#FAF6EE] px-2 py-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#EAE4D7] bg-[#FAF6EE] px-2 py-4">
                   {paymentTerms.map((term) => {
                     const Icon = term.icon;
                     return (
@@ -1453,7 +1547,7 @@ export default function ExportMarketsPage() {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-0 sm:divide-x sm:divide-[#E5DEC9] bg-[#FAF6EE] px-5 py-5 text-[13px] sm:text-[14.5px] font-extrabold leading-snug text-[#0E4D1B]">
+                <div className="grid sm:grid-cols-2 gap-4 sm:gap-0 sm:divide-x sm:divide-[#EAE4D7] bg-[#FAF6EE] px-5 py-5 text-[13px] sm:text-[14.5px] font-extrabold leading-snug text-[#0E4D1B]">
                   <ul className="space-y-3 sm:pr-5">
                     {exportDocumentsCol1.map((doc) => (
                       <li key={doc} className="flex items-start gap-3">
@@ -1484,7 +1578,7 @@ export default function ExportMarketsPage() {
             <div className="rounded-[20px] border border-[#D9A136]/40 bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-6 py-6 lg:px-9 lg:py-6 text-white shadow-[0_8px_20px_rgba(7,46,17,0.18)] transition-all duration-300 hover:shadow-[0_14px_30px_rgba(7,46,17,0.26)]">
               <div className="grid items-center gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/25 pb-4 lg:pb-0 lg:pr-6">
-                  <h2 className="text-xl sm:text-[22px] font-extrabold leading-[1.18] tracking-tight text-white">
+                  <h2 className="font-sans text-[22px] sm:text-[26px] font-extrabold leading-[1.18] tracking-tight text-white">
                     Why Importers Choose
                     <span className="mt-1 block text-[26px] sm:text-[30px] font-black text-[#F5D227]">
                       Indus Dates?
@@ -1520,42 +1614,11 @@ export default function ExportMarketsPage() {
       {/* 13. FINAL CTA – REQUEST A QUOTE */}
       <section
         id="export-cta"
-        className="w-full overflow-x-hidden bg-[#FBF9F5] pb-12 pt-4 sm:pt-6"
+        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-hidden bg-[#FBF9F5] pb-12 pt-4 sm:pt-6"
       >
-        <style>{`
-          @keyframes exportCtaEnter {
-            0% {
-              opacity: 0;
-              transform: translate3d(0, 16px, 0) scale(0.99);
-            }
-            100% {
-              opacity: 1;
-              transform: translate3d(0, 0, 0) scale(1);
-            }
-          }
-          @keyframes exportCtaHighlightEnter {
-            0% {
-              opacity: 0;
-              transform: translate3d(0, 8px, 0);
-            }
-            100% {
-              opacity: 1;
-              transform: translate3d(0, 0, 0);
-            }
-          }
-          .export-cta-anim {
-            animation: exportCtaEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
-            will-change: transform, opacity;
-          }
-          .export-cta-highlight-anim {
-            animation: exportCtaHighlightEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-          }
-        `}</style>
-
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal delay={80}>
-            <div className="export-cta-anim group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
-              {/* Desktop Container Ship Image Shifted Right */}
+            <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
               <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
                 <Image
                   src="/cta-banner.jpg"
@@ -1567,7 +1630,6 @@ export default function ExportMarketsPage() {
                 />
               </div>
 
-              {/* Mobile Subtle Background Image */}
               <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
                 <Image
                   src="/cta-mobile.jpg"
@@ -1579,7 +1641,6 @@ export default function ExportMarketsPage() {
                 />
               </div>
 
-              {/* Left-to-Right Forest Green Gradient Overlay */}
               <div
                 aria-hidden="true"
                 style={{
@@ -1589,17 +1650,14 @@ export default function ExportMarketsPage() {
                 className="pointer-events-none absolute inset-0 z-0"
               />
 
-              {/* Subtle Gloss Sweep Across Banner on Hover */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
               />
 
-              {/* Banner Content */}
               <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
                 <div className="w-full lg:w-fit max-w-full space-y-4">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
-                    {/* Left: Eyebrow + Headline + Subtitle */}
                     <div className="max-w-[420px] text-left">
                       <div className="flex items-center gap-2">
                         <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
@@ -1620,10 +1678,8 @@ export default function ExportMarketsPage() {
                       </p>
                     </div>
 
-                    {/* Vertical Divider Right Next to Heading */}
                     <div className="hidden h-24 w-[1px] shrink-0 bg-white/25 lg:block" />
 
-                    {/* Action Buttons Directly Beside Heading */}
                     <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
                       <Link
                         href="/contact-us#quote-form"
@@ -1649,7 +1705,6 @@ export default function ExportMarketsPage() {
                     </div>
                   </div>
 
-                  {/* Bottom 4-Item Tight Trust Strip */}
                   <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
                     <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                       {[
@@ -1662,13 +1717,13 @@ export default function ExportMarketsPage() {
                         return (
                           <div
                             key={item.label}
-                            style={{ animationDelay: `${idx * 70}ms` }}
-                            className={`export-cta-highlight-anim group/item flex items-center gap-1.5 text-left ${idx === 0
-                              ? "sm:pr-2.5"
-                              : idx === 3
-                                ? "sm:pl-2.5"
-                                : "sm:px-2.5"
-                              }`}
+                            className={`group/item flex items-center gap-1.5 text-left ${
+                              idx === 0
+                                ? "sm:pr-2.5"
+                                : idx === 3
+                                  ? "sm:pl-2.5"
+                                  : "sm:px-2.5"
+                            }`}
                           >
                             <Icon
                               strokeWidth={2}

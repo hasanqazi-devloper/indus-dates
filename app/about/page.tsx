@@ -53,7 +53,6 @@ interface GlobalOffice {
   cityImage: string;
 }
 
-const LEAF_IMAGE_SRC = "/footer-leaf.png";
 const SPECIALIZATION_HERO_IMAGE = "/about/Our Specialization 2.jpeg";
 
 const ROOTS_TRUST_ITEMS = [
@@ -221,7 +220,7 @@ const CTA_TRUST_BAR = [
   { icon: CalendarCheck, line1: "Long-Term", line2: "Supply" },
 ];
 
-function useScrollReveal(threshold = 0.14) {
+function useScrollReveal(threshold = 0.12) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -239,7 +238,7 @@ function useScrollReveal(threshold = 0.14) {
           }
         }
       },
-      { threshold, rootMargin: "0px 0px -25px 0px" }
+      { threshold, rootMargin: "0px 0px -40px 0px" }
     );
 
     observer.observe(node);
@@ -277,14 +276,17 @@ function GlobalBrandLogo() {
   const [logoSrc, setLogoSrc] = useState("/footer-logo.png");
 
   return (
-    <div className="flex h-52 w-52 sm:h-56 sm:w-56 items-center justify-center rounded-2xl border border-[#EAE2D0] bg-white p-3 shadow-[0_8px_22px_rgba(14,77,27,0.07)]">
-      <img
+    <div className="relative flex h-52 w-52 sm:h-56 sm:w-56 items-center justify-center rounded-2xl border border-[#EAE4D7] bg-white p-3 shadow-[0_8px_22px_rgba(14,77,27,0.07)]">
+      <Image
         src={logoSrc}
         alt="Indus Dates — Premium by Nature"
+        fill
+        sizes="224px"
+        decoding="async"
         onError={() => {
           if (logoSrc !== "/logo.png") setLogoSrc("/logo.png");
         }}
-        className="h-full w-full object-contain"
+        className="object-contain p-3"
       />
     </div>
   );
@@ -305,7 +307,17 @@ export default function AboutPage() {
         @keyframes aboutReveal {
           0% {
             opacity: 0;
-            transform: translate3d(0, 20px, 0) scale(0.985);
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
           }
           100% {
             opacity: 1;
@@ -314,15 +326,33 @@ export default function AboutPage() {
         }
         .about-hidden {
           opacity: 0;
-          transform: translate3d(0, 20px, 0) scale(0.985);
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
         }
         .about-visible {
-          animation: aboutReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
         }
       `}</style>
 
-    {/* 1. Hero */}
+      {/* 1. Hero */}
       <section
         id="about-hero"
         className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
@@ -331,7 +361,7 @@ export default function AboutPage() {
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
-              src="/about/About US Hero Banner.png"
+              src="/about/About US Hero Banner.jpeg"
               alt="About Indus Dates — Premium Pakistani Dates from Khairpur, Sindh"
               fill
               priority
@@ -341,7 +371,7 @@ export default function AboutPage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent z-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent"
             />
           </div>
 
@@ -354,7 +384,7 @@ export default function AboutPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
               <span className="text-[#114E1D]">About </span>
               <span className="text-[#8F3D19]">Indus Dates</span>
             </h1>
@@ -403,7 +433,7 @@ export default function AboutPage() {
                       strokeWidth={1.9}
                       className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
                     />
-                    <div className="leading-tight min-w-0">
+                    <div className="min-w-0 leading-tight">
                       <p className="text-[11.5px] font-extrabold text-[#111814]">
                         {item.line1}
                       </p>
@@ -431,7 +461,6 @@ export default function AboutPage() {
               className="object-cover object-[85%_72%]"
             />
 
-            {/* Forest Green Left-to-Right Gradient Shadow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-[5]"
@@ -442,7 +471,7 @@ export default function AboutPage() {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
-              <div className="max-w-[490px] space-y-2">
+              <div className="about-visible max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
@@ -450,7 +479,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
                   <span className="text-white">About </span>
                   <span className="text-[#F4B41A]">Indus Dates</span>
                 </h1>
@@ -487,7 +516,7 @@ export default function AboutPage() {
           </div>
 
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-            <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+            <div className="grid grid-cols-3 xl:grid-cols-6 divide-y xl:divide-y-0 xl:divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {[
                 { icon: Award, title: "Aseel Dates Specialist", sub: "4 Commercial Grades" },
                 { icon: MapPin, title: "Khairpur Origin", sub: "Sindh, Pakistan" },
@@ -500,17 +529,17 @@ export default function AboutPage() {
                 return (
                   <div
                     key={item.title}
-                    className="group/desk flex items-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group/desk flex items-center gap-2 px-2.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <Icon
                       strokeWidth={1.9}
-                      className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+                      className="h-6 w-6 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
                     />
-                    <div className="leading-tight min-w-0">
-                      <p className="text-[11.5px] font-extrabold tracking-[-0.01em] text-[#111814] whitespace-nowrap transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                    <div className="min-w-0 leading-tight">
+                      <p className="text-[11px] font-extrabold tracking-[-0.01em] text-[#111814] truncate transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] whitespace-nowrap">
+                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] truncate">
                         {item.sub}
                       </p>
                     </div>
@@ -529,7 +558,9 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-9 lg:px-8">
-          <div className="group relative h-[260px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] sm:h-[340px] lg:col-span-6 lg:h-[400px]">
+          <div
+            className={`${roots.visible ? "about-visible-left" : "about-hidden-left"} group relative h-[260px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_10px_28px_rgba(14,77,27,0.08)] sm:h-[340px] lg:col-span-6 lg:h-[400px]`}
+          >
             <Image
               src="/about/Our Roots  Heritage 1.jpeg"
               alt="Date palm orchards in Khairpur, Sindh with fresh Pakistani dates in wooden bowl"
@@ -544,10 +575,10 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${roots.visible ? "about-visible" : "about-hidden"
-              } relative z-10 text-left lg:col-span-6`}
+            style={{ animationDelay: roots.visible ? "90ms" : "0ms" }}
+            className={`${roots.visible ? "about-visible" : "about-hidden"} relative z-10 text-left lg:col-span-6`}
           >
-            <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
+            <h2 className="font-sans text-[26px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[34px] lg:text-[38px]">
               <span className="text-[#0E4D1B]">Our Roots &amp; </span>
               <span className="text-[#8F3D19]">Heritage</span>
             </h2>
@@ -557,7 +588,7 @@ export default function AboutPage() {
               <span className="h-[3px] w-14 rounded-r-full bg-[#D9A136]" />
             </div>
 
-            <p className="mt-4 max-w-[560px] text-[13.5px] font-medium leading-[1.62] text-[#2B352E] sm:text-[15px]">
+            <p className="mt-4 max-w-[560px] text-[13px] font-medium leading-[1.62] text-[#2B352E] sm:text-[14.5px]">
               Our story begins in the heart of Sindh, Pakistan, particularly
               Khairpur - a region renowned for its rich date-growing heritage.
               Generations of cultivation, fertile lands and the expertise of local
@@ -572,16 +603,15 @@ export default function AboutPage() {
                   <div
                     key={item.line1 + item.line2}
                     style={{
-                      animationDelay: roots.visible ? `${100 + idx * 70}ms` : "0ms",
+                      animationDelay: roots.visible ? `${150 + idx * 65}ms` : "0ms",
                     }}
-                    className={`${roots.visible ? "about-visible" : "about-hidden"
-                      } group flex flex-col items-center justify-center rounded-xl border border-[#EAE2D0] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
+                    className={`${roots.visible ? "about-visible" : "about-hidden"} group flex flex-col items-center justify-center rounded-xl border border-[#EAE4D7] bg-white px-3 py-3.5 text-center shadow-[0_4px_12px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.09)]`}
                   >
                     <Icon
                       strokeWidth={1.8}
                       className="h-8 w-8 text-[#0E4D1B] transition-transform duration-200 group-hover:scale-110 group-hover:text-[#8F3D19]"
                     />
-                    <span className="mt-2 text-[12.5px] font-extrabold leading-[1.2] text-[#111814]">
+                    <span className="mt-2 text-[12px] font-extrabold leading-[1.2] text-[#111814]">
                       {item.line1}
                       <br />
                       {item.line2}
@@ -600,20 +630,8 @@ export default function AboutPage() {
         ref={team.ref}
         className="relative overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        {/* <div className="pointer-events-none absolute -bottom-2 left-0 z-0 h-32 w-48 sm:h-40 sm:w-60 opacity-90">
-          <Image
-            src={LEAF_IMAGE_SRC}
-            alt="Decorative palm leaf"
-            fill
-            sizes="240px"
-            decoding="async"
-            className="object-contain object-left-bottom -scale-y-100 rotate-[-12deg] origin-bottom-left"
-          />
-        </div> */}
-
         <div
-          className={`${team.visible ? "about-visible" : "about-hidden"
-            } relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${team.visible ? "about-visible" : "about-hidden"} relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
             <div className="flex flex-col justify-start space-y-2.5 text-left lg:col-span-3 lg:pt-2">
@@ -624,7 +642,7 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <h2 className="font-sans text-[28px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[36px]">
+              <h2 className="font-sans text-[26px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[34px]">
                 <span className="block text-[#0E4D1B]">Meet Our</span>
                 <span className="block text-[#8F3D19]">Core Team</span>
               </h2>
@@ -634,7 +652,7 @@ export default function AboutPage() {
                 <span className="h-[3px] w-11 rounded-r-full bg-[#D9A136]" />
               </div>
 
-              <p className="pt-1 text-[13.5px] font-extrabold leading-snug text-[#0E4D1B]">
+              <p className="pt-1 text-[13px] font-extrabold leading-snug text-[#0E4D1B]">
                 A Team Behind Our Global Growth
               </p>
 
@@ -655,10 +673,9 @@ export default function AboutPage() {
                   <article
                     key={member.name}
                     style={{
-                      animationDelay: team.visible ? `${idx * 75}ms` : "0ms",
+                      animationDelay: team.visible ? `${80 + idx * 75}ms` : "0ms",
                     }}
-                    className={`${team.visible ? "about-visible" : "about-hidden"
-                      } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
+                    className={`${team.visible ? "about-visible" : "about-hidden"} group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_16px_30px_rgba(14,77,27,0.13)]`}
                   >
                     <span
                       aria-hidden="true"
@@ -668,7 +685,7 @@ export default function AboutPage() {
                     <TeamAvatar member={member} />
 
                     <div className="bg-[#0E4D1B] px-3 py-2.5 text-center shadow-xs transition-colors duration-200 group-hover:bg-[#175C23]">
-                      <h3 className="font-sans text-[15.5px] font-extrabold tracking-[0.01em] text-white">
+                      <h3 className="font-sans text-[14.5px] font-extrabold tracking-[0.01em] text-white">
                         {member.name}
                       </h3>
                     </div>
@@ -678,7 +695,7 @@ export default function AboutPage() {
                         {member.role}
                       </span>
 
-                      <div className="my-2.5 h-[1px] w-4/5 bg-[#E5DEC9]" />
+                      <div className="my-2.5 h-[1px] w-4/5 bg-[#EAE4D7]" />
 
                       <div className="flex w-full items-center justify-center gap-2.5 text-left">
                         <ExpertiseIcon
@@ -696,8 +713,11 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-7 rounded-xl border border-[#EAE2D0] bg-[#F4EFE4] px-4 py-3.5 shadow-2xs">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:divide-x sm:divide-[#DDD5C4]">
+          <div
+            style={{ animationDelay: team.visible ? "260ms" : "0ms" }}
+            className={`${team.visible ? "about-visible" : "about-hidden"} mt-7 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] px-4 py-3.5 shadow-2xs`}
+          >
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:divide-x sm:divide-[#EAE4D7]">
               {LEADERSHIP_TRUST_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -717,25 +737,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Our Specialization (Dates + Value-Added Cards Restored) */}
+      {/* 4. Our Specialization */}
       <section
         id="specialization"
         ref={spec.ref}
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        {/* <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
-          <Image
-            src={LEAF_IMAGE_SRC}
-            alt="Decorative palm leaf"
-            fill
-            sizes="176px"
-            decoding="async"
-            className="object-contain object-right-top"
-          />
-        </div> */}
-
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-          <div className="group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[365px]">
+          <div
+            className={`${spec.visible ? "about-visible-left" : "about-hidden-left"} group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[365px]`}
+          >
             <Image
               src={SPECIALIZATION_HERO_IMAGE}
               alt="Premium Pakistani dates in wooden bowl with palm trees"
@@ -750,10 +761,10 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${spec.visible ? "about-visible" : "about-hidden"
-              } relative z-10 text-left lg:col-span-7`}
+            style={{ animationDelay: spec.visible ? "90ms" : "0ms" }}
+            className={`${spec.visible ? "about-visible" : "about-hidden"} relative z-10 text-left lg:col-span-7`}
           >
-            <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
+            <h2 className="font-sans text-[26px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[34px] lg:text-[38px]">
               <span className="text-[#0E4D1B]">Our </span>
               <span className="text-[#8F3D19]">Specialization</span>
             </h2>
@@ -763,7 +774,7 @@ export default function AboutPage() {
               <span className="h-[3px] w-14 rounded-r-full bg-[#D9A136]" />
             </div>
 
-            <p className="mt-2.5 text-[14px] font-extrabold leading-snug text-[#0E4D1B] sm:text-[15.5px]">
+            <p className="mt-2.5 text-[14px] font-extrabold leading-snug text-[#0E4D1B] sm:text-[15px]">
               Premium Dates &amp; Innovative Date Products
             </p>
 
@@ -777,8 +788,7 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-5 flex flex-col gap-3 xl:flex-row xl:items-stretch">
-              {/* Dates Group */}
-              <div className="rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-2.5 xl:w-[39%]">
+              <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-2.5 xl:w-[39%]">
                 <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8F3D19]">
                   Dates Varieties
                 </p>
@@ -788,16 +798,18 @@ export default function AboutPage() {
                       key={item.title}
                       href={item.href}
                       style={{
-                        animationDelay: spec.visible ? `${70 + idx * 50}ms` : "0ms",
+                        animationDelay: spec.visible ? `${140 + idx * 50}ms` : "0ms",
                       }}
-                      className={`${spec.visible ? "about-visible" : "about-hidden"
-                        } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
+                      className={`${spec.visible ? "about-visible" : "about-hidden"} group flex flex-col overflow-hidden rounded-xl border border-[#EAE4D7] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
                       <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.title}
-                          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                          fill
+                          sizes="140px"
+                          decoding="async"
+                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
                       <span className="mt-1.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
@@ -808,8 +820,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Value-Added Products Group */}
-              <div className="rounded-xl border border-[#EAE2D0] bg-[#FAF6EE] p-2.5 xl:flex-1">
+              <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-2.5 xl:flex-1">
                 <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#0E4D1B]">
                   Value-Added Date Products
                 </p>
@@ -819,16 +830,18 @@ export default function AboutPage() {
                       key={item.title}
                       href={item.href}
                       style={{
-                        animationDelay: spec.visible ? `${220 + idx * 50}ms` : "0ms",
+                        animationDelay: spec.visible ? `${260 + idx * 50}ms` : "0ms",
                       }}
-                      className={`${spec.visible ? "about-visible" : "about-hidden"
-                        } group flex flex-col overflow-hidden rounded-xl border border-[#E5DEC9] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
+                      className={`${spec.visible ? "about-visible" : "about-hidden"} group flex flex-col overflow-hidden rounded-xl border border-[#EAE4D7] bg-white p-1.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_20px_rgba(14,77,27,0.1)]`}
                     >
                       <div className="relative h-16 w-full overflow-hidden rounded-lg bg-[#F4F1EA]">
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.title}
-                          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                          fill
+                          sizes="140px"
+                          decoding="async"
+                          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
                       <span className="mt-1.5 text-[10px] font-extrabold leading-[1.15] text-[#0E4D1B] group-hover:text-[#8F3D19]">
@@ -849,19 +862,10 @@ export default function AboutPage() {
         ref={mission.ref}
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
-        <div className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-28 w-44 sm:block opacity-90">
-          <Image
-            src={LEAF_IMAGE_SRC}
-            alt="Decorative palm leaf"
-            fill
-            sizes="176px"
-            decoding="async"
-            className="object-contain object-right-top"
-          />
-        </div>
-
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-          <div className="group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[345px]">
+          <div
+            className={`${mission.visible ? "about-visible-left" : "about-hidden-left"} group relative h-[240px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_10px_24px_rgba(14,77,27,0.08)] sm:h-[300px] lg:col-span-5 lg:h-[345px]`}
+          >
             <Image
               src="/about/Our Mission & Vision.jpeg"
               alt="Sunset over date palm groves with fresh dates in wooden bowl"
@@ -876,10 +880,10 @@ export default function AboutPage() {
           </div>
 
           <div
-            className={`${mission.visible ? "about-visible" : "about-hidden"
-              } relative z-10 text-left lg:col-span-7`}
+            style={{ animationDelay: mission.visible ? "90ms" : "0ms" }}
+            className={`${mission.visible ? "about-visible" : "about-hidden"} relative z-10 text-left lg:col-span-7`}
           >
-            <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px] lg:text-[40px]">
+            <h2 className="font-sans text-[26px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[34px] lg:text-[38px]">
               <span className="text-[#0E4D1B]">Our Mission &amp; </span>
               <span className="text-[#8F3D19]">Vision</span>
             </h2>
@@ -890,20 +894,23 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch">
-              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]">
+              <div
+                style={{ animationDelay: mission.visible ? "160ms" : "0ms" }}
+                className={`${mission.visible ? "about-visible" : "about-hidden"} group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]`}
+              >
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
                     <Target className="h-6 w-6 stroke-[2]" />
                   </div>
-                  <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[15.5px] font-extrabold leading-none text-white shadow-xs">
+                  <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[14.5px] font-extrabold leading-none text-white shadow-xs">
                     Our Mission
                   </div>
                 </div>
-                <p className="mt-3.5 text-[13.5px] font-medium leading-[1.54] text-[#1F2923] sm:text-[14.5px]">
+                <p className="mt-3.5 text-[13px] font-medium leading-[1.54] text-[#1F2923] sm:text-[14px]">
                   To deliver premium-quality Pakistani dates to international
                   markets through consistent quality, responsible business
                   practices and a commitment to supporting Pakistan&apos;s date
@@ -916,20 +923,23 @@ export default function AboutPage() {
                 className="hidden w-[2px] self-stretch rounded-full bg-[#D9A136]/75 sm:block"
               />
 
-              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE2D0] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]">
+              <div
+                style={{ animationDelay: mission.visible ? "240ms" : "0ms" }}
+                className={`${mission.visible ? "about-visible" : "about-hidden"} group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]`}
+              >
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E6DEC8] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] text-[#0E4D1B] transition-colors group-hover:bg-[#0E4D1B] group-hover:text-white">
                     <Eye className="h-6 w-6 stroke-[2]" />
                   </div>
-                  <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[15.5px] font-extrabold leading-none text-white shadow-xs">
+                  <div className="inline-flex rounded-lg bg-[#0E4D1B] px-4 py-2 text-[14.5px] font-extrabold leading-none text-white shadow-xs">
                     Our Vision
                   </div>
                 </div>
-                <p className="mt-3.5 text-[13.5px] font-medium leading-[1.54] text-[#1F2923] sm:text-[14.5px]">
+                <p className="mt-3.5 text-[13px] font-medium leading-[1.54] text-[#1F2923] sm:text-[14px]">
                   To establish Indus Dates as a globally recognized and trusted
                   Pakistani dates brand, known for product excellence,
                   authenticity and lasting international partnerships.
@@ -947,11 +957,10 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b-[8px] border-[#0E4D1B] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div
-          className={`${global.visible ? "about-visible" : "about-hidden"
-            } mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+          className={`${global.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="flex flex-col items-center justify-center lg:col-span-3 lg:border-r lg:border-[#DDD5C4] lg:pr-5">
+            <div className="flex flex-col items-center justify-center lg:col-span-3 lg:border-r lg:border-[#EAE4D7] lg:pr-5">
               <GlobalBrandLogo />
               <span className="mt-2 inline-flex w-52 sm:w-56 items-center justify-center rounded-full border border-[#E5C158] bg-[#4A1C12] px-3.5 py-1.5 text-center text-[10.5px] font-bold tracking-wide text-[#FFD800] shadow-xs">
                 A Brand of JAK Gateway (Pvt) Ltd.
@@ -966,7 +975,7 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <h2 className="font-sans text-[28px] font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-[38px]">
+              <h2 className="font-sans text-[26px] font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-[36px]">
                 <span className="text-[#0E4D1B]">Our Global </span>
                 <span className="text-[#8F3D19]">Presence</span>
               </h2>
@@ -1004,10 +1013,9 @@ export default function AboutPage() {
                 <article
                   key={office.country}
                   style={{
-                    animationDelay: global.visible ? `${idx * 70}ms` : "0ms",
+                    animationDelay: global.visible ? `${100 + idx * 70}ms` : "0ms",
                   }}
-                  className={`${global.visible ? "about-visible" : "about-hidden"
-                    } group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
+                  className={`${global.visible ? "about-visible" : "about-hidden"} group relative flex flex-col overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#D9A136] hover:shadow-[0_14px_28px_rgba(14,77,27,0.12)]`}
                 >
                   <span
                     aria-hidden="true"
@@ -1040,7 +1048,7 @@ export default function AboutPage() {
                         className="h-9 w-[1.5px] shrink-0 bg-[#D9A136]"
                       />
                       <div className="text-left leading-tight">
-                        <h3 className="text-[15px] font-extrabold text-[#0E4D1B]">
+                        <h3 className="text-[14.5px] font-extrabold text-[#0E4D1B]">
                           {office.country}
                         </h3>
                         <p className="mt-0.5 text-[11.5px] font-medium text-[#2B352E]">
@@ -1055,10 +1063,11 @@ export default function AboutPage() {
 
                     <div className="mt-2.5 flex justify-center">
                       <span
-                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${isOperational
-                          ? "bg-[#E9F1E4] text-[#0E4D1B]"
-                          : "bg-[#FAF0CA] text-[#7A3B12]"
-                          }`}
+                        className={`inline-flex w-[88%] items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold ${
+                          isOperational
+                            ? "bg-[#E9F1E4] text-[#0E4D1B]"
+                            : "bg-[#FAF0CA] text-[#7A3B12]"
+                        }`}
                       >
                         {isOperational ? (
                           <CheckCircle2 className="h-4 w-4 shrink-0 fill-[#0E4D1B] text-white" />
@@ -1083,11 +1092,10 @@ export default function AboutPage() {
         className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
       >
         <div
-          className={`${whyUs.visible ? "about-visible" : "about-hidden"
-            } mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
+          className={`${whyUs.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="group relative h-[220px] w-full overflow-hidden rounded-2xl border border-[#E5DEC9] bg-white shadow-[0_8px_22px_rgba(14,77,27,0.08)] sm:h-[260px] lg:col-span-4 lg:h-[295px]">
+            <div className="group relative h-[220px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_8px_22px_rgba(14,77,27,0.08)] sm:h-[260px] lg:col-span-4 lg:h-[295px]">
               <Image
                 src="/about/Why Choose Indus Dates.jpeg"
                 alt="Freshly graded Pakistani dates in wooden bowl"
@@ -1098,8 +1106,11 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="space-y-2.5 text-left lg:col-span-5">
-              <h2 className="font-sans text-[28px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[36px]">
+            <div
+              style={{ animationDelay: whyUs.visible ? "80ms" : "0ms" }}
+              className={`${whyUs.visible ? "about-visible" : "about-hidden"} space-y-2.5 text-left lg:col-span-5`}
+            >
+              <h2 className="font-sans text-[26px] font-extrabold leading-[1.12] tracking-[-0.025em] sm:text-[34px]">
                 <span className="text-[#0E4D1B]">Why Choose </span>
                 <span className="text-[#8F3D19]">Indus Dates?</span>
               </h2>
@@ -1124,7 +1135,7 @@ export default function AboutPage() {
                 Why Choose Us?
               </h3>
 
-              <ul className="space-y-2 text-[13px] font-bold text-[#141C17] sm:text-[14px]">
+              <ul className="space-y-2 text-[13px] font-bold text-[#141C17] sm:text-[13.5px]">
                 {WHY_CHOOSE_ITEMS.map((point) => (
                   <li key={point} className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-5 w-5 shrink-0 fill-[#0E4D1B] text-white" />
@@ -1134,12 +1145,15 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#EAE2D0] bg-white p-5 text-center shadow-[0_6px_18px_rgba(14,77,27,0.06)] lg:col-span-3">
+            <div
+              style={{ animationDelay: whyUs.visible ? "160ms" : "0ms" }}
+              className={`${whyUs.visible ? "about-visible" : "about-hidden"} flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#EAE4D7] bg-white p-5 text-center shadow-[0_6px_18px_rgba(14,77,27,0.06)] lg:col-span-3`}
+            >
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E9F1E4] text-[#0E4D1B]">
                 <Handshake strokeWidth={1.9} className="h-7 w-7" />
               </div>
 
-              <h3 className="font-sans text-[19px] font-extrabold leading-tight text-[#0E4D1B]">
+              <h3 className="font-sans text-[18px] font-extrabold leading-tight text-[#0E4D1B]">
                 Partner With Indus Dates
               </h3>
               <p className="max-w-[270px] text-[12px] font-medium leading-[1.5] text-[#2B352E]">
@@ -1156,8 +1170,11 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-[#EAE2D0] bg-[#F4EFE4] px-4 py-3.5">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[#DDD5C4]">
+          <div
+            style={{ animationDelay: whyUs.visible ? "220ms" : "0ms" }}
+            className={`${whyUs.visible ? "about-visible" : "about-hidden"} mt-6 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] px-4 py-3.5`}
+          >
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[#EAE4D7]">
               {WHY_TRUST_BAR.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -1186,10 +1203,8 @@ export default function AboutPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
-            className={`${cta.visible ? "about-visible" : "about-hidden"
-              } group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl`}
+            className={`${cta.visible ? "about-visible" : "about-hidden"} group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl`}
           >
-            {/* Desktop Container Ship Image Shifted Right */}
             <div className="pointer-events-none hidden h-full w-[58%] select-none lg:block lg:w-[60%] xl:w-[62%] lg:absolute lg:top-0 lg:right-0">
               <Image
                 src="/cta-banner.jpg"
@@ -1201,7 +1216,6 @@ export default function AboutPage() {
               />
             </div>
 
-            {/* Mobile Subtle Background Image */}
             <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
               <Image
                 src="/cta-mobile.jpg"
@@ -1213,7 +1227,6 @@ export default function AboutPage() {
               />
             </div>
 
-            {/* Left-to-Right Forest Green Gradient Overlay */}
             <div
               aria-hidden="true"
               style={{
@@ -1223,17 +1236,14 @@ export default function AboutPage() {
               className="pointer-events-none absolute inset-0 z-0"
             />
 
-            {/* Subtle Gloss Sweep Across Banner on Hover */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
             />
 
-            {/* Banner Content */}
             <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
               <div className="w-full lg:w-fit max-w-full space-y-4">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
-                  {/* Left: Eyebrow + Headline + Subtitle */}
                   <div className="max-w-[420px] text-left">
                     <div className="flex items-center gap-2">
                       <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
@@ -1255,10 +1265,8 @@ export default function AboutPage() {
                     </p>
                   </div>
 
-                  {/* Vertical Divider Right Next to Heading */}
                   <div className="hidden h-24 w-[1px] shrink-0 bg-white/25 lg:block" />
 
-                  {/* Action Buttons Directly Beside Heading */}
                   <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
                     <Link
                       href="/contact-us#quote-form"
@@ -1284,7 +1292,6 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* Bottom Trust Strip */}
                 <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
                   <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                     {CTA_TRUST_BAR.map((item, idx) => {
@@ -1292,12 +1299,13 @@ export default function AboutPage() {
                       return (
                         <div
                           key={item.line1 + item.line2}
-                          className={`group/item flex items-center gap-1.5 text-left ${idx === 0
-                            ? "sm:pr-2.5"
-                            : idx === CTA_TRUST_BAR.length - 1
-                              ? "sm:pl-2.5"
-                              : "sm:px-2.5"
-                            }`}
+                          className={`group/item flex items-center gap-1.5 text-left ${
+                            idx === 0
+                              ? "sm:pr-2.5"
+                              : idx === CTA_TRUST_BAR.length - 1
+                                ? "sm:pl-2.5"
+                                : "sm:px-2.5"
+                          }`}
                         >
                           <Icon
                             strokeWidth={2}

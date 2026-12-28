@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -179,7 +179,40 @@ function generateCaptcha() {
   return String(Math.floor(10000 + Math.random() * 90000));
 }
 
+function useScrollReveal(threshold = 0.12) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
 export default function ContactUsPage() {
+  const touch = useScrollReveal();
+  const quote = useScrollReveal();
+  const office = useScrollReveal();
+  const cta = useScrollReveal();
+
   const [captchaCode, setCaptchaCode] = useState("84732");
   const [captchaInput, setCaptchaInput] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "submitted">("idle");
@@ -227,13 +260,62 @@ export default function ContactUsPage() {
   };
 
   const inputClass =
-    "w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
+    "w-full rounded-full border border-[#EAE4D7] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
   const selectClass =
-    "w-full appearance-none rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
+    "w-full appearance-none rounded-full border border-[#EAE4D7] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
 
   return (
     <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
-      {/* 1. Hero Banner – Contact US + 2 Home-Style Buttons + Unified Trust Bar */}
+      <style jsx>{`
+        @keyframes aboutReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
+        }
+        .about-visible {
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      {/* 1. Hero Banner */}
       <section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block w-full lg:hidden">
@@ -243,7 +325,6 @@ export default function ContactUsPage() {
               alt="Indus Dates container export and fresh Pakistani dates"
               fill
               priority
-              unoptimized
               decoding="async"
               sizes="100vw"
               className="object-cover object-center"
@@ -263,7 +344,7 @@ export default function ContactUsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[31px]">
+            <h1 className="mt-1.5 font-serif text-[27px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[31px]">
               <span className="block text-[#114E1D]">Your Next Shipment</span>
               <span className="block text-[#8F3D19]">Starts Here</span>
             </h1>
@@ -332,7 +413,6 @@ export default function ContactUsPage() {
               alt="Indus Dates container export and fresh Pakistani dates"
               fill
               priority
-              unoptimized
               decoding="async"
               sizes="100vw"
               className="object-cover object-[76%_58%]"
@@ -348,7 +428,7 @@ export default function ContactUsPage() {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12 xl:min-h-[340px]">
-              <div className="max-w-[490px] space-y-2">
+              <div className="about-visible max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#F4B41A]">
@@ -356,7 +436,7 @@ export default function ContactUsPage() {
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] font-bold leading-[1.08] tracking-[-0.025em] xl:text-[42px]">
+                <h1 className="font-serif text-[42px] font-bold leading-[1.08] tracking-[-0.025em] xl:text-[46px]">
                   <span className="block text-white">Your Next Shipment</span>
                   <span className="block text-[#F4B41A]">Starts Here</span>
                 </h1>
@@ -394,23 +474,23 @@ export default function ContactUsPage() {
           </div>
 
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-            <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+            <div className="grid grid-cols-3 xl:grid-cols-6 divide-y xl:divide-y-0 xl:divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {HERO_TRUST_BAR.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="group/desk flex items-center gap-2 px-3 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group/desk flex items-center gap-2 px-2.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <Icon
                       strokeWidth={1.9}
                       className="h-6 w-6 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19] xl:h-7 xl:w-7"
                     />
                     <div className="min-w-0 leading-tight">
-                      <p className="text-[11px] font-extrabold tracking-[-0.01em] text-[#111814] transition-colors duration-200 group-hover/desk:text-[#0E4D1B] xl:text-[11.5px] xl:whitespace-nowrap">
+                      <p className="text-[11px] font-extrabold tracking-[-0.01em] text-[#111814] truncate transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] xl:whitespace-nowrap">
+                      <p className="mt-0.5 text-[9.5px] font-medium text-[#637067] truncate">
                         {item.sub}
                       </p>
                     </div>
@@ -423,32 +503,43 @@ export default function ContactUsPage() {
       </section>
 
       {/* 2. GET IN TOUCH */}
-      <section className="w-full border-b border-[#E5DEC9] bg-[#FAF6EE] py-5 sm:py-6">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        ref={touch.ref}
+        className="w-full border-b border-[#EAE4D7] bg-[#FAF6EE] py-6 sm:py-8"
+      >
+        <div
+          className={`${touch.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+        >
           <div className="flex items-center justify-center gap-4">
-            <span className="h-[1.5px] w-16 bg-[#0E4D1B]/45 sm:w-28" />
-            <h2 className="font-serif text-[26px] font-bold tracking-[-0.02em] text-[#0E4D1B] sm:text-[32px]">
-              Get in Touch
+            <span className="h-[3px] w-14 rounded-l-full bg-[#0E4D1B]" />
+            <h2 className="font-sans text-[26px] font-extrabold tracking-[-0.025em] sm:text-[34px] lg:text-[38px]">
+              <span className="text-[#0E4D1B]">Get in </span>
+              <span className="text-[#8F3D19]">Touch</span>
             </h2>
-            <span className="h-[1.5px] w-16 bg-[#0E4D1B]/45 sm:w-28" />
+            <span className="h-[3px] w-14 rounded-r-full bg-[#D9A136]" />
           </div>
-          <p className="mt-1 text-center text-[13px] font-medium text-[#37433B]">
+          <p className="mt-1.5 text-center text-[13px] font-medium text-[#2B352E] sm:text-[14.5px]">
             We&apos;re here to help with your wholesale and export inquiries.
           </p>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
             <a
               href="mailto:inquiry@indusdates.com"
-              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
+              style={{ animationDelay: touch.visible ? "70ms" : "0ms" }}
+              className={`${touch.visible ? "about-visible" : "about-hidden"} group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.11)]`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-white">
                 <Mail className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[13.5px] font-bold text-[#111814]">
+                <h3 className="text-[14.5px] font-extrabold text-[#111814]">
                   Email Us
                 </h3>
-                <p className="truncate text-[12px] font-medium text-[#4A554E]">
+                <p className="truncate text-[11.5px] font-medium text-[#4A554E]">
                   inquiry@indusdates.com
                 </p>
               </div>
@@ -456,16 +547,21 @@ export default function ContactUsPage() {
 
             <a
               href="tel:+923001276620"
-              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]"
+              style={{ animationDelay: touch.visible ? "140ms" : "0ms" }}
+              className={`${touch.visible ? "about-visible" : "about-hidden"} group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.11)]`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-white">
                 <Phone className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[13.5px] font-bold text-[#111814]">
+                <h3 className="text-[14.5px] font-extrabold text-[#111814]">
                   Call Us
                 </h3>
-                <p className="text-[12px] font-medium text-[#4A554E]">
+                <p className="text-[11.5px] font-medium text-[#4A554E]">
                   +92 300 1276620
                 </p>
               </div>
@@ -475,9 +571,14 @@ export default function ContactUsPage() {
               href="https://wa.me/923001276620"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]"
+              style={{ animationDelay: touch.visible ? "210ms" : "0ms" }}
+              className={`${touch.visible ? "about-visible" : "about-hidden"} group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.11)]`}
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#1DA851] text-white">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1DA851] text-white">
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
@@ -487,21 +588,28 @@ export default function ContactUsPage() {
                 </svg>
               </span>
               <div className="min-w-0">
-                <h3 className="text-[13.5px] font-bold text-[#111814]">
+                <h3 className="text-[14.5px] font-extrabold text-[#111814]">
                   WhatsApp
                 </h3>
-                <p className="text-[12px] font-medium text-[#4A554E]">
+                <p className="text-[11.5px] font-medium text-[#4A554E]">
                   +92 300 1276620
                 </p>
               </div>
             </a>
 
-            <div className="flex items-center gap-3 rounded-xl border border-[#E5DEC9] bg-white p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
+            <div
+              style={{ animationDelay: touch.visible ? "280ms" : "0ms" }}
+              className={`${touch.visible ? "about-visible" : "about-hidden"} group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.11)]`}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-white">
                 <Handshake className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[13.5px] font-bold text-[#111814]">
+                <h3 className="text-[14.5px] font-extrabold text-[#111814]">
                   Business Inquiries
                 </h3>
                 <p className="text-[11.5px] font-medium leading-snug text-[#4A554E]">
@@ -511,7 +619,7 @@ export default function ContactUsPage() {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5DEC9] bg-white px-4 py-2 text-[12px] font-medium text-[#243028]">
+          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EAE4D7] bg-white px-4 py-2.5 text-[12px] font-medium text-[#243028]">
             <div className="flex flex-wrap items-center gap-4">
               <span>
                 PK:{" "}
@@ -544,19 +652,24 @@ export default function ContactUsPage() {
       </section>
 
       {/* 3. REQUEST A QUOTE */}
-      <section id="quote-form" className="w-full bg-[#FBF9F5] py-8 sm:py-10">
+      <section
+        id="quote-form"
+        ref={quote.ref}
+        className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-12"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
             {/* Left Framed Photo Card */}
-            <div className="lg:col-span-5">
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-3xl border border-[#D8E2D9] bg-white shadow-[0_12px_28px_rgba(14,77,27,0.1)]">
+            <div
+              className={`${quote.visible ? "about-visible-left" : "about-hidden-left"} lg:col-span-5`}
+            >
+              <div className="group relative h-full min-h-[300px] overflow-hidden rounded-3xl border border-[#EAE4D7] bg-white shadow-[0_12px_28px_rgba(14,77,27,0.1)]">
                 <Image
-                  src="/mobile-hero.jpg"
+                  src="/contact-form.jpeg"
                   alt="Fresh Pakistani Aseel dates in woven basket with palm trees"
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#072E11]/90 via-[#072E11]/55 to-transparent p-5 text-white">
                   <span className="inline-block rounded-full border border-[#F4B41A]/40 bg-[#7A3B12]/90 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#F4B41A]">
@@ -572,17 +685,18 @@ export default function ContactUsPage() {
             {/* Right Form Card */}
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-[#D8E2D9] bg-white p-5 shadow-[0_12px_28px_rgba(14,77,27,0.1)] sm:p-7 lg:col-span-7"
+              style={{ animationDelay: quote.visible ? "90ms" : "0ms" }}
+              className={`${quote.visible ? "about-visible" : "about-hidden"} rounded-3xl border border-[#EAE4D7] bg-white p-5 shadow-[0_12px_28px_rgba(14,77,27,0.1)] sm:p-7 lg:col-span-7`}
             >
               <div className="flex items-start gap-3.5 border-b border-[#EAE4D7] pb-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#177A2C] to-[#0B4A18] text-white shadow-xs">
                   <FileText className="h-6 w-6" />
                 </span>
                 <div>
-                  <h2 className="font-serif text-[26px] font-bold leading-tight text-[#111814] sm:text-[30px]">
-                    Request a Quote
+                  <h2 className="font-sans text-[26px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B] sm:text-[32px]">
+                    Request a <span className="text-[#8F3D19]">Quote</span>
                   </h2>
-                  <p className="mt-0.5 text-[12.5px] font-medium text-[#47534B]">
+                  <p className="mt-0.5 text-[12.5px] font-medium text-[#2B352E]">
                     Submit your inquiry, and our export team will get back to you
                     with a competitive, tailored quotation based on your product
                     specifications and business requirements.
@@ -591,7 +705,6 @@ export default function ContactUsPage() {
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {/* 1. Full Name | Company Name */}
                 <div>
                   <label
                     htmlFor="rfq-fullName"
@@ -638,7 +751,6 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* 2. Business Type | Business Address */}
                 <div>
                   <label
                     htmlFor="rfq-businessType"
@@ -693,7 +805,6 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* 3. City | ZIP / Postal Code */}
                 <div>
                   <label
                     htmlFor="rfq-city"
@@ -734,7 +845,6 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* 4. Country | Email Address */}
                 <div>
                   <label
                     htmlFor="rfq-country"
@@ -789,7 +899,6 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* 5. Phone / WhatsApp | Product of Interest */}
                 <div>
                   <label
                     htmlFor="rfq-phone"
@@ -851,7 +960,6 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                {/* 6. Date Grade | Estimated Quantity */}
                 <div>
                   <label
                     htmlFor="rfq-grade"
@@ -911,7 +1019,6 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                {/* 7. Packing Required | Preferred Port / Destination */}
                 <div>
                   <label
                     htmlFor="rfq-packing"
@@ -966,7 +1073,6 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* 8. Preferred Incoterm | Payment Terms */}
                 <div>
                   <label
                     htmlFor="rfq-incoterm"
@@ -1029,7 +1135,6 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                {/* 9. Full-width Message / Require More Info */}
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="rfq-message"
@@ -1046,12 +1151,11 @@ export default function ContactUsPage() {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     placeholder="Tell us more about your product, quantity, packaging or export requirements..."
-                    className="w-full rounded-2xl border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
+                    className="w-full rounded-2xl border border-[#EAE4D7] bg-[#FAFBF9] px-4 py-2 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
               </div>
 
-              {/* 10. Captcha Code | Security verification */}
               <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-1 items-center gap-2">
                   <ShieldCheck className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
@@ -1062,18 +1166,18 @@ export default function ContactUsPage() {
                     value={captchaInput}
                     onChange={(e) => setCaptchaInput(e.target.value)}
                     placeholder="Enter 5-digit captcha code"
-                    className="w-full rounded-full border border-[#CBD5CD] bg-[#FAFBF9] px-4 py-1.5 text-[12px] outline-none focus:border-[#0E4D1B] focus:bg-white"
+                    className="w-full rounded-full border border-[#EAE4D7] bg-[#FAFBF9] px-4 py-1.5 text-[12px] outline-none focus:border-[#0E4D1B] focus:bg-white"
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="select-none rounded-lg border border-[#D8E2D9] bg-[#FAF6EE] px-3.5 py-1 font-mono text-[15px] font-black tracking-[0.22em] text-[#0E4D1B]">
+                  <div className="select-none rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] px-3.5 py-1 font-mono text-[15px] font-black tracking-[0.22em] text-[#0E4D1B]">
                     {captchaCode}
                   </div>
                   <button
                     type="button"
                     onClick={handleRefreshCaptcha}
                     aria-label="Refresh captcha code"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#CBD5CD] bg-white text-[#0E4D1B] hover:bg-[#FAF6EE]"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#EAE4D7] bg-white text-[#0E4D1B] hover:bg-[#FAF6EE]"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                   </button>
@@ -1122,20 +1226,25 @@ export default function ContactUsPage() {
       </section>
 
       {/* 4. OUR HEAD OFFICE */}
-      <section className="w-full border-t border-[#E5DEC9] bg-[#FAF6EE] py-8 sm:py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-4 rounded-3xl border border-[#D8E2D9] bg-white p-5 shadow-[0_10px_24px_rgba(14,77,27,0.08)] lg:grid-cols-12 lg:items-center lg:p-6">
+      <section
+        ref={office.ref}
+        className="w-full border-b-[8px] border-[#0E4D1B] bg-[#FAF6EE] py-9 sm:py-12"
+      >
+        <div
+          className={`${office.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
+        >
+          <div className="grid grid-cols-1 gap-4 rounded-3xl border border-[#EAE4D7] bg-white p-5 shadow-[0_10px_24px_rgba(14,77,27,0.08)] lg:grid-cols-12 lg:items-center lg:p-6">
             <div className="space-y-2.5 lg:col-span-4">
               <div className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0E4D1B] text-[#F4B41A]">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <div className="space-y-0.5">
-                  <h2 className="font-serif text-[22px] font-bold leading-snug text-[#111814] sm:text-[24px]">
-                    Our Head Office
+                  <h2 className="font-sans text-[24px] font-extrabold leading-snug tracking-[-0.02em] text-[#0E4D1B] sm:text-[28px]">
+                    Our Head <span className="text-[#8F3D19]">Office</span>
                   </h2>
-                  <p className="font-sans text-[16px] font-bold leading-snug text-[#0E4D1B] sm:text-[17px]">
-                    JAK Gateway (Pvt.) Ltd.
+                  <p className="font-sans text-[15px] font-bold leading-snug text-[#111814] sm:text-[16px]">
+                    JAK Gateway (Pvt) Ltd.
                   </p>
                 </div>
               </div>
@@ -1145,7 +1254,7 @@ export default function ContactUsPage() {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-[#E5DEC9] lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] lg:col-span-5">
               <iframe
                 title="JAK Gateway (Pvt.) Ltd. — Saddar, Karachi Google Map"
                 src="https://www.google.com/maps?q=Abdullah+Haroon+Road,+Saddar,+Karachi,+Pakistan&output=embed"
@@ -1188,16 +1297,18 @@ export default function ContactUsPage() {
       {/* 5. Final CTA (Business Partnership) */}
       <section
         id="partnership-cta"
+        ref={cta.ref}
         className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
+          <div
+            className={`${cta.visible ? "about-visible" : "about-hidden"} group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl`}
+          >
             <div className="pointer-events-none hidden h-full w-[58%] select-none lg:absolute lg:top-0 lg:right-0 lg:block lg:w-[60%] xl:w-[62%]">
               <Image
                 src="/cta-banner.jpg"
                 alt="Container vessel at port for bulk export partnership"
                 fill
-                unoptimized
                 sizes="(max-width: 1279px) 60vw, 62vw"
                 decoding="async"
                 className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
@@ -1209,7 +1320,6 @@ export default function ContactUsPage() {
                 src="/cta-mobile.jpg"
                 alt="Container vessel at port for bulk export partnership"
                 fill
-                unoptimized
                 sizes="100vw"
                 decoding="async"
                 className="object-cover object-center"

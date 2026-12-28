@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   Building2,
   Calendar,
   Cookie,
-  ArrowRight,
   Database,
   ExternalLink,
   FileText,
@@ -24,21 +24,13 @@ import {
   Users,
 } from "lucide-react";
 
-function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
+function useScrollReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const node = ref.current;
+    if (!node) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -49,26 +41,47 @@ function ScrollReveal({
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(entry.target);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold, rootMargin: "0px 0px -30px 0px" }
     );
 
-    observer.observe(el);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
+function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  direction = "up",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: "up" | "left";
+}) {
+  const { ref, visible } = useScrollReveal();
+  const hiddenClass =
+    direction === "left" ? "about-hidden-left" : "about-hidden";
+  const visibleClass =
+    direction === "left" ? "about-visible-left" : "about-visible";
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transform transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-      } ${className}`}
+      style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      className={`${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
     </div>
@@ -201,23 +214,28 @@ function PolicyCard({ section }: { section: PolicySection }) {
   const Icon = section.icon;
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-2xl border border-[#E5DEC9] bg-white p-4 shadow-[0_4px_14px_rgba(14,77,27,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D9A136] hover:shadow-[0_10px_22px_rgba(14,77,27,0.09)]">
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+      />
+
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4E2D6] bg-[#F3F8F3] text-[#0E4D1B] transition-colors duration-200 group-hover:bg-[#0E4D1B] group-hover:text-[#F4B41A]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] text-[#0E4D1B] transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0E4D1B] group-hover:text-[#F4B41A]">
           <Icon className="h-4.5 w-4.5" strokeWidth={2} />
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="rounded-md bg-[#FAF6EE] px-1.5 py-0.5 text-[10.5px] font-extrabold text-[#8F3D19]">
+            <span className="rounded-md bg-[#FAF6EE] border border-[#EAE4D7] px-1.5 py-0.5 text-[10.5px] font-extrabold text-[#8F3D19]">
               {section.number}
             </span>
-            <h2 className="text-[14.5px] font-extrabold leading-snug text-[#0E4D1B]">
+            <h2 className="font-sans text-[14.5px] font-extrabold leading-snug text-[#0E4D1B]">
               {section.title}
             </h2>
           </div>
 
-          <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#2A362D]">
+          <p className="mt-1.5 text-[12.5px] leading-[1.58] text-[#2B352E]">
             {section.body}
           </p>
 
@@ -226,7 +244,7 @@ function PolicyCard({ section }: { section: PolicySection }) {
               href={section.externalLink.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0E4D1B] underline decoration-[#D9A136] underline-offset-4 hover:text-[#8F3D19]"
+              className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0E4D1B] underline decoration-[#D9A136] underline-offset-4 transition-colors duration-200 hover:text-[#8F3D19]"
             >
               <span>{section.externalLink.label}</span>
               <ExternalLink className="h-3 w-3" />
@@ -240,8 +258,57 @@ function PolicyCard({ section }: { section: PolicySection }) {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans">
-      {/* HERO BANNER (UNCHANGED) */}
+    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
+      <style jsx>{`
+        @keyframes aboutReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
+        }
+        .about-visible {
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      {/* HERO BANNER */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
@@ -270,7 +337,7 @@ export default function PrivacyPolicyPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Privacy </span>
               <span className="text-[#8F3D19]">Policy</span>
             </h1>
@@ -306,7 +373,7 @@ export default function PrivacyPolicyPage() {
                 return (
                   <div
                     key={item.label}
-                    className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+                    className="group/mob flex items-center gap-2.5 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
                   >
                     <Icon
                       strokeWidth={1.9}
@@ -345,7 +412,7 @@ export default function PrivacyPolicyPage() {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
-              <div className="max-w-[490px] space-y-2">
+              <div className="about-visible max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
@@ -353,7 +420,7 @@ export default function PrivacyPolicyPage() {
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
                   <span className="text-white">Privacy </span>
                   <span className="text-[#F4B41A]">Policy</span>
                 </h1>
@@ -388,7 +455,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-            <div className="grid grid-cols-5 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+            <div className="grid grid-cols-5 divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {heroHighlights.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -412,26 +479,31 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* POLICY HEADER & EQUAL 2-COLUMN CARDS */}
-      <section className="w-full bg-[#FBF9F5] py-8 sm:py-10">
+      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="mb-6 grid gap-4 rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-xs lg:grid-cols-12 lg:items-center">
+          <ScrollReveal direction="left">
+            <div className="group relative mb-6 grid gap-4 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)] lg:grid-cols-12 lg:items-center">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-[2.5px] w-7 rounded-full bg-[#D9A136]" />
-                  <h2 className="font-serif text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0E4D1B]">
+                  <span className="h-[3px] w-7 rounded-full bg-[#D9A136]" />
+                  <h2 className="font-sans text-[22px] sm:text-[26px] font-extrabold tracking-tight text-[#0E4D1B]">
                     Indus Dates{" "}
                     <span className="text-[#8F3D19]">– Privacy Policy</span>
                   </h2>
                 </div>
-                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#E5DEC9] bg-[#FAF6EE] px-3.5 py-1 text-[11.5px] font-bold text-[#2D2A24]">
+                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#EAE4D7] bg-[#FAF6EE] px-3.5 py-1 text-[11.5px] font-bold text-[#2B352E]">
                   <Calendar className="h-3.5 w-3.5 text-[#0E4D1B]" />
                   <span>Last Updated: December 20, 2026</span>
                 </div>
               </div>
 
               <div className="border-l-[3px] border-[#0E4D1B] pl-4 lg:col-span-7">
-                <p className="text-[13px] leading-[1.6] text-[#222E25]">
+                <p className="text-[13px] leading-[1.6] text-[#2B352E]">
                   <strong className="font-extrabold text-[#0E4D1B]">
                     Indus Dates
                   </strong>{" "}
@@ -514,7 +586,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* BOTTOM LEGAL BAR */}
-      <footer className="w-full border-t border-[#E5DEC9] bg-white">
+      <footer className="w-full border-t-[8px] border-[#0E4D1B] bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-4 py-3.5 text-xs font-semibold text-[#232D26] sm:flex-row sm:px-6 lg:px-8">
           <span className="text-sm font-black tracking-tight text-[#0E4D1B]">
             Indus Dates<sup className="text-[9px]">®</sup>

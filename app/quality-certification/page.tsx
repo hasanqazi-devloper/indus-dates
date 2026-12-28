@@ -7,18 +7,17 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
-  Coins,
+  ClipboardCheck,
   Container,
+  FileCheck2,
   FileText,
   Globe,
-  ClipboardCheck,
   Handshake,
   Layers,
   Leaf,
   MapPin,
   Package,
   Search,
-  FileCheck2,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -42,7 +41,7 @@ const trustBarItems = [
   { icon: Search, label: "Careful Quality\nInspection" },
   { icon: Leaf, label: "Hygienic\nHandling" },
   { icon: Package, label: "Food Safety\nStandards" },
- { icon: Award, label: "Quality\nAssurance" },
+  { icon: Award, label: "Quality\nAssurance" },
 ];
 
 const commitmentItems = [
@@ -208,42 +207,64 @@ const certificates: CertificateDoc[] = [
   },
 ];
 
-function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
+function useScrollReveal(threshold = 0.12) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const node = ref.current;
+    if (!node) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold, rootMargin: "0px 0px -40px 0px" }
     );
 
-    observer.observe(el);
+    observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
+function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  direction = "up",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: "up" | "left";
+}) {
+  const { ref, visible } = useScrollReveal();
+  const hiddenClass =
+    direction === "left" ? "about-hidden-left" : "about-hidden";
+  const visibleClass =
+    direction === "left" ? "about-visible-left" : "about-visible";
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-        } ${className}`}
+      style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      className={`${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
     </div>
@@ -270,9 +291,15 @@ function PictureCard({
 }) {
   return (
     <div
-      className={`group overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-2 shadow-[0_6px_18px_rgba(16,42,23,0.06)] ${cardAnim}`}
+      className={`group relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-2 shadow-[0_6px_18px_rgba(16,42,23,0.06)] ${cardAnim}`}
     >
-      <div className={`relative w-full overflow-hidden rounded-xl bg-[#FAF6EE] ${frameClass}`}>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+      />
+      <div
+        className={`relative w-full overflow-hidden rounded-xl bg-[#FAF6EE] ${frameClass}`}
+      >
         <Image
           src={src}
           alt={alt}
@@ -289,7 +316,7 @@ function PictureCard({
         )}
       </div>
       {caption && (
-        <p className="mt-2 px-1 pb-0.5 text-center text-[11px] font-bold text-[#2B372F]">
+        <p className="mt-2 px-1 pb-0.5 text-center text-[11px] font-bold text-[#2B352E]">
           {caption}
         </p>
       )}
@@ -301,9 +328,58 @@ export default function QualityAndCertificationsPage() {
   const [selectedCert, setSelectedCert] = useState<CertificateDoc | null>(null);
 
   return (
-    <main className="min-h-screen bg-[#FBF9F5] text-[#141D17] font-sans overflow-x-clip">
-      {/* 01. HERO BANNER + HOME-STYLE TRUST BAR (SAME AS ORIGINAL) */}
-      <section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
+    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
+      <style jsx>{`
+        @keyframes aboutReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
+        }
+        .about-visible {
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      {/* 01. HERO BANNER + HOME-STYLE TRUST BAR */}
+      <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
         {/* ================= MOBILE LAYOUT (< lg) ================= */}
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
@@ -332,7 +408,7 @@ export default function QualityAndCertificationsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[26px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Quality &amp; </span>
               <span className="text-[#8F3D19]">Standards</span>
             </h1>
@@ -370,7 +446,7 @@ export default function QualityAndCertificationsPage() {
                 return (
                   <div
                     key={item.label}
-                    className="group/mob flex items-center gap-2.5 rounded-lg border border-[#F1ECE2] bg-[#FCFBF8] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+                    className="group/mob flex items-center gap-2.5 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
                   >
                     <Icon
                       strokeWidth={1.9}
@@ -410,7 +486,7 @@ export default function QualityAndCertificationsPage() {
             />
 
             <div className="relative z-10 mx-auto flex min-h-[320px] xl:min-h-[340px] max-w-7xl items-center px-14 pt-6 pb-12">
-              <ScrollReveal className="max-w-[490px] space-y-2">
+              <div className="about-visible max-w-[490px] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="h-[2px] w-5 bg-[#E6A03C]" />
                   <span className="text-[10.5px] font-extrabold tracking-[0.14em] text-[#F4B41A] uppercase">
@@ -418,7 +494,7 @@ export default function QualityAndCertificationsPage() {
                   </span>
                 </div>
 
-                <h1 className="font-serif text-[38px] xl:text-[42px] font-bold tracking-[-0.025em] leading-[1.08]">
+                <h1 className="font-serif text-[42px] xl:text-[46px] font-bold tracking-[-0.025em] leading-[1.08]">
                   <span className="text-white">Quality &amp; </span>
                   <span className="text-[#F4B41A]">Standards</span>
                 </h1>
@@ -449,12 +525,12 @@ export default function QualityAndCertificationsPage() {
                     <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
                 </div>
-              </ScrollReveal>
+              </div>
             </div>
           </div>
 
           <div className="relative z-20 mx-auto -mt-7 max-w-7xl px-8">
-            <div className="grid grid-cols-6 divide-x divide-[#ECE7DC] rounded-xl border border-[#E6DFD1] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+            <div className="grid grid-cols-6 divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
               {trustBarItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -475,15 +551,15 @@ export default function QualityAndCertificationsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* 02. OUR QUALITY COMMITMENT */}
       <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
-        <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ScrollReveal direction="left" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3">
-                <span className="h-[2.5px] w-9 rounded-full bg-[#D9A136]" />
+                <span className="h-[3px] w-9 rounded-full bg-[#D9A136]" />
                 <h2 className="font-sans text-[28px] sm:text-[34px] lg:text-[36px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                   Our Quality <span className="text-[#8F3D19]">Commitment</span>
                 </h2>
@@ -497,7 +573,7 @@ export default function QualityAndCertificationsPage() {
               </div>
 
               <div className="mt-4 border-l-[3px] border-[#0E4D1B] pl-4">
-                <p className="max-w-2xl text-[14px] sm:text-[15px] leading-[1.58] text-[#141D17]">
+                <p className="max-w-2xl text-[14px] sm:text-[15px] leading-[1.58] text-[#2B352E]">
                   At Indus Dates, we focus on careful product selection, consistent
                   grading, proper handling and buyer-specific quality requirements to
                   deliver premium Pakistani dates for international markets.
@@ -555,7 +631,7 @@ export default function QualityAndCertificationsPage() {
 
             <div className="lg:col-span-6 space-y-3.5">
               <div className="flex items-center gap-3">
-                <span className="h-[2.5px] w-9 rounded-full bg-[#D9A136]" />
+                <span className="h-[3px] w-9 rounded-full bg-[#D9A136]" />
                 <h2 className="font-sans text-[26px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                   Dates Sourcing &amp;{" "}
                   <span className="text-[#8F3D19]">Origin</span>
@@ -577,7 +653,7 @@ export default function QualityAndCertificationsPage() {
                   Khairpur, Sindh, known for producing premium Pakistani Aseel
                   Dates.
                 </p>
-                <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#4A554D]">
+                <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                   We focus on selecting suitable dates based on variety, maturity,
                   appearance, texture and intended market requirements.
                 </p>
@@ -645,7 +721,7 @@ export default function QualityAndCertificationsPage() {
               <div className="flex flex-col xl:flex-row xl:items-center gap-4">
                 <div className="xl:w-[40%] space-y-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                    <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                     <h2 className="font-sans text-[22px] sm:text-[26px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                       Harvesting &amp;{" "}
                       <span className="text-[#8F3D19]">Post-Harvest Handling</span>
@@ -660,7 +736,7 @@ export default function QualityAndCertificationsPage() {
                   </div>
 
                   <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                    <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
+                    <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                       Careful harvesting and appropriate post-harvest handling play an
                       important role in preserving the natural quality, taste and
                       appearance of dates.
@@ -718,7 +794,7 @@ export default function QualityAndCertificationsPage() {
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                    <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                     <h2 className="font-sans text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                       Quality Control &amp;{" "}
                       <span className="text-[#8F3D19]">Inspection</span>
@@ -734,7 +810,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="max-w-md border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                     Our quality control approach focuses on product selection, grading,
                     cleaning, inspection and final packaging checks to support
                     consistent product quality.
@@ -759,7 +835,7 @@ export default function QualityAndCertificationsPage() {
                           {stage.title}
                         </h3>
                       </div>
-                      <p className="mt-2 text-[11px] leading-[1.35] text-[#2F3B32]">
+                      <p className="mt-2 text-[11px] leading-[1.35] text-[#2B352E]">
                         {stage.desc}
                       </p>
                     </div>
@@ -782,8 +858,8 @@ export default function QualityAndCertificationsPage() {
             <div className="flex flex-1 flex-col justify-between space-y-4">
               <div className="space-y-3.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
-                  <h2 className="font-serif text-[24px] sm:text-[30px] font-bold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
+                  <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
+                  <h2 className="font-sans text-[24px] sm:text-[30px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                     Date Grades &amp;{" "}
                     <span className="text-[#8F3D19]">Classification</span>
                   </h2>
@@ -799,7 +875,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.5] text-[#1A241D]">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.5] text-[#2B352E]">
                     Indus Dates offers different Aseel Dates grades to accommodate
                     varying product requirements, moisture levels, sizing, and
                     international market preferences.
@@ -809,11 +885,11 @@ export default function QualityAndCertificationsPage() {
 
               <div className="flex flex-1 flex-col justify-end pt-1">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="h-[1.5px] flex-1 bg-[#E5DEC9]" />
+                  <span className="h-[1.5px] flex-1 bg-[#EAE4D7]" />
                   <span className="inline-block rounded-full bg-[#0E4D1B] px-4 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white">
                     Available Date Grades
                   </span>
-                  <span className="h-[1.5px] flex-1 bg-[#E5DEC9]" />
+                  <span className="h-[1.5px] flex-1 bg-[#EAE4D7]" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
@@ -822,7 +898,7 @@ export default function QualityAndCertificationsPage() {
                       key={grade.badge}
                       className={`group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-2 shadow-[0_4px_12px_rgba(10,41,18,0.04)] ${cardAnim}`}
                     >
-                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FBF9F5]">
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FAF6EE]">
                         <Image
                           src={grade.image}
                           alt={`Aseel Dates - ${grade.name}`}
@@ -837,7 +913,7 @@ export default function QualityAndCertificationsPage() {
                         <h3 className="text-[13px] font-extrabold text-[#0E4D1B]">
                           {grade.name}
                         </h3>
-                        <p className="mt-1 min-h-[32px] text-[11px] leading-tight text-[#4A554E]">
+                        <p className="mt-1 min-h-[32px] text-[11px] leading-tight text-[#2B352E]">
                           {grade.desc}
                         </p>
                       </div>
@@ -858,8 +934,8 @@ export default function QualityAndCertificationsPage() {
                   </div>
 
                   <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-1">
-                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
-                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#E5DEC9] bg-white">
+                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
+                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#EAE4D7] bg-white">
                         <Image
                           src="/q&c/pitted.jpeg"
                           alt="Pitted Dates with seeds removed"
@@ -871,13 +947,13 @@ export default function QualityAndCertificationsPage() {
                       <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
                         Pitted Dates
                       </span>
-                      <span className="text-[10px] text-[#5C665F]">
+                      <span className="text-[10px] text-[#2B352E]">
                         Seeds Removed
                       </span>
                     </div>
 
-                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
-                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#E5DEC9] bg-white">
+                    <div className="group flex flex-col items-center justify-center rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-2 text-center transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D9A136]">
+                      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-[#EAE4D7] bg-white">
                         <Image
                           src="/q&c/un-pitted.jpeg"
                           alt="Unpitted Dates with natural seeds"
@@ -889,27 +965,27 @@ export default function QualityAndCertificationsPage() {
                       <span className="mt-1.5 text-[12px] font-extrabold text-[#0E4D1B]">
                         Unpitted Dates
                       </span>
-                      <span className="text-[10px] text-[#5C665F]">
+                      <span className="text-[10px] text-[#2B352E]">
                         With Natural Seeds
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#E5DEC9] bg-[#FAF6EE] p-2.5">
+                <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8F3D19]" />
-                  <p className="text-[10.5px] font-semibold leading-[1.35] text-[#2B372F]">
+                  <p className="text-[10.5px] font-semibold leading-[1.35] text-[#2B352E]">
                     Final grading and acceptance criteria are strictly subject to
                     agreed product specifications and buyer requirements.
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#0E4D1B]/15 bg-gradient-to-b from-[#072E11] to-[#0A3D16] p-3.5 text-white shadow-xs">
-                <h4 className="font-serif text-[14px] font-bold text-[#F4B41A]">
+              <div className="rounded-2xl border border-[#D9A136]/40 bg-gradient-to-b from-[#072E11] to-[#0E4D1B] p-3.5 text-white shadow-xs">
+                <h4 className="font-sans text-[14px] font-extrabold text-[#F4B41A]">
                   Need Custom Sizing?
                 </h4>
-                <p className="mt-1 text-[11px] leading-normal text-[#E2EFE4]">
+                <p className="mt-1 text-[11px] leading-normal text-[#E5EFE7]">
                   Contact our export desk for custom sorting, grading, and private
                   label bulk container packing.
                 </p>
@@ -943,7 +1019,7 @@ export default function QualityAndCertificationsPage() {
             <div className="lg:col-span-9 flex flex-col xl:flex-row xl:items-center gap-5">
               <div className="xl:w-[42%] space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                  <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                   <h2 className="font-sans text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                     Food Safety &amp;{" "}
                     <span className="text-[#8F3D19]">Hygiene Standards</span>
@@ -960,7 +1036,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                     Maintaining proper hygiene and product handling practices is
                     essential throughout the dates processing and packaging stages.
                   </p>
@@ -978,13 +1054,14 @@ export default function QualityAndCertificationsPage() {
                     >
                       <Icon
                         strokeWidth={2.2}
-                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
-                          }`}
+                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${
+                          isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
+                        }`}
                       />
                       <h3 className="mt-2 text-[12px] font-extrabold leading-tight text-[#111814]">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-[11px] leading-[1.35] text-[#2F3B32]">
+                      <p className="mt-1 text-[11px] leading-[1.35] text-[#2B352E]">
                         {item.desc}
                       </p>
                     </div>
@@ -1023,7 +1100,7 @@ export default function QualityAndCertificationsPage() {
             <div className="flex flex-col justify-between space-y-4 lg:col-span-9">
               <div className="space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                  <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                   <h2 className="font-sans text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                     Export-Ready Packaging &amp;{" "}
                     <span className="text-[#8F3D19]">Storage</span>
@@ -1038,7 +1115,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="max-w-2xl border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                     We focus on suitable packaging and storage solutions to protect
                     dates during handling, transportation and international shipment.
                   </p>
@@ -1116,7 +1193,7 @@ export default function QualityAndCertificationsPage() {
             <div className="lg:col-span-9 grid xl:grid-cols-12 gap-5 items-center">
               <div className="xl:col-span-5 space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                  <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                   <h2 className="font-sans text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                     OEM &amp; Private Label{" "}
                     <span className="text-[#8F3D19]">Solutions</span>
@@ -1133,7 +1210,7 @@ export default function QualityAndCertificationsPage() {
                 </div>
 
                 <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#1A241D]">
+                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
                     Indus Dates offers OEM and private label solutions for
                     international importers, distributors and wholesale buyers
                     looking to introduce premium Pakistani dates under their own
@@ -1150,7 +1227,7 @@ export default function QualityAndCertificationsPage() {
                     Our Private Label Services
                   </div>
 
-                  <div className="mt-3 grid sm:grid-cols-2 gap-x-5 gap-y-2 sm:divide-x sm:divide-[#E5DEC9]">
+                  <div className="mt-3 grid sm:grid-cols-2 gap-x-5 gap-y-2 sm:divide-x sm:divide-[#EAE4D7]">
                     <ul className="space-y-2 text-xs sm:text-[13px] font-bold text-[#141D17]">
                       {privateLabelServices.slice(0, 3).map((srv) => (
                         <li key={srv} className="flex items-center gap-2">
@@ -1204,7 +1281,7 @@ export default function QualityAndCertificationsPage() {
             <div className="lg:col-span-9">
               <div className="text-center lg:text-left">
                 <div className="inline-flex items-center justify-center lg:justify-start gap-2.5">
-                  <span className="h-[2.5px] w-8 rounded-full bg-[#D9A136]" />
+                  <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
                   <h2 className="font-sans text-[24px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
                     Certifications &amp;{" "}
                     <span className="text-[#8F3D19]">Lab Reports</span>
@@ -1225,7 +1302,7 @@ export default function QualityAndCertificationsPage() {
                     <span className="block text-[#8F3D19]">Lab Documents</span>
                   </h3>
                   <div className="border-l-[3px] border-[#0E4D1B] pl-3">
-                    <p className="text-[12.5px] sm:text-[13px] leading-[1.48] text-[#1A241D]">
+                    <p className="text-[12.5px] sm:text-[13px] leading-[1.48] text-[#2B352E]">
                       Click any certificate to open the full original document.
                       Each card displays the issued certificate or laboratory test
                       report for verification.
@@ -1241,7 +1318,7 @@ export default function QualityAndCertificationsPage() {
                       onClick={() => setSelectedCert(cert)}
                       className={`group flex items-center gap-3 rounded-2xl border border-[#EAE4D7] bg-white p-2.5 text-left shadow-[0_6px_18px_rgba(16,42,23,0.06)] cursor-pointer ${cardAnim}`}
                     >
-                      <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg border border-[#E5DEC9] bg-[#FAF6EE] shadow-2xs">
+                      <div className="relative h-32 w-24 shrink-0 overflow-hidden rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] shadow-2xs">
                         <Image
                           src={cert.previewImage}
                           alt={cert.title}
@@ -1259,7 +1336,7 @@ export default function QualityAndCertificationsPage() {
                         <p className="mt-2 text-[13px] font-extrabold leading-tight text-[#0E4D1B]">
                           {cert.title}
                         </p>
-                        <p className="mt-1 text-[10.5px] leading-snug text-[#39453D]">
+                        <p className="mt-1 text-[10.5px] leading-snug text-[#2B352E]">
                           {cert.subtitle}
                         </p>
                         <CheckCircle2 className="mt-2 h-5 w-5 text-[#0E4D1B] transition-transform duration-300 group-hover:scale-110" />
@@ -1272,7 +1349,7 @@ export default function QualityAndCertificationsPage() {
               <div className="mt-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div className="flex flex-1 items-center gap-3 rounded-full border border-[#EAE4D7] bg-white px-4 py-2.5">
                   <ShieldCheck className="h-6 w-6 shrink-0 text-[#0E4D1B]" />
-                  <span className="h-5 w-[1.5px] bg-[#E5DEC9] shrink-0" />
+                  <span className="h-5 w-[1.5px] bg-[#EAE4D7] shrink-0" />
                   <p className="text-xs sm:text-[13.5px] font-bold text-[#141D17]">
                     Only valid, current and verifiable documents will be displayed.
                   </p>
@@ -1297,7 +1374,7 @@ export default function QualityAndCertificationsPage() {
       {/* 11. FINAL CTA */}
       <section
         id="final-cta"
-        className="w-full overflow-x-hidden bg-[#FBF9F5] py-8 lg:py-10 font-sans"
+        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-hidden bg-[#FBF9F5] py-8 lg:py-10 font-sans"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
@@ -1405,12 +1482,13 @@ export default function QualityAndCertificationsPage() {
                         return (
                           <div
                             key={item.label}
-                            className={`group/item flex items-center gap-1.5 text-left ${idx === 0
-                              ? "sm:pr-2.5"
-                              : idx === 4
-                                ? "sm:pl-2.5"
-                                : "sm:px-2.5"
-                              }`}
+                            className={`group/item flex items-center gap-1.5 text-left ${
+                              idx === 0
+                                ? "sm:pr-2.5"
+                                : idx === 3
+                                  ? "sm:pl-2.5"
+                                  : "sm:px-2.5"
+                            }`}
                           >
                             <Icon
                               strokeWidth={2}
@@ -1452,19 +1530,19 @@ export default function QualityAndCertificationsPage() {
                 <h3 className="font-sans text-xl font-extrabold text-[#0E4D1B]">
                   {selectedCert.title}
                 </h3>
-                <p className="text-xs text-[#4A584E]">{selectedCert.issuer}</p>
+                <p className="text-xs text-[#2B352E]">{selectedCert.issuer}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label="Close document preview"
-                className="rounded-full border border-[#E5DEC9] p-2 text-[#111814] hover:bg-[#FAF6EE] cursor-pointer"
+                className="rounded-full border border-[#EAE4D7] p-2 text-[#111814] hover:bg-[#FAF6EE] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="relative mt-4 h-72 w-full overflow-hidden rounded-xl border border-[#E5DEC9] bg-[#FAF6EE]">
+            <div className="relative mt-4 h-72 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
               <Image
                 src={selectedCert.previewImage}
                 alt={selectedCert.title}
@@ -1490,7 +1568,7 @@ export default function QualityAndCertificationsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="rounded-xl border border-[#E5DEC9] px-4 py-2 text-sm font-bold text-[#111814] hover:bg-[#FAF6EE] cursor-pointer"
+                className="rounded-xl border border-[#EAE4D7] px-4 py-2 text-sm font-bold text-[#111814] hover:bg-[#FAF6EE] cursor-pointer"
               >
                 Close
               </button>
