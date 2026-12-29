@@ -844,7 +844,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/about-us"
+            href="/about"
             onClick={resetMenus}
             className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
               isActive("/about-us")
