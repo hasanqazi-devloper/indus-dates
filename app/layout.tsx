@@ -69,7 +69,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${plusJakarta.variable} scroll-smooth`}>
+    <html lang="en" className={plusJakarta.variable}>
       <head>
         <link rel="preload" as="image" href="/hero1.jpeg" />
       </head>

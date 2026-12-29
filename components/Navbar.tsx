@@ -174,6 +174,7 @@ export default function Navbar() {
   const headerRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isFirstMount = useRef(true);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileDatesOpen, setMobileDatesOpen] = useState(true);
@@ -236,6 +237,39 @@ export default function Navbar() {
     setMobileMenuOpen(false);
     setSearchOpen(false);
   };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+
+    if (window.location.hash) return;
+
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+
+    const scrollToTop = () => {
+      window.scrollTo(0, 0);
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    scrollToTop();
+    const raf = requestAnimationFrame(scrollToTop);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      html.style.scrollBehavior = prevBehavior;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     return () => {
