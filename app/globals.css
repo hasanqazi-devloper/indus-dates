@@ -1,22 +1,5 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth !important;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #fbf9f5;
-  overflow-x: hidden;
-  background-color: #FBF9F5;
-  color: #1A241E;
-  font-family: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 @theme inline {
   --font-sans: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
   --font-serif: var(--font-sans), "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
@@ -34,6 +17,23 @@ body {
   --color-cream-border: #E5DEC9;
 }
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #FBF9F5;
+    color: #1A241E;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -47,6 +47,57 @@ body {
 
 .animate-fadeIn {
   animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes aboutReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes aboutRevealLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.about-hidden {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.99);
+}
+
+.about-hidden-left {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0) scale(0.99);
+}
+
+.about-visible {
+  animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-visible-left {
+  animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hidden,
+  .about-hidden-left,
+  .about-visible,
+  .about-visible-left {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
 
 .scrollbar-none::-webkit-scrollbar,

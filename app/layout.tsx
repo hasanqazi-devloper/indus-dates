@@ -15,12 +15,11 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.indusdates.com"),
   title: {
-    default:
-      "INDUS DATES | Premium Pakistani Aseel Dates & Export Ingredients",
-    template: "%s | INDUS DATES — JAK Gateway (Pvt.) Ltd.",
+    default: "INDUS DATES | Pakistani Aseel Dates Exporter",
+    template: "%s | INDUS DATES",
   },
   description:
-    "Indus Dates, a brand of JAK Gateway (Pvt.) Ltd., exports premium Pakistani Aseel dates from Khairpur alongside Saudi, Irani, dried Chuhara, and industrial date paste, diced, powder & syrup worldwide.",
+    "Indus Dates (JAK Gateway Pvt. Ltd.) exports Khairpur Aseel, Saudi & Irani dates, Chuhara, and bulk date paste, powder & syrup worldwide.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -30,19 +29,21 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "INDUS DATES | Premium By Nature — Global B2B Date Exporter",
+    title: "INDUS DATES | Pakistani Aseel Dates Exporter",
     description:
-      "Bulk export supply, OEM & private label packaging, and HACCP/ISO/Halal/FDA certified dates from Khairpur & Karachi, Pakistan.",
+      "Bulk export Khairpur Aseel, Saudi & Irani dates, and OEM private label packaging from Pakistan.",
     url: "https://www.indusdates.com",
     siteName: "INDUS DATES",
     locale: "en_US",
     type: "website",
+    images: [{ url: "/hero1.jpeg", alt: "Indus Dates export supply" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "INDUS DATES | Bulk Wholesale & Private Label Dates Export",
+    title: "INDUS DATES | Pakistani Aseel Dates Exporter",
     description:
-      "Farm-direct Khairpur Aseel dates, Saudi & Irani cultivars, Dried Chuhara, and industrial date ingredients for global importers.",
+      "Bulk export Khairpur Aseel, Saudi & Irani dates, and OEM private label packaging from Pakistan.",
+    images: ["/hero1.jpeg"],
   },
 };
 
@@ -56,6 +57,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Indus Dates — A Brand of JAK Gateway (Pvt.) Ltd.",
     url: "https://www.indusdates.com",
+    logo: "https://www.indusdates.com/logo.png",
     email: "enquiry@indusdates.com",
     telephone: "+92-300-1276620",
     address: {
@@ -68,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} scroll-smooth`}>
       <body
-        className={`${plusJakarta.className} font-sans bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#114E1D] selection:text-white`}
+        className="font-sans bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#114E1D] selection:text-white"
         suppressHydrationWarning={true}
       >
         <script
@@ -79,11 +81,9 @@ export default function RootLayout({
         />
         <SiteLoader />
         <Navbar />
-        <main className="flex-grow w-full relative z-10 flex flex-col items-center justify-start">
-          <div className="w-full mx-auto flex flex-col items-stretch justify-start">
-            {children}
-          </div>
-        </main>
+        <div className="flex-grow w-full relative z-10 flex flex-col items-stretch justify-start">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>
