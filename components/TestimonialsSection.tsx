@@ -239,7 +239,7 @@ function BuyerPhoto({ item }: { item: TestimonialItem }) {
       alt={item.name}
       fill
       sizes="96px"
-      loading="eager"
+      loading="lazy"
       decoding="async"
       onError={handleError}
       className="object-cover object-top transition-transform duration-500 ease-out group-hover/card:scale-105"
@@ -252,6 +252,13 @@ export default function TestimonialsSection() {
   const loopItems = [...testimonials, ...testimonials];
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -259,7 +266,7 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
+      className="w-full overflow-x-clip bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
         @keyframes testimonialMarquee {
@@ -293,6 +300,18 @@ export default function TestimonialsSection() {
           animation: testimonialCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1)
             both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .testimonial-marquee-track {
+            animation: none !important;
+            will-change: auto;
+          }
+          .testimonial-card-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 

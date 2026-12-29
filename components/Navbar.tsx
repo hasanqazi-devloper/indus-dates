@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -38,11 +38,16 @@ interface GradeItem {
   ctaLabel: string;
 }
 
+interface NavLeaf {
+  label: string;
+  href: string;
+}
+
 const ASEEL_GRADES: GradeItem[] = [
   {
     key: "select",
     label: "Select",
-    href: "/our-dates/pakistani-dates/aseel-dates/select",
+    href: "/aseel-dates-select",
     title: "Aseel Select",
     pittedImg: "/dates/aseel-pitted.png",
     unpittedImg: "/dates/aseel-unpitted.png",
@@ -51,7 +56,7 @@ const ASEEL_GRADES: GradeItem[] = [
   {
     key: "gaq",
     label: "GAQ",
-    href: "/our-dates/pakistani-dates/aseel-dates/gaq",
+    href: "/aseel-dates-gaq",
     title: "Aseel GAQ",
     pittedImg: "/dates/aseel-pitted.png",
     unpittedImg: "/dates/aseel-unpitted.png",
@@ -60,7 +65,7 @@ const ASEEL_GRADES: GradeItem[] = [
   {
     key: "faq",
     label: "FAQ",
-    href: "/our-dates/pakistani-dates/aseel-dates/faq",
+    href: "/aseel-dates-faq",
     title: "Aseel FAQ",
     pittedImg: "/dates/aseel-pitted.png",
     unpittedImg: "/dates/aseel-unpitted.png",
@@ -69,7 +74,7 @@ const ASEEL_GRADES: GradeItem[] = [
   {
     key: "industrial",
     label: "Industrial",
-    href: "/our-dates/pakistani-dates/aseel-dates/industrial",
+    href: "/aseel-dates-industrial",
     title: "Aseel Industrial",
     pittedImg: "/dates/aseel-pitted.png",
     unpittedImg: "/dates/aseel-unpitted.png",
@@ -77,13 +82,38 @@ const ASEEL_GRADES: GradeItem[] = [
   },
 ];
 
-const datesProductsItems = [
-  { label: "Chopped / Diced Dates", href: "/dates-products#diced-dates" },
-  { label: "Date Paste", href: "/dates-products#date-paste" },
-  { label: "Date Sliced", href: "/dates-products#sliced-dates" },
-  { label: "Date Powder", href: "/dates-products#date-powder" },
-  { label: "Date Syrup", href: "/dates-products#date-syrup" },
-  { label: "Center Cut Date", href: "/dates-products#center-cut-date" },
+const PAKISTANI_OTHER_DATES: NavLeaf[] = [
+  { label: "Fresh Table Dates", href: "/fresh-table-dates" },
+  { label: "Begum Jungi (BJ)", href: "/begum-jungi" },
+  { label: "Turbat Mix (T-Mix)", href: "/turbat-mix" },
+  { label: "Organic Dates", href: "/organic-dates" },
+];
+
+const SAUDI_DATES: NavLeaf[] = [
+  { label: "Ajwa Dates", href: "/ajwa" },
+  { label: "Amber Dates", href: "/amber" },
+  { label: "Sukri Dates", href: "/sukri" },
+  { label: "Medjool Dates", href: "/medjool" },
+];
+
+const IRANI_DATES: NavLeaf[] = [
+  { label: "Mazafati Dates", href: "/mazafati" },
+  { label: "Rabi Dates", href: "/rabi" },
+  { label: "Zahedi Dates", href: "/zahedi" },
+];
+
+const DRIED_DATES: NavLeaf[] = [
+  { label: "Brown Chuhara", href: "/dry-dates-brown-chuhara" },
+  { label: "Yellow Chuhara", href: "/dry-dates-yellow-chuhara" },
+];
+
+const datesProductsItems: NavLeaf[] = [
+  { label: "Chopped / Diced Dates", href: "/chopped-diced-dates" },
+  { label: "Date Paste", href: "/date-paste" },
+  { label: "Sliced Dates", href: "/sliced-dates" },
+  { label: "Date Powder", href: "/date-powder" },
+  { label: "Date Syrup", href: "/date-syrup" },
+  { label: "Center Cut Dates", href: "/center-cut-dates" },
 ];
 
 function SocialIconsBar() {
@@ -141,24 +171,30 @@ function SocialIconsBar() {
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const headerRef = useRef<HTMLElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDatesOpen, setMobileDatesOpen] = useState(true);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileGroupOpen, setMobileGroupOpen] = useState<
+    "pakistani" | "saudi" | "irani" | "dried" | null
+  >("pakistani");
+  const [mobileAseelOpen, setMobileAseelOpen] = useState(false);
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [language, setLanguage] = useState("English");
 
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [hoveredOrigin, setHoveredOrigin] = useState<
-    "pakistani" | "dried" | null
+    "pakistani" | "saudi" | "irani" | "dried" | null
   >(null);
   const [hoveredPakistaniItem, setHoveredPakistaniItem] = useState<
     "aseel" | null
   >(null);
   const [hoveredGrade, setHoveredGrade] = useState<GradeKey | null>(null);
-  const [hoveredDriedItem, setHoveredDriedItem] = useState<
-    "yellow" | "brown" | null
-  >(null);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -188,24 +224,99 @@ export default function Navbar() {
       setHoveredOrigin(null);
       setHoveredPakistaniItem(null);
       setHoveredGrade(null);
-      setHoveredDriedItem(null);
     }, 140);
   };
 
   const resetMenus = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpenDropdown(null);
     setHoveredOrigin(null);
     setHoveredPakistaniItem(null);
     setHoveredGrade(null);
-    setHoveredDriedItem(null);
     setMobileMenuOpen(false);
+    setSearchOpen(false);
   };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (searchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        resetMenus();
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+        setHoveredOrigin(null);
+        setHoveredPakistaniItem(null);
+        setHoveredGrade(null);
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, []);
 
   const activeGradeObj =
     ASEEL_GRADES.find((g) => g.key === hoveredGrade) || ASEEL_GRADES[0];
 
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim().toLowerCase();
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
+
+    if (!q) {
+      router.push("/fresh-table-dates");
+      return;
+    }
+    if (q.includes("select")) return router.push("/aseel-dates-select");
+    if (q.includes("gaq")) return router.push("/aseel-dates-gaq");
+    if (q.includes("faq")) return router.push("/aseel-dates-faq");
+    if (q.includes("industrial")) return router.push("/aseel-dates-industrial");
+    if (q.includes("begum") || q.includes("bj")) return router.push("/begum-jungi");
+    if (q.includes("turbat")) return router.push("/turbat-mix");
+    if (q.includes("organic")) return router.push("/organic-dates");
+    if (q.includes("brown")) return router.push("/dry-dates-brown-chuhara");
+    if (q.includes("yellow") || q.includes("chuhara"))
+      return router.push("/dry-dates-yellow-chuhara");
+    if (q.includes("ajwa")) return router.push("/ajwa");
+    if (q.includes("amber")) return router.push("/amber");
+    if (q.includes("sukri")) return router.push("/sukri");
+    if (q.includes("medjool")) return router.push("/medjool");
+    if (q.includes("mazafati")) return router.push("/mazafati");
+    if (q.includes("rabi")) return router.push("/rabi");
+    if (q.includes("zahedi")) return router.push("/zahedi");
+    if (q.includes("paste")) return router.push("/date-paste");
+    if (q.includes("powder")) return router.push("/date-powder");
+    if (q.includes("syrup")) return router.push("/date-syrup");
+    if (q.includes("chop") || q.includes("dice"))
+      return router.push("/chopped-diced-dates");
+    if (q.includes("slice")) return router.push("/sliced-dates");
+    if (q.includes("center")) return router.push("/center-cut-dates");
+    router.push("/fresh-table-dates");
+  };
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E5DEC9] bg-white shadow-xs">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 w-full overflow-x-clip border-b border-[#E5DEC9] bg-white shadow-xs"
+    >
       {/* Top Bar */}
       <div className="bg-[#0B3D16] border-b border-[#E5C158]/35 text-white text-[10px] sm:text-[11px]">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-3 py-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2 sm:px-6 sm:py-1.5 lg:px-8">
@@ -240,7 +351,9 @@ export default function Navbar() {
               className="inline-flex items-center gap-1 whitespace-nowrap text-white hover:text-[#F4B41A]"
             >
               <Mail className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 text-[#F4B41A]" />
-              <span>inquiry@indusdates.com</span>
+              <span className="truncate max-w-[165px] sm:max-w-none">
+                inquiry@indusdates.com
+              </span>
             </a>
           </div>
 
@@ -274,8 +387,8 @@ export default function Navbar() {
       </div>
 
       {/* Main Nav */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-6 lg:px-8">
+        <Link href="/" onClick={resetMenus} className="flex items-center shrink-0">
           <Image
             src="/logo.png"
             alt="Indus Dates — Premium By Nature"
@@ -283,36 +396,48 @@ export default function Navbar() {
             height={44}
             sizes="160px"
             priority
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-8 sm:h-10 w-auto object-contain"
           />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold whitespace-nowrap">
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold whitespace-nowrap"
+        >
           <Link href="/" className={navLinkClass("/")}>
             <span>Home</span>
             <span className={underlineClass("/")} />
           </Link>
 
-          <Link href="/about" className={navLinkClass("/about")}>
+          <Link href="/about-us" className={navLinkClass("/about-us")}>
             <span>About Us</span>
-            <span className={underlineClass("/about")} />
+            <span className={underlineClass("/about-us")} />
           </Link>
 
-          {/* STEP-BY-STEP CASCADING DROPDOWN: Our Dates */}
+          {/* Our Dates Cascading Dropdown */}
           <div
             className="relative"
             onMouseEnter={openDatesMenu}
             onMouseLeave={closeDatesMenu}
           >
-            <Link href="/our-dates" className={navLinkClass("/our-dates")}>
+            <button
+              type="button"
+              aria-expanded={openDropdown === "dates"}
+              aria-haspopup="true"
+              onClick={() =>
+                setOpenDropdown((prev) => (prev === "dates" ? null : "dates"))
+              }
+              className={navLinkClass("/fresh-table-dates")}
+            >
               <span>Our Dates</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-150 ${
                   openDropdown === "dates" ? "rotate-180 text-[#7A3B12]" : ""
                 }`}
               />
-              <span className={underlineClass("/our-dates")} />
-            </Link>
+              <span className={underlineClass("/fresh-table-dates")} />
+            </button>
 
             {openDropdown === "dates" && (
               <div className="absolute left-0 top-full z-50 w-56 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
@@ -321,13 +446,12 @@ export default function Navbar() {
                   className="relative"
                   onMouseEnter={() => {
                     setHoveredOrigin("pakistani");
-                    setHoveredDriedItem(null);
+                    setHoveredPakistaniItem(null);
                   }}
                 >
-                  <Link
-                    href="/our-dates/pakistani-dates"
-                    onClick={resetMenus}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold ${
+                  <button
+                    type="button"
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold ${
                       hoveredOrigin === "pakistani"
                         ? "bg-[#FBF3EC] text-[#7A3B12]"
                         : "text-[#1A241E] hover:bg-[#FBF9F5]"
@@ -335,19 +459,18 @@ export default function Navbar() {
                   >
                     <span>Pakistani Dates</span>
                     <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
+                  </button>
 
-                  {/* Level 2 -> Pakistani Varieties */}
                   {hoveredOrigin === "pakistani" && (
                     <div className="absolute left-full top-0 ml-1.5 w-56 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
+                      {/* Aseel Dates */}
                       <div
                         className="relative"
                         onMouseEnter={() => setHoveredPakistaniItem("aseel")}
                       >
-                        <Link
-                          href="/our-dates/pakistani-dates/aseel-dates"
-                          onClick={resetMenus}
-                          className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold ${
+                        <button
+                          type="button"
+                          className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold ${
                             hoveredPakistaniItem === "aseel"
                               ? "bg-[#FBF3EC] text-[#7A3B12]"
                               : "text-[#1A241E] hover:bg-[#FBF9F5]"
@@ -355,9 +478,8 @@ export default function Navbar() {
                         >
                           <span>Aseel Dates</span>
                           <ChevronRight className="h-3.5 w-3.5" />
-                        </Link>
+                        </button>
 
-                        {/* Level 3 -> Aseel Grades */}
                         {hoveredPakistaniItem === "aseel" && (
                           <div className="absolute left-full top-0 ml-1.5 w-44 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
                             {ASEEL_GRADES.map((grade) => (
@@ -379,7 +501,6 @@ export default function Navbar() {
                                   <ChevronRight className="h-3.5 w-3.5" />
                                 </Link>
 
-                                {/* Level 4 -> Pitted / Un-pitted Flyout */}
                                 {hoveredGrade === grade.key && (
                                   <div className="absolute left-full top-0 ml-1.5 w-60 rounded-xl border border-[#E5DEC9] bg-white p-2.5 shadow-xl">
                                     <p className="text-xs font-extrabold text-[#141C17]">
@@ -397,6 +518,8 @@ export default function Navbar() {
                                             alt="Pitted"
                                             fill
                                             sizes="100px"
+                                            loading="lazy"
+                                            decoding="async"
                                             className="object-contain"
                                           />
                                         </div>
@@ -415,6 +538,8 @@ export default function Navbar() {
                                             alt="Un-pitted"
                                             fill
                                             sizes="100px"
+                                            loading="lazy"
+                                            decoding="async"
                                             className="object-contain"
                                           />
                                         </div>
@@ -439,59 +564,92 @@ export default function Navbar() {
                         )}
                       </div>
 
-                      <Link
-                        href="/our-dates/pakistani-dates/begum-jungi"
-                        onMouseEnter={() => setHoveredPakistaniItem(null)}
-                        onClick={resetMenus}
-                        className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
-                      >
-                        Begum Jungi (BJ)
-                      </Link>
-                      <Link
-                        href="/our-dates/pakistani-dates/turbat-mix"
-                        onMouseEnter={() => setHoveredPakistaniItem(null)}
-                        onClick={resetMenus}
-                        className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
-                      >
-                        Turbat Mix (T-Mix)
-                      </Link>
-                      <Link
-                        href="/our-dates/pakistani-dates/organic-dates"
-                        onMouseEnter={() => setHoveredPakistaniItem(null)}
-                        onClick={resetMenus}
-                        className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
-                      >
-                        Organic Dates
-                      </Link>
+                      {PAKISTANI_OTHER_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onMouseEnter={() => setHoveredPakistaniItem(null)}
+                          onClick={resetMenus}
+                          className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>
 
-                {/* Level 1 -> Saudi Dates (Direct Page) */}
-                <Link
-                  href="/our-dates/saudi-dates"
+                {/* Level 1 -> Saudi Dates */}
+                <div
+                  className="relative"
                   onMouseEnter={() => {
-                    setHoveredOrigin(null);
+                    setHoveredOrigin("saudi");
                     setHoveredPakistaniItem(null);
                   }}
-                  onClick={resetMenus}
-                  className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
                 >
-                  Saudi Dates
-                </Link>
+                  <button
+                    type="button"
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold ${
+                      hoveredOrigin === "saudi"
+                        ? "bg-[#FBF3EC] text-[#7A3B12]"
+                        : "text-[#1A241E] hover:bg-[#FBF9F5]"
+                    }`}
+                  >
+                    <span>Saudi Dates</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
 
-                {/* Level 1 -> Irani Dates (Direct Page) */}
-                <Link
-                  href="/our-dates/irani-dates"
+                  {hoveredOrigin === "saudi" && (
+                    <div className="absolute left-full top-0 ml-1.5 w-48 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
+                      {SAUDI_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Level 1 -> Irani Dates */}
+                <div
+                  className="relative"
                   onMouseEnter={() => {
-                    setHoveredOrigin(null);
+                    setHoveredOrigin("irani");
                     setHoveredPakistaniItem(null);
                   }}
-                  onClick={resetMenus}
-                  className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
                 >
-                  Irani Dates
-                </Link>
+                  <button
+                    type="button"
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold ${
+                      hoveredOrigin === "irani"
+                        ? "bg-[#FBF3EC] text-[#7A3B12]"
+                        : "text-[#1A241E] hover:bg-[#FBF9F5]"
+                    }`}
+                  >
+                    <span>Irani Dates</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+
+                  {hoveredOrigin === "irani" && (
+                    <div className="absolute left-full top-0 ml-1.5 w-48 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
+                      {IRANI_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 {/* Level 1 -> Dried Dates (Chuhara) */}
                 <div
@@ -501,10 +659,9 @@ export default function Navbar() {
                     setHoveredPakistaniItem(null);
                   }}
                 >
-                  <Link
-                    href="/our-dates/dried-dates"
-                    onClick={resetMenus}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold ${
+                  <button
+                    type="button"
+                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-semibold ${
                       hoveredOrigin === "dried"
                         ? "bg-[#FBF3EC] text-[#7A3B12]"
                         : "text-[#1A241E] hover:bg-[#FBF9F5]"
@@ -512,37 +669,20 @@ export default function Navbar() {
                   >
                     <span>Dried Dates (Chuhara)</span>
                     <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
+                  </button>
 
-                  {/* Level 2 -> Yellow & Brown Chuhara */}
                   {hoveredOrigin === "dried" && (
                     <div className="absolute left-full top-0 ml-1.5 w-48 rounded-xl border border-[#E5DEC9] bg-white p-1.5 shadow-xl">
-                      <Link
-                        href="/our-dates/dried-dates/yellow"
-                        onMouseEnter={() => setHoveredDriedItem("yellow")}
-                        onClick={resetMenus}
-                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold ${
-                          hoveredDriedItem === "yellow"
-                            ? "bg-[#FBF3EC] text-[#7A3B12]"
-                            : "text-[#1A241E] hover:bg-[#FBF9F5]"
-                        }`}
-                      >
-                        <span>Yellow Chuhara</span>
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </Link>
-                      <Link
-                        href="/our-dates/dried-dates/brown"
-                        onMouseEnter={() => setHoveredDriedItem("brown")}
-                        onClick={resetMenus}
-                        className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold ${
-                          hoveredDriedItem === "brown"
-                            ? "bg-[#FBF3EC] text-[#7A3B12]"
-                            : "text-[#1A241E] hover:bg-[#FBF9F5]"
-                        }`}
-                      >
-                        <span>Brown Chuhara</span>
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </Link>
+                      {DRIED_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-lg px-3 py-2 text-xs font-semibold text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>
@@ -556,31 +696,38 @@ export default function Navbar() {
             onMouseEnter={() => setOpenDropdown("products")}
             onMouseLeave={() => setOpenDropdown(null)}
           >
-            <Link
-              href="/dates-products"
-              className={navLinkClass("/dates-products")}
+            <button
+              type="button"
+              aria-expanded={openDropdown === "products"}
+              aria-haspopup="true"
+              onClick={() =>
+                setOpenDropdown((prev) =>
+                  prev === "products" ? null : "products"
+                )
+              }
+              className={navLinkClass("/date-paste")}
             >
               <span>Dates Products</span>
               <ChevronDown className="h-3.5 w-3.5" />
-              <span className={underlineClass("/dates-products")} />
-            </Link>
+              <span className={underlineClass("/date-paste")} />
+            </button>
+
             {openDropdown === "products" && (
               <div className="absolute left-0 top-full z-50 w-64 rounded-xl border border-[#E5DEC9] bg-white p-3 shadow-xl">
                 <div className="mb-2 border-b-2 border-[#7A3B12] pb-1.5">
                   <span className="font-serif text-sm font-bold text-[#0B3D16]">
-                    Date Products
+                    Dates Products
                   </span>
                 </div>
                 <div className="space-y-0.5">
                   {datesProductsItems.map((sub) => (
                     <Link
-                      key={sub.label}
+                      key={sub.href}
                       href={sub.href}
-                      onClick={() => setOpenDropdown(null)}
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#1A241E] transition-colors hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
+                      onClick={resetMenus}
+                      className="block rounded-lg px-2.5 py-2 text-xs font-semibold text-[#1A241E] transition-colors hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
                     >
-                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#7A3B12]" />
-                      <span>{sub.label}</span>
+                      {sub.label}
                     </Link>
                   ))}
                 </div>
@@ -592,7 +739,7 @@ export default function Navbar() {
             href="/quality-certification"
             className={navLinkClass("/quality-certification")}
           >
-            <span>Quality &amp; Certification</span>
+            <span>Quality &amp; Certifications</span>
             <span className={underlineClass("/quality-certification")} />
           </Link>
 
@@ -611,11 +758,12 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setSearchOpen(!searchOpen)}
+            onClick={() => setSearchOpen((prev) => !prev)}
             aria-label="Search Products"
+            aria-expanded={searchOpen}
             className="hidden lg:inline-flex rounded-lg p-2 text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12] cursor-pointer"
           >
             <Search className="h-4 w-4" />
@@ -623,10 +771,10 @@ export default function Navbar() {
 
           <Link
             href="/contact-us#quote-form"
-            className="inline-flex lg:hidden items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#114E1D] to-[#1D7A2E] px-3.5 py-1.5 text-xs font-bold text-white"
+            className="inline-flex lg:hidden items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-[#114E1D] to-[#1D7A2E] px-3 py-1.5 text-[11px] font-bold text-white"
           >
             <span>Get Quote</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
+            <ArrowRight className="h-3 w-3 text-[#F4B41A]" />
           </Link>
 
           <Link
@@ -640,8 +788,9 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Mobile Menu"
+            aria-expanded={mobileMenuOpen}
             className="lg:hidden rounded-md p-1.5 text-[#0A2912] hover:bg-[#FBF9F5] cursor-pointer"
           >
             {mobileMenuOpen ? (
@@ -653,17 +802,15 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* Search Bar */}
       {searchOpen && (
         <div className="border-t border-[#E5DEC9] bg-[#FBF9F5] px-4 py-3">
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSearchOpen(false);
-              router.push("/our-dates");
-            }}
+            onSubmit={handleSearchSubmit}
             className="mx-auto flex max-w-2xl items-center gap-2"
           >
             <input
+              ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -681,30 +828,305 @@ export default function Navbar() {
         </div>
       )}
 
+      {/* Mobile Responsive Accordion Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E5DEC9] bg-white px-4 py-4 space-y-2">
-          {[
-            { label: "Home", href: "/" },
-            { label: "About Us", href: "/about" },
-            { label: "Our Dates", href: "/our-dates" },
-            { label: "Dates Products", href: "/dates-products" },
-            { label: "Quality & Certification", href: "/quality-certification" },
-            { label: "Export Markets", href: "/export-markets" },
-            { label: "Contact Us", href: "/contact-us" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={resetMenus}
-              className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
-                isActive(item.href)
-                  ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
-                  : "text-[#1A241E] hover:bg-[#FBF9F5] hover:text-[#7A3B12]"
-              }`}
+        <div className="lg:hidden max-h-[80vh] overflow-y-auto border-t border-[#E5DEC9] bg-white px-4 py-3.5 space-y-1.5">
+          <Link
+            href="/"
+            onClick={resetMenus}
+            className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/")
+                ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
+                : "text-[#1A241E] hover:bg-[#FBF9F5]"
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/about-us"
+            onClick={resetMenus}
+            className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/about-us")
+                ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
+                : "text-[#1A241E] hover:bg-[#FBF9F5]"
+            }`}
+          >
+            About Us
+          </Link>
+
+          {/* Mobile: Our Dates */}
+          <div className="rounded-lg border border-[#EFEAE0]">
+            <button
+              type="button"
+              aria-expanded={mobileDatesOpen}
+              onClick={() => setMobileDatesOpen((prev) => !prev)}
+              className="flex w-full items-center justify-between px-3 py-2.5 text-sm font-bold text-[#1A241E]"
             >
-              {item.label}
-            </Link>
-          ))}
+              <span>Our Dates</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${
+                  mobileDatesOpen ? "rotate-180 text-[#7A3B12]" : ""
+                }`}
+              />
+            </button>
+
+            {mobileDatesOpen && (
+              <div className="space-y-1 border-t border-[#EFEAE0] bg-[#FCFBF8] px-2.5 py-2">
+                {/* Pakistani Dates */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileGroupOpen === "pakistani"}
+                    onClick={() =>
+                      setMobileGroupOpen((prev) =>
+                        prev === "pakistani" ? null : "pakistani"
+                      )
+                    }
+                    className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-bold text-[#0E4D1B]"
+                  >
+                    <span>Pakistani Dates</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        mobileGroupOpen === "pakistani" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileGroupOpen === "pakistani" && (
+                    <div className="ml-2 space-y-1 border-l border-[#E5DEC9] pl-2.5 py-1">
+                      <button
+                        type="button"
+                        aria-expanded={mobileAseelOpen}
+                        onClick={() => setMobileAseelOpen((prev) => !prev)}
+                        className="flex w-full items-center justify-between rounded-md px-2 py-1 text-xs font-semibold text-[#7A3B12]"
+                      >
+                        <span>Aseel Dates</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 transition-transform ${
+                            mobileAseelOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {mobileAseelOpen && (
+                        <div className="ml-2 space-y-0.5 border-l border-[#E5DEC9] pl-2">
+                          {ASEEL_GRADES.map((g) => (
+                            <Link
+                              key={g.href}
+                              href={g.href}
+                              onClick={resetMenus}
+                              className="block rounded-md px-2 py-1 text-xs text-[#1A241E] hover:text-[#7A3B12]"
+                            >
+                              {g.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                      {PAKISTANI_OTHER_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-md px-2 py-1 text-xs text-[#1A241E] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Saudi Dates */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileGroupOpen === "saudi"}
+                    onClick={() =>
+                      setMobileGroupOpen((prev) =>
+                        prev === "saudi" ? null : "saudi"
+                      )
+                    }
+                    className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-bold text-[#0E4D1B]"
+                  >
+                    <span>Saudi Dates</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        mobileGroupOpen === "saudi" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileGroupOpen === "saudi" && (
+                    <div className="ml-2 space-y-0.5 border-l border-[#E5DEC9] pl-2.5 py-1">
+                      {SAUDI_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-md px-2 py-1 text-xs text-[#1A241E] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Irani Dates */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileGroupOpen === "irani"}
+                    onClick={() =>
+                      setMobileGroupOpen((prev) =>
+                        prev === "irani" ? null : "irani"
+                      )
+                    }
+                    className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-bold text-[#0E4D1B]"
+                  >
+                    <span>Irani Dates</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        mobileGroupOpen === "irani" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileGroupOpen === "irani" && (
+                    <div className="ml-2 space-y-0.5 border-l border-[#E5DEC9] pl-2.5 py-1">
+                      {IRANI_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-md px-2 py-1 text-xs text-[#1A241E] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Dried Dates */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileGroupOpen === "dried"}
+                    onClick={() =>
+                      setMobileGroupOpen((prev) =>
+                        prev === "dried" ? null : "dried"
+                      )
+                    }
+                    className="flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-bold text-[#0E4D1B]"
+                  >
+                    <span>Dried Dates (Chuhara)</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        mobileGroupOpen === "dried" ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileGroupOpen === "dried" && (
+                    <div className="ml-2 space-y-0.5 border-l border-[#E5DEC9] pl-2.5 py-1">
+                      {DRIED_DATES.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={resetMenus}
+                          className="block rounded-md px-2 py-1 text-xs text-[#1A241E] hover:text-[#7A3B12]"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile: Date Products */}
+          <div className="rounded-lg border border-[#EFEAE0]">
+            <button
+              type="button"
+              aria-expanded={mobileProductsOpen}
+              onClick={() => setMobileProductsOpen((prev) => !prev)}
+              className="flex w-full items-center justify-between px-3 py-2.5 text-sm font-bold text-[#1A241E]"
+            >
+              <span>Date Products</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${
+                  mobileProductsOpen ? "rotate-180 text-[#7A3B12]" : ""
+                }`}
+              />
+            </button>
+            {mobileProductsOpen && (
+              <div className="space-y-0.5 border-t border-[#EFEAE0] bg-[#FCFBF8] px-3 py-2">
+                {datesProductsItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={resetMenus}
+                    className="block rounded-md px-2 py-1.5 text-xs font-semibold text-[#1A241E] hover:text-[#7A3B12]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link
+            href="/quality-certification"
+            onClick={resetMenus}
+            className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/quality-certification")
+                ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
+                : "text-[#1A241E] hover:bg-[#FBF9F5]"
+            }`}
+          >
+            Quality &amp; Certifications
+          </Link>
+
+          <Link
+            href="/export-markets"
+            onClick={resetMenus}
+            className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/export-markets")
+                ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
+                : "text-[#1A241E] hover:bg-[#FBF9F5]"
+            }`}
+          >
+            Export Markets
+          </Link>
+
+          <Link
+            href="/contact-us"
+            onClick={resetMenus}
+            className={`block rounded-lg px-3 py-2 text-sm font-semibold ${
+              isActive("/contact-us")
+                ? "bg-[#FBF5F0] text-[#7A3B12] border-l-2 border-[#7A3B12]"
+                : "text-[#1A241E] hover:bg-[#FBF9F5]"
+            }`}
+          >
+            Contact Us
+          </Link>
+
+          {/* Mobile Search */}
+          <form onSubmit={handleSearchSubmit} className="pt-2 flex gap-2">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search dates or products..."
+              className="w-full rounded-lg border border-[#E5DEC9] bg-[#FBF9F5] px-3 py-2 text-xs text-[#1A241E] focus:border-[#7A3B12] focus:outline-none"
+            />
+            <button
+              type="submit"
+              style={{ backgroundColor: BROWN }}
+              className="rounded-lg px-3.5 py-2 text-xs font-bold text-white"
+            >
+              Go
+            </button>
+          </form>
         </div>
       )}
     </header>

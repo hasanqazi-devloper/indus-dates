@@ -29,34 +29,34 @@ import {
 } from "react-icons/fa6";
 
 const companyLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Our Story", href: "/about#story" },
-  { label: "Why Indus Dates?", href: "/about#why-us" },
-  { label: "JAK Gateway (Pvt) Ltd.", href: "/about#company" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Our Story", href: "/about-us#story" },
+  { label: "Why Indus Dates?", href: "/about-us#why-us" },
+  { label: "JAK Gateway (Pvt) Ltd.", href: "/about-us#company" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const ourDatesLinks = [
-  { label: "Pakistani Aseel Dates", href: "/our-dates#aseel" },
-  { label: "Saudi Dates", href: "/our-dates#saudi" },
-  { label: "Iranian Dates", href: "/our-dates#iranian" },
-  { label: "Organic Dates", href: "/our-dates#organic" },
-  { label: "Dried Chuhara", href: "/our-dates#chuhara" },
+  { label: "Pakistani Aseel Dates", href: "/fresh-table-dates" },
+  { label: "Saudi Dates", href: "/ajwa" },
+  { label: "Iranian Dates", href: "/mazafati" },
+  { label: "Organic Dates", href: "/organic-dates" },
+  { label: "Dried Chuhara", href: "/dry-dates-brown-chuhara" },
 ];
 
 const productsLinks = [
-  { label: "Chopped / Diced Dates", href: "/products#chopped" },
-  { label: "Date Paste", href: "/products#paste" },
-  { label: "Date Sliced", href: "/products#sliced" },
-  { label: "Date Powder", href: "/products#powder" },
-  { label: "Date Syrup", href: "/products#syrup" },
-  { label: "Center Cut Date", href: "/products#center-cut" },
+  { label: "Chopped / Diced Dates", href: "/diced-dates" },
+  { label: "Date Paste", href: "/date-paste" },
+  { label: "Date Sliced", href: "/sliced-dates" },
+  { label: "Date Powder", href: "/date-powder" },
+  { label: "Date Syrup", href: "/date-syrup" },
+  { label: "Center Cut Date", href: "/center-cut-dates" },
 ];
 
 const resourceLinks = [
   { label: "Packaging", href: "/packaging" },
   { label: "Blog & News", href: "/blog" },
-  { label: "Product Catalogue", href: "/catalogue" },
+  { label: "Product Catalogue", href: "/product-catalogue" },
   { label: "Export Process", href: "/export-process" },
   { label: "Payment Terms", href: "/payment-terms" },
   { label: "FAQ", href: "/#faq" },
@@ -70,6 +70,13 @@ export default function Footer() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -80,7 +87,7 @@ export default function Footer() {
         background:
           "radial-gradient(ellipse at 50% 18%, #1F7A2F 0%, #0E5C1E 45%, #073B12 100%)",
       }}
-      className="relative w-full overflow-hidden font-sans text-white"
+      className="relative w-full overflow-x-clip font-sans text-white"
     >
       <style jsx>{`
         @keyframes footerBlockEnter {
@@ -96,6 +103,14 @@ export default function Footer() {
         .footer-block-anim {
           animation: footerBlockEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .footer-block-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
@@ -114,6 +129,7 @@ export default function Footer() {
             aria-hidden="true"
             fill
             sizes="144px"
+            loading="lazy"
             decoding="async"
             onError={() => setLeafError(true)}
             className="object-contain object-right-top"
@@ -130,6 +146,7 @@ export default function Footer() {
             aria-hidden="true"
             fill
             sizes="208px"
+            loading="lazy"
             decoding="async"
             onError={() => setMapError(true)}
             className="object-contain object-left-bottom"
@@ -146,6 +163,7 @@ export default function Footer() {
             aria-hidden="true"
             fill
             sizes="128px"
+            loading="lazy"
             decoding="async"
             onError={() => setDatesError(true)}
             className="object-contain object-right-bottom"
@@ -177,10 +195,10 @@ export default function Footer() {
                     width={165}
                     height={128}
                     sizes="170px"
-                    priority
+                    loading="lazy"
                     decoding="async"
                     onError={() => setLogoError(true)}
-                    className="relative z-10 h-32 w-auto object-contain transition-transform duration-300 group-hover/brand:scale-[1.03]"
+                    className="relative z-10 h-28 sm:h-32 w-auto object-contain transition-transform duration-300 group-hover/brand:scale-[1.03]"
                   />
                 ) : (
                   <Sprout className="relative z-10 h-12 w-12 text-[#0E5A1E]" />

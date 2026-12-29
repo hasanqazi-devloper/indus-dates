@@ -187,6 +187,14 @@ function useScrollReveal(threshold = 0.12) {
     const node = ref.current;
     if (!node) return;
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -265,7 +273,7 @@ export default function ContactUsPage() {
     "w-full appearance-none rounded-full border border-[#EAE4D7] bg-[#FAFBF9] px-4 py-2 pr-9 text-[12.5px] text-[#141C17] outline-none transition focus:border-[#0E4D1B] focus:bg-white";
 
   return (
-    <main className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
+    <main className="w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
       <style jsx>{`
         @keyframes aboutReveal {
           0% {
@@ -317,7 +325,7 @@ export default function ContactUsPage() {
 
       {/* 1. Hero Banner */}
       <section className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
-        {/* ================= MOBILE LAYOUT (< lg) ================= */}
+        {/* Mobile Layout (< lg) */}
         <div className="block w-full lg:hidden">
           <div className="relative h-[215px] w-full overflow-hidden bg-[#072E11] sm:h-[250px]">
             <Image
@@ -325,7 +333,6 @@ export default function ContactUsPage() {
               alt="Indus Dates container export and fresh Pakistani dates"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -344,10 +351,10 @@ export default function ContactUsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[27px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[31px]">
+            <p className="mt-1.5 font-serif text-[27px] font-bold leading-[1.1] tracking-[-0.025em] sm:text-[31px]">
               <span className="block text-[#114E1D]">Your Next Shipment</span>
               <span className="block text-[#8F3D19]">Starts Here</span>
-            </h1>
+            </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs sm:text-[11px]">
               Ready to Make Indus Dates Your Next Trusted Supplier?
@@ -370,7 +377,7 @@ export default function ContactUsPage() {
               <a
                 href="https://wa.me/923001276620"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
               >
                 <span>WhatsApp Export Desk</span>
@@ -405,15 +412,14 @@ export default function ContactUsPage() {
           </div>
         </div>
 
-        {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden overflow-x-hidden lg:block">
+        {/* Desktop Layout (>= lg) */}
+        <div className="hidden overflow-x-clip lg:block">
           <div className="relative min-h-[320px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11] xl:min-h-[340px]">
             <Image
               src="/hero1.jpeg"
               alt="Indus Dates container export and fresh Pakistani dates"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-[76%_58%]"
             />
@@ -462,7 +468,7 @@ export default function ContactUsPage() {
                   <a
                     href="https://wa.me/923001276620"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="group/btn inline-flex items-center gap-1.5 rounded-md border border-white/50 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4B41A] hover:bg-white hover:shadow-sm active:scale-[0.98]"
                   >
                     <span>WhatsApp Export Desk</span>
@@ -570,7 +576,7 @@ export default function ContactUsPage() {
             <a
               href="https://wa.me/923001276620"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               style={{ animationDelay: touch.visible ? "210ms" : "0ms" }}
               className={`${touch.visible ? "about-visible" : "about-hidden"} group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3.5 shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_14px_26px_rgba(14,77,27,0.11)]`}
             >
@@ -669,6 +675,8 @@ export default function ContactUsPage() {
                   alt="Fresh Pakistani Aseel dates in woven basket with palm trees"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#072E11]/90 via-[#072E11]/55 to-transparent p-5 text-white">
@@ -685,6 +693,7 @@ export default function ContactUsPage() {
             {/* Right Form Card */}
             <form
               onSubmit={handleSubmit}
+              noValidate
               style={{ animationDelay: quote.visible ? "90ms" : "0ms" }}
               className={`${quote.visible ? "about-visible" : "about-hidden"} rounded-3xl border border-[#EAE4D7] bg-white p-5 shadow-[0_12px_28px_rgba(14,77,27,0.1)] sm:p-7 lg:col-span-7`}
             >
@@ -1185,13 +1194,19 @@ export default function ContactUsPage() {
               </div>
 
               {status === "error" && (
-                <p className="mt-3 rounded-xl border border-[#8F3D19]/30 bg-[#8F3D19]/10 px-4 py-2 text-[12px] font-bold text-[#8F3D19]">
+                <p
+                  role="alert"
+                  className="mt-3 rounded-xl border border-[#8F3D19]/30 bg-[#8F3D19]/10 px-4 py-2 text-[12px] font-bold text-[#8F3D19]"
+                >
                   {errorMsg}
                 </p>
               )}
 
               {status === "submitted" && (
-                <p className="mt-3 flex items-center gap-2 rounded-xl border border-[#0E4D1B]/25 bg-[#FAF6EE] px-4 py-2 text-[12px] font-bold text-[#0E4D1B]">
+                <p
+                  aria-live="polite"
+                  className="mt-3 flex items-center gap-2 rounded-xl border border-[#0E4D1B]/25 bg-[#FAF6EE] px-4 py-2 text-[12px] font-bold text-[#0E4D1B]"
+                >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>
                     Thank you! Your inquiry has been received. Our team aims to
@@ -1283,7 +1298,7 @@ export default function ContactUsPage() {
               <a
                 href="https://maps.google.com/?q=Flat+15,+2nd+Floor,+Ilaco+House,+Abdullah+Haroon+Road,+Saddar,+Karachi,+Pakistan"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-2.5 text-[12.5px] font-extrabold text-white shadow-xs transition hover:brightness-105"
               >
                 <span>View on Google Maps</span>
@@ -1298,7 +1313,7 @@ export default function ContactUsPage() {
       <section
         id="partnership-cta"
         ref={cta.ref}
-        className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
+        className="w-full overflow-x-clip bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
@@ -1310,6 +1325,7 @@ export default function ContactUsPage() {
                 alt="Container vessel at port for bulk export partnership"
                 fill
                 sizes="(max-width: 1279px) 60vw, 62vw"
+                loading="lazy"
                 decoding="async"
                 className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
               />
@@ -1321,6 +1337,7 @@ export default function ContactUsPage() {
                 alt="Container vessel at port for bulk export partnership"
                 fill
                 sizes="100vw"
+                loading="lazy"
                 decoding="async"
                 className="object-cover object-center"
               />

@@ -50,9 +50,17 @@ const bottomTrustItems = [
 ];
 
 export default function QualitySpecifications() {
+  const [imageError, setImageError] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -60,7 +68,7 @@ export default function QualitySpecifications() {
   return (
     <section
       id="specifications"
-      className="relative w-full overflow-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-7 sm:py-9 lg:py-10 font-sans"
+      className="relative w-full overflow-x-clip border-y border-[#EAE4D7] bg-[#FBF9F5] py-7 sm:py-9 lg:py-10 font-sans"
     >
       <style jsx>{`
         @keyframes qualityCardEnter {
@@ -91,6 +99,15 @@ export default function QualitySpecifications() {
           animation: qualityFrameEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1)
             both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .quality-card-anim,
+          .quality-frame-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
@@ -170,7 +187,7 @@ export default function QualitySpecifications() {
             {/* Primary CTA + Trust Strip */}
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <Link
-                href="/our-dates#specifications"
+                href="/quality-certification#specifications"
                 className="group/btn inline-flex w-fit items-center gap-2 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-[10.5px] font-extrabold tracking-[0.05em] text-white uppercase shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
               >
                 <span>VIEW PRODUCT SPECIFICATIONS</span>
@@ -208,14 +225,22 @@ export default function QualitySpecifications() {
           >
             <div className="group/img overflow-hidden rounded-2xl border border-[#DFD5BE] bg-white p-2.5 shadow-[0_10px_28px_rgba(10,41,18,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_16px_32px_rgba(10,41,18,0.12)]">
               <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#EFECE4]">
-                <Image
-                  src={EXPORT_IMAGE}
-                  alt="Indus Dates packaging range from 500g to 50kg dried dates"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  decoding="async"
-                  className="object-contain object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
-                />
+                {!imageError ? (
+                  <Image
+                    src={EXPORT_IMAGE}
+                    alt="Indus Dates packaging range from 500g to 50kg dried dates"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setImageError(true)}
+                    className="object-contain object-center transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-[#FAF6EE] text-[#0E4D1B]/55">
+                    <Package className="h-10 w-10" strokeWidth={1.7} />
+                  </div>
+                )}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/img:translate-x-full"

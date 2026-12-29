@@ -29,10 +29,8 @@ const categories: CategoryItem[] = [
     title: "PAKISTANI DATES",
     description:
       "Aseel, Begum Jungi, Turbat Mix and Organic Dates from Pakistan.",
-    href: "/our-dates#pakistani-dates",
-    image: getProductImageSrc(
-      "Pakistani Dates.jpeg"
-    ),
+    href: "/fresh-table-dates",
+    image: getProductImageSrc("Pakistani Dates.jpeg"),
     flag: {
       src: "https://flagcdn.com/w80/pk.png",
       alt: "Pakistan Flag",
@@ -41,10 +39,8 @@ const categories: CategoryItem[] = [
   {
     title: "SAUDI DATES",
     description: "Premium varieties including Sukri, Medjool, Amber and Ajwa.",
-    href: "/our-dates#saudi-dates",
-    image: getProductImageSrc(
-      "Saudi Dates.jpeg"
-    ),
+    href: "/ajwa",
+    image: getProductImageSrc("Saudi Dates.jpeg"),
     flag: {
       src: "https://flagcdn.com/w80/sa.png",
       alt: "Saudi Arabia Flag",
@@ -54,10 +50,8 @@ const categories: CategoryItem[] = [
     title: "IRANI DATES",
     description:
       "Popular Iranian varieties such as Mazafati, Zahedi and Rabbi.",
-    href: "/our-dates#irani-dates",
-    image: getProductImageSrc(
-      "Irani Dates.jpeg"
-    ),
+    href: "/mazafati",
+    image: getProductImageSrc("Irani Dates.jpeg"),
     flag: {
       src: "https://flagcdn.com/w80/ir.png",
       alt: "Iran Flag",
@@ -67,19 +61,15 @@ const categories: CategoryItem[] = [
     title: "DATE PRODUCTS",
     description:
       "Value-added date products like paste, diced, sliced, powder and syrup.",
-    href: "/dates-products",
-    image: getProductImageSrc(
-      "Date Products.jpeg"
-    ),
+    href: "/date-paste",
+    image: getProductImageSrc("Date Products.jpeg"),
   },
   {
     title: "DRIED CHUHARA",
     description:
       "Naturally dried dates (Brown & Yellow) with long shelf life and high nutrition.",
-    href: "/our-dates#dried-chuhara",
-    image: getProductImageSrc(
-      "Dried Dates.jpeg"
-    ),
+    href: "/dry-dates-brown-chuhara",
+    image: getProductImageSrc("Dried Dates.jpeg"),
   },
 ];
 
@@ -90,6 +80,14 @@ export default function DateCategories() {
   useEffect(() => {
     const el = gridRef.current;
     if (!el) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setCardsVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -102,7 +100,7 @@ export default function DateCategories() {
         }
       },
       {
-        threshold: 0.15,
+        threshold: 0.12,
         rootMargin: "0px 0px -30px 0px",
       }
     );
@@ -114,7 +112,7 @@ export default function DateCategories() {
   return (
     <section
       id="categories"
-      className="relative w-full overflow-x-hidden bg-[#FBF9F5] pt-0 pb-7 sm:pb-9"
+      className="relative w-full overflow-x-clip bg-[#FBF9F5] pt-0 pb-7 sm:pb-9"
     >
       <style jsx>{`
         @keyframes categoryScrollReveal {
@@ -138,6 +136,14 @@ export default function DateCategories() {
           animation: categoryScrollReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1)
             both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .category-card-hidden,
+          .category-card-reveal {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
         }
       `}</style>
 
@@ -172,6 +178,7 @@ export default function DateCategories() {
                 alt="Global export map from Pakistan"
                 fill
                 sizes="256px"
+                loading="lazy"
                 decoding="async"
                 className="object-contain transition-transform duration-300 ease-out hover:scale-[1.03] [backface-visibility:hidden] will-change-transform"
               />
@@ -197,8 +204,9 @@ export default function DateCategories() {
               style={{
                 animationDelay: cardsVisible ? `${idx * 90}ms` : "0ms",
               }}
-              className={`${cardsVisible ? "category-card-reveal" : "category-card-hidden"
-                } group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#D9A136] hover:shadow-[0_18px_34px_rgba(23,92,35,0.14)]`}
+              className={`${
+                cardsVisible ? "category-card-reveal" : "category-card-hidden"
+              } group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.06)] transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#D9A136] hover:shadow-[0_18px_34px_rgba(23,92,35,0.14)]`}
             >
               {/* Top Gradient Accent Bar */}
               <span
@@ -220,6 +228,7 @@ export default function DateCategories() {
                     alt={cat.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    loading="lazy"
                     decoding="async"
                     className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-110"
                   />
@@ -238,6 +247,8 @@ export default function DateCategories() {
                         alt={cat.flag.alt}
                         width={32}
                         height={22}
+                        loading="lazy"
+                        decoding="async"
                         unoptimized
                         className="h-[22px] w-[32px] object-cover block"
                       />

@@ -37,7 +37,7 @@ function useScrollReveal(threshold = 0.12) {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -107,12 +107,21 @@ function AnimatedCounter({
     const el = ref.current;
     if (!el) return;
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setCount(target);
+      return;
+    }
+
+    let frameId = 0;
+
     const startAnim = () => {
       if (startedRef.current) return;
       startedRef.current = true;
 
       let startTime: number | null = null;
-      let frameId: number;
 
       const tick = (timestamp: number) => {
         if (!startTime) startTime = timestamp;
@@ -128,7 +137,6 @@ function AnimatedCounter({
       };
 
       frameId = requestAnimationFrame(tick);
-      return () => cancelAnimationFrame(frameId);
     };
 
     const observer = new IntersectionObserver(
@@ -142,7 +150,10 @@ function AnimatedCounter({
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, [target, duration]);
 
   return (
@@ -271,6 +282,7 @@ function CountryFlag({ iso2, name }: { iso2: string; name: string }) {
       width={32}
       height={20}
       loading="lazy"
+      decoding="async"
       onError={() => setFailed(true)}
       className="h-5 w-8 shrink-0 rounded-[3px] border border-[#EAE4D7] object-cover shadow-2xs"
     />
@@ -389,7 +401,8 @@ function IncotermsSlider({ items }: { items: IncotermItem[] }) {
                 <img
                   src={encodeURI(term.image)}
                   alt={`${term.code} — ${term.name}`}
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-contain p-1 transition-transform duration-300 ease-out group-hover:scale-105"
                 />
               </div>
@@ -423,6 +436,14 @@ function ExportMarketsMapAndGrid({
   const focusRafRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setLoadProgress(1);
+      return;
+    }
+
     let rafId = 0;
     const start = performance.now();
     const duration = 2200;
@@ -478,7 +499,7 @@ function ExportMarketsMapAndGrid({
   const activeRoute = mapRoutes.find((r) => r.name === activeCountry) ?? null;
 
   return (
-    <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
+    <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
       <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
         {/* 02. GLOBAL EXPORT MAP */}
         <ScrollReveal>
@@ -525,6 +546,8 @@ function ExportMarketsMapAndGrid({
                     width={1000}
                     height={330}
                     sizes="(max-width: 1024px) 100vw, 75vw"
+                    loading="lazy"
+                    decoding="async"
                     className="h-auto w-full object-cover"
                   />
 
@@ -726,6 +749,8 @@ function ExportMarketsMapAndGrid({
                     alt="Pakistani Aseel dates in wooden bowl"
                     fill
                     sizes="(max-width: 1024px) 100vw, 25vw"
+                    loading="lazy"
+                    decoding="async"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -945,7 +970,7 @@ export default function ExportMarketsPage() {
   const [activeCountry, setActiveCountry] = useState<string | null>(null);
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
+    <main className="min-h-screen overflow-x-clip bg-[#FBF9F5] text-[#141D17] font-sans">
       <style>{`
         @keyframes aboutReveal {
           0% {
@@ -1020,7 +1045,7 @@ export default function ExportMarketsPage() {
 
       {/* 01. HERO BANNER + TRUST BAR */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
-        {/* ================= MOBILE LAYOUT (< lg) ================= */}
+        {/* Mobile Layout (< lg) */}
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
@@ -1028,7 +1053,6 @@ export default function ExportMarketsPage() {
               alt="Pakistani Aseel dates and international export container ship"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -1047,10 +1071,10 @@ export default function ExportMarketsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <p className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Global </span>
               <span className="text-[#8F3D19]">Export Markets</span>
-            </h1>
+            </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
               Reliable Bulk &amp; FCL Worldwide Export Supply
@@ -1100,15 +1124,14 @@ export default function ExportMarketsPage() {
           </div>
         </div>
 
-        {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden lg:block overflow-x-hidden">
+        {/* Desktop Layout (>= lg) */}
+        <div className="hidden lg:block overflow-x-clip">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
               src="/export/Hero Banner 2.jpeg"
               alt="Pakistani Aseel dates and international export container ship"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -1221,7 +1244,7 @@ export default function ExportMarketsPage() {
       />
 
       {/* 04. INTERNATIONAL SHIPPING METHODS + 05. SEA FREIGHT + 06. AIR FREIGHT */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="text-center">
@@ -1296,6 +1319,8 @@ export default function ExportMarketsPage() {
                       alt="Bulk FCL sea freight container ship"
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -1347,6 +1372,8 @@ export default function ExportMarketsPage() {
                       alt="Express air freight cargo aircraft"
                       fill
                       sizes="(max-width: 1024px) 100vw, 33vw"
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -1375,7 +1402,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* 07. PORTS OF LOADING (POL) & 08. PORTS OF DISCHARGE (POD) */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="grid gap-6 lg:grid-cols-12 items-stretch">
@@ -1409,6 +1436,8 @@ export default function ExportMarketsPage() {
                         alt={port.name}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
+                        loading="lazy"
+                        decoding="async"
                         className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                       <div
@@ -1480,7 +1509,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* 09. EXPORT INCOTERMS SLIDER + 10. PAYMENT TERMS + 11. EXPORT DOCUMENTATION */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-11">
         <div className="mx-auto max-w-7xl space-y-7 px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <IncotermsSlider items={incoterms} />
@@ -1572,7 +1601,7 @@ export default function ExportMarketsPage() {
       </section>
 
       {/* 12. WHY IMPORTERS CHOOSE INDUS DATES */}
-      <section className="w-full bg-[#FBF9F5] py-8 sm:py-10">
+      <section className="w-full overflow-x-clip bg-[#FBF9F5] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="rounded-[20px] border border-[#D9A136]/40 bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-6 py-6 lg:px-9 lg:py-6 text-white shadow-[0_8px_20px_rgba(7,46,17,0.18)] transition-all duration-300 hover:shadow-[0_14px_30px_rgba(7,46,17,0.26)]">
@@ -1614,7 +1643,7 @@ export default function ExportMarketsPage() {
       {/* 13. FINAL CTA – REQUEST A QUOTE */}
       <section
         id="export-cta"
-        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-hidden bg-[#FBF9F5] pb-12 pt-4 sm:pt-6"
+        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-clip bg-[#FBF9F5] pb-12 pt-4 sm:pt-6"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal delay={80}>
@@ -1625,6 +1654,7 @@ export default function ExportMarketsPage() {
                   alt="Sunset cargo port cranes for Pakistani dates export"
                   fill
                   sizes="(max-width: 1279px) 60vw, 62vw"
+                  loading="lazy"
                   decoding="async"
                   className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
                 />
@@ -1636,6 +1666,7 @@ export default function ExportMarketsPage() {
                   alt="Global container ship export mobile banner"
                   fill
                   sizes="100vw"
+                  loading="lazy"
                   decoding="async"
                   className="object-cover object-center"
                 />

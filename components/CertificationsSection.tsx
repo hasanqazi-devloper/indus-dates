@@ -45,78 +45,85 @@ const certifications: CertificationItem[] = [
     title: "Food Safety Management System",
   },
   {
-    id: "haccp",
+    id: "iso9001",
     order: 4,
+    fileName: "ISO.png",
+    badge: "ISO 9001:2015",
+    title: "Quality Management System",
+  },
+  {
+    id: "haccp",
+    order: 5,
     fileName: "4.HACCP.png",
     badge: "HACCP",
     title: "Hazard Analysis & Critical Control Points",
   },
   {
     id: "brcgs",
-    order: 5,
+    order: 6,
     fileName: "5.BRCGS.png",
     badge: "BRCGS",
     title: "BRC Global Standard for Food Safety",
   },
   {
     id: "fda",
-    order: 6,
+    order: 7,
     fileName: "6.FDA.png",
     badge: "FDA",
     title: "U.S. FDA Food Facility Registered",
   },
   {
     id: "ocs",
-    order: 7,
+    order: 8,
     fileName: "7.ORGANIC CONTENT STANDARD.png",
     badge: "ORGANIC CONTENT STANDARD",
     title: "Verified Organic Content Standard",
   },
   {
     id: "phytosanitary",
-    order: 8,
+    order: 9,
     fileName: "8.PHYTOSANITARY CERTIFICATE.png",
     badge: "PHYTOSANITARY CERTIFICATE",
     title: "Export Phytosanitary Compliance",
   },
-{
+  {
     id: "nafsa",
-    order: 9,
+    order: 10,
     fileName: "9.NAFSA.png",
     badge: "NAFSA",
     title: "National Agri-Trade & Food Safety Authority",
   },
   {
     id: "gmp",
-    order: 10,
+    order: 11,
     fileName: "10.GOOD MANUFACTURING PRACTICE.png",
     badge: "GOOD MANUFACTURING PRACTICE",
     title: "Good Manufacturing Practice",
   },
   {
     id: "fssc22000",
-    order: 11,
+    order: 12,
     fileName: "11.FSSC 22000.png",
     badge: "FSSC 22000",
     title: "Food Safety System Certification",
   },
   {
     id: "pcsir",
-    order: 12,
+    order: 13,
     fileName: "12.PCSIR.png",
     badge: "PCSIR",
     title: "Pakistan Council of Scientific & Industrial Research",
   },
   {
     id: "nmip",
-    order: 13,
+    order: 14,
     fileName: "13.NMIP.png",
     badge: "NMIP",
     title: "National Metrology Institute of Pakistan",
   },
   {
     id: "sgs",
-    order: 14,
+    order: 15,
     fileName: "14.SGS.png",
     badge: "SGS",
     title: "SGS Global Inspection & Quality Assurance",
@@ -141,6 +148,13 @@ export default function CertificationsSection() {
   const sliderItems = [...certifications, ...certifications];
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -148,7 +162,7 @@ export default function CertificationsSection() {
   return (
     <section
       id="certifications"
-      className="w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-12 font-sans"
+      className="w-full overflow-x-clip border-y border-[#EAE4D7] bg-[#FBF9F5] py-9 sm:py-12 font-sans"
     >
       <style jsx>{`
         @keyframes certSliderScroll {
@@ -162,11 +176,11 @@ export default function CertificationsSection() {
         @keyframes certCardEnter {
           0% {
             opacity: 0;
-            transform: translateY(14px);
+            transform: translate3d(0, 14px, 0);
           }
           100% {
             opacity: 1;
-            transform: translateY(0);
+            transform: translate3d(0, 0, 0);
           }
         }
         .cert-slider-track {
@@ -180,6 +194,17 @@ export default function CertificationsSection() {
         }
         .cert-card-enter {
           animation: certCardEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .cert-slider-track {
+            animation: none !important;
+            will-change: auto;
+          }
+          .cert-card-enter {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
         }
       `}</style>
 
@@ -207,20 +232,22 @@ export default function CertificationsSection() {
         </div>
 
         {/* Continuous Cards Slider */}
-        <div className="cert-slider-wrap relative mt-7 w-full overflow-hidden py-1">
+        <div className="cert-slider-wrap relative mt-7 w-full overflow-x-clip overflow-y-visible py-1">
           <div className="cert-slider-track items-stretch gap-3.5">
             {sliderItems.map((item, idx) => {
               const src = getCertificationImageSrc(item.fileName);
               const key = `${item.id}-${idx}`;
               const hasError = !!failedSrcs[key];
+              const isFirstSet = idx < certifications.length;
 
               return (
                 <div
                   key={key}
+                  aria-hidden={!isFirstSet}
                   style={{
                     animationDelay: mounted ? `${(idx % 6) * 60}ms` : "0ms",
                   }}
-                  className="cert-card-enter group relative flex w-[184px] sm:w-[202px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 pt-2.5 pb-3.5 text-center shadow-2xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0E4D1B] hover:bg-white hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]"
+                  className="cert-card-enter group relative flex w-[176px] sm:w-[202px] shrink-0 flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#EAE2D0] bg-[#FAF6EE]/95 px-2.5 pt-2.5 pb-3.5 text-center shadow-2xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#0E4D1B] hover:bg-white hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)]"
                 >
                   {/* Top Gold Accent Bar on Hover */}
                   <span
@@ -236,8 +263,8 @@ export default function CertificationsSection() {
                     {!hasError ? (
                       <img
                         src={src}
-                        alt={`${item.badge} - ${item.title}`}
-                        loading="eager"
+                        alt={isFirstSet ? `${item.badge} - ${item.title}` : ""}
+                        loading={idx < 6 ? "eager" : "lazy"}
                         decoding="async"
                         onError={() =>
                           setFailedSrcs((prev) => ({ ...prev, [key]: true }))
@@ -294,7 +321,7 @@ export default function CertificationsSection() {
         {/* Centered CTA Button */}
         <div className="mt-6 text-center">
           <Link
-            href="/our-dates#certifications"
+            href="/quality-certification"
             className="group/btn inline-flex items-center justify-center gap-2 rounded-lg bg-[#0E4D1B] px-6 py-2.5 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-all duration-200 hover:bg-[#0A3A14] hover:shadow-md active:scale-[0.98]"
           >
             <span>View All Certifications</span>

@@ -27,12 +27,14 @@ import {
   Headphones,
   CalendarCheck,
   PackageCheck,
+  type LucideIcon,
 } from "lucide-react";
 
 interface TeamMember {
   name: string;
   role: string;
   focus: string;
+  icon: LucideIcon;
   photo: string;
   fallbackPhoto: string;
 }
@@ -67,6 +69,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Aamir Khan",
     role: "Founder & CEO",
     focus: "Global Trade & International Affairs",
+    icon: Briefcase,
     photo: "/about/Aamir.jpeg",
     fallbackPhoto: "/testimonials/Mark Masten.jpeg",
   },
@@ -74,6 +77,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Roshan Ali",
     role: "Director – Business Development",
     focus: "Strategic Partnerships & Market Development",
+    icon: Handshake,
     photo: "/about/Roshan.jpeg",
     fallbackPhoto: "/testimonials/Khalid Al Mansoori.jpeg",
   },
@@ -81,6 +85,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Muhammad Nasir",
     role: "Director – Operations",
     focus: "Supply Chain, Logistics & Export Operations",
+    icon: Settings,
     photo: "/about/Nasir.jpeg",
     fallbackPhoto: "/testimonials/Thomas Becker.jpeg",
   },
@@ -88,6 +93,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "Sareena Khan",
     role: "Director – Export Division",
     focus: "Client Relations & International Market Development",
+    icon: Globe,
     photo: "/about/Khan.jpeg",
     fallbackPhoto: "/testimonials/Farah Rahman.jpeg",
   },
@@ -266,6 +272,8 @@ function TeamAvatar({ member }: { member: TeamMember }) {
         alt={`${member.name} — ${member.role}`}
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        loading="lazy"
+        decoding="async"
         onError={() => {
           if (src !== member.fallbackPhoto) setSrc(member.fallbackPhoto);
         }}
@@ -289,6 +297,8 @@ function GlobalBrandLogo() {
         alt="Indus Dates — Premium by Nature"
         fill
         sizes="224px"
+        loading="lazy"
+        decoding="async"
         onError={() => {
           if (logoSrc !== "/logo.png") setLogoSrc("/logo.png");
         }}
@@ -308,6 +318,8 @@ function OfficeFlag({ office }: { office: GlobalOffice }) {
       width={46}
       height={32}
       unoptimized
+      loading="lazy"
+      decoding="async"
       onError={() => {
         if (flagSrc !== "/fav.png") setFlagSrc("/fav.png");
       }}
@@ -326,13 +338,60 @@ export default function AboutClient() {
   const cta = useScrollReveal();
 
   return (
-    <div className="w-full overflow-x-hidden bg-[#FBF9F5] font-sans text-[#141C17]">
+    <div className="w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
+      <style jsx>{`
+        @keyframes aboutFadeUp {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        @keyframes aboutFadeLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0);
+        }
+        .about-visible {
+          animation: aboutFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0);
+        }
+        .about-visible-left {
+          animation: aboutFadeLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-visible,
+          .about-hidden-left,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+        }
+      `}</style>
+
       {/* 1. Hero */}
       <section
         id="about-hero"
         className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
       >
-        {/* ================= MOBILE LAYOUT (< lg) ================= */}
+        {/* Mobile Layout (< lg) */}
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
@@ -358,10 +417,10 @@ export default function AboutClient() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
+            <p className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.1]">
               <span className="text-[#114E1D]">About </span>
               <span className="text-[#8F3D19]">Indus Dates</span>
-            </h1>
+            </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
               A Legacy of Quality. A Commitment to Global Trade.
@@ -422,8 +481,8 @@ export default function AboutClient() {
           </div>
         </div>
 
-        {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden lg:block overflow-x-hidden">
+        {/* Desktop Layout (>= lg) */}
+        <div className="hidden lg:block overflow-x-clip">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
               src="/about/About US Hero Banner.jpeg"
@@ -528,7 +587,7 @@ export default function AboutClient() {
       <section
         id="roots-heritage"
         ref={roots.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
+        className="relative w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-9 lg:px-8">
           <div
@@ -539,6 +598,8 @@ export default function AboutClient() {
               alt="Date palm orchards in Khairpur, Sindh with fresh Pakistani dates in wooden bowl"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="lazy"
+              decoding="async"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
@@ -600,7 +661,7 @@ export default function AboutClient() {
       <section
         id="leadership"
         ref={team.ref}
-        className="relative overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
+        className="relative overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div
           className={`${team.visible ? "about-visible" : "about-hidden"} relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
@@ -638,8 +699,7 @@ export default function AboutClient() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-4">
               {TEAM_MEMBERS.map((member, idx) => {
-                const ExpertiseIcon =
-                  idx === 0 ? Briefcase : idx === 1 ? Handshake : idx === 2 ? Settings : Globe;
+                const ExpertiseIcon = member.icon;
 
                 return (
                   <article
@@ -713,7 +773,7 @@ export default function AboutClient() {
       <section
         id="specialization"
         ref={spec.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
+        className="relative w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div
@@ -724,6 +784,8 @@ export default function AboutClient() {
               alt="Premium Pakistani dates in wooden bowl with palm trees"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
+              loading="lazy"
+              decoding="async"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
@@ -779,6 +841,8 @@ export default function AboutClient() {
                           alt={item.title}
                           fill
                           sizes="140px"
+                          loading="lazy"
+                          decoding="async"
                           className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
@@ -810,6 +874,8 @@ export default function AboutClient() {
                           alt={item.title}
                           fill
                           sizes="140px"
+                          loading="lazy"
+                          decoding="async"
                           className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
@@ -829,7 +895,7 @@ export default function AboutClient() {
       <section
         id="mission-vision"
         ref={mission.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
+        className="relative w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div
@@ -840,6 +906,8 @@ export default function AboutClient() {
               alt="Sunset over date palm groves with fresh dates in wooden bowl"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
+              loading="lazy"
+              decoding="async"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             />
             <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F5D227] shadow-xs">
@@ -922,7 +990,7 @@ export default function AboutClient() {
       <section
         id="global-presence"
         ref={global.ref}
-        className="relative w-full overflow-hidden border-b-[8px] border-[#0E4D1B] bg-[#FBF9F5] py-9 font-sans sm:py-12"
+        className="relative w-full overflow-x-clip border-b-[8px] border-[#0E4D1B] bg-[#FBF9F5] py-9 font-sans sm:py-12"
       >
         <div
           className={`${global.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 sm:px-6 lg:px-8`}
@@ -968,6 +1036,8 @@ export default function AboutClient() {
                 alt="JAK Gateway global business network map"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
+                loading="lazy"
+                decoding="async"
                 className="object-contain object-center transition-all duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-1 group-hover:drop-shadow-[0_12px_24px_rgba(217,161,54,0.35)]"
               />
             </div>
@@ -995,6 +1065,8 @@ export default function AboutClient() {
                       alt={`${office.country} — ${office.city}`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 20vw"
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -1048,7 +1120,7 @@ export default function AboutClient() {
       <section
         id="why-choose-us"
         ref={whyUs.ref}
-        className="relative w-full overflow-hidden border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
+        className="relative w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] font-sans"
       >
         <div
           className={`${whyUs.visible ? "about-visible" : "about-hidden"} mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10`}
@@ -1060,6 +1132,8 @@ export default function AboutClient() {
                 alt="Freshly graded Pakistani dates in wooden bowl"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
+                loading="lazy"
+                decoding="async"
                 className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
             </div>
@@ -1157,7 +1231,7 @@ export default function AboutClient() {
       {/* 8. CTA — Elevated Home-Theme Banner */}
       <section
         ref={cta.ref}
-        className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
+        className="w-full overflow-x-clip bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div
@@ -1169,6 +1243,8 @@ export default function AboutClient() {
                 alt="Global container ship export banner"
                 fill
                 sizes="(max-width: 1279px) 60vw, 62vw"
+                loading="lazy"
+                decoding="async"
                 className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
               />
             </div>
@@ -1179,6 +1255,8 @@ export default function AboutClient() {
                 alt="Global container ship export mobile banner"
                 fill
                 sizes="100vw"
+                loading="lazy"
+                decoding="async"
                 className="object-cover object-center"
               />
             </div>

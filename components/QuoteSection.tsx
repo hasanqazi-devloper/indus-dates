@@ -48,9 +48,17 @@ export default function ExportQuotationSection() {
   const [captchaInput, setCaptchaInput] = useState<string>("");
   const [captchaError, setCaptchaError] = useState<string>("");
   const [submitted, setSubmitted] = useState(false);
+  const [imageError, setImageError] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -68,7 +76,7 @@ export default function ExportQuotationSection() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (captchaInput.trim().toUpperCase() !== captchaCode) {
-      setCaptchaError("Captcha code match nahi kar raha, dobara try karein.");
+      setCaptchaError("Captcha code does not match. Please try again.");
       return;
     }
     setCaptchaError("");
@@ -78,7 +86,7 @@ export default function ExportQuotationSection() {
   return (
     <section
       id="quotation"
-      className="relative w-full overflow-x-hidden border-y border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-11 font-sans"
+      className="relative w-full overflow-x-clip border-y border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
         @keyframes quotePanelEnter {
@@ -109,13 +117,22 @@ export default function ExportQuotationSection() {
           animation: quoteBadgeEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .quote-panel-anim,
+          .quote-badge-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
+        }
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           {/* LEFT COLUMN (5 cols) */}
           <div
-            style={{ animationDelay: mounted ? "0ms" : "0ms" }}
+            style={{ animationDelay: "0ms" }}
             className="quote-panel-anim group/left flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-gradient-to-b from-[#FAF8F3] to-[#F3EFE6] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_14px_30px_rgba(16,42,23,0.08)] lg:col-span-5"
           >
             <div className="space-y-5 p-6 text-left sm:p-7">
@@ -127,6 +144,7 @@ export default function ExportQuotationSection() {
                     width={38}
                     height={38}
                     sizes="40px"
+                    loading="lazy"
                     decoding="async"
                     className="h-9 w-auto object-contain transition-transform duration-200 group-hover/left:scale-105 sm:h-10"
                   />
@@ -192,15 +210,23 @@ export default function ExportQuotationSection() {
               </div>
             </div>
 
-            <div className="group/photo relative mt-auto h-48 w-full overflow-hidden sm:h-52 lg:h-56">
-              <Image
-                src={LEFT_DATES_IMAGE}
-                alt="Premium Pakistani Aseel Dates in wooden bowl"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                decoding="async"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover/left:scale-105"
-              />
+            <div className="group/photo relative mt-auto h-48 w-full overflow-hidden bg-[#EFECE4] sm:h-52 lg:h-56">
+              {!imageError ? (
+                <Image
+                  src={LEFT_DATES_IMAGE}
+                  alt="Premium Pakistani Aseel Dates in wooden bowl"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setImageError(true)}
+                  className="object-cover object-center transition-transform duration-700 ease-out group-hover/left:scale-105"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-[#0E4D1B]/45">
+                  <Package className="h-10 w-10" strokeWidth={1.6} />
+                </div>
+              )}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/left:translate-x-full"
@@ -512,7 +538,11 @@ export default function ExportQuotationSection() {
                 </div>
 
                 {captchaError && (
-                  <p className="text-[11px] font-bold text-[#B91C1C]">
+                  <p
+                    role="alert"
+                    aria-live="polite"
+                    className="text-[11px] font-bold text-[#B91C1C]"
+                  >
                     {captchaError}
                   </p>
                 )}
@@ -528,7 +558,10 @@ export default function ExportQuotationSection() {
                   </button>
 
                   {submitted ? (
-                    <p className="text-[11px] font-bold text-[#0E4D1B]">
+                    <p
+                      aria-live="polite"
+                      className="text-[11px] font-bold text-[#0E4D1B]"
+                    >
                       Thank you! Our export team will respond shortly.
                     </p>
                   ) : (

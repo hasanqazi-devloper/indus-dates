@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { buildPageMetadata } from "@/data/seo";
 import Hero from "@/components/Hero";
 import CategoriesSection from "@/components/CategoriesSection";
@@ -12,11 +13,11 @@ import FaqSection from "@/components/FaqSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import NewsInsightsSection from "@/components/NewsInsightsSection";
 
-export const metadata = buildPageMetadata("");
+export const metadata: Metadata = buildPageMetadata("");
 
 export default function IndusDatesHomePage() {
   return (
-    <div className="w-full flex flex-col items-center justify-start bg-[#FBF9F5] text-[#1A241E] m-0 p-0">
+    <div className="w-full overflow-x-clip flex flex-col items-center justify-start bg-[#FBF9F5] text-[#1A241E] m-0 p-0">
       <Hero />
       <CategoriesSection />
       <FeaturedAseel />

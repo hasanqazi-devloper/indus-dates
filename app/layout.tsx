@@ -10,6 +10,7 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -58,7 +59,7 @@ export default function RootLayout({
     name: "Indus Dates — A Brand of JAK Gateway (Pvt.) Ltd.",
     url: "https://www.indusdates.com",
     logo: "https://www.indusdates.com/logo.png",
-    email: "enquiry@indusdates.com",
+    email: "inquiry@indusdates.com",
     telephone: "+92-300-1276620",
     address: {
       "@type": "PostalAddress",
@@ -69,8 +70,11 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${plusJakarta.variable} scroll-smooth`}>
+      <head>
+        <link rel="preload" as="image" href="/hero1.jpeg" />
+      </head>
       <body
-        className="font-sans bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#114E1D] selection:text-white"
+        className="font-sans bg-[#FBF9F5] text-[#1A241E] antialiased min-h-screen flex flex-col justify-between overflow-x-clip selection:bg-[#114E1D] selection:text-white"
         suppressHydrationWarning={true}
       >
         <script
@@ -81,9 +85,9 @@ export default function RootLayout({
         />
         <SiteLoader />
         <Navbar />
-        <div className="flex-grow w-full relative z-10 flex flex-col items-stretch justify-start">
+        <main className="flex-grow w-full relative z-10 flex flex-col items-stretch justify-start">
           {children}
-        </div>
+        </main>
         <Footer />
       </body>
     </html>

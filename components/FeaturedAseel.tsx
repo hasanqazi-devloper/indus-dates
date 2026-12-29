@@ -85,7 +85,7 @@ const varietySlides: VarietySlide[] = [
       </>
     ),
     imageSrc: `${FEATURE_FOLDER}/gaq.jpeg`,
-    href: "/our-dates#pakistani-dates",
+    href: "/aseel-dates-gaq",
   },
   {
     id: "aseel-faq",
@@ -123,7 +123,7 @@ const varietySlides: VarietySlide[] = [
       </>
     ),
     imageSrc: `${FEATURE_FOLDER}/faq.jpeg`,
-    href: "/our-dates#pakistani-dates",
+    href: "/aseel-dates-faq",
   },
   {
     id: "saudi-dates",
@@ -155,7 +155,7 @@ const varietySlides: VarietySlide[] = [
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
     imageSrc: `${FEATURE_FOLDER}/saudi.jpeg`,
-    href: "/our-dates#saudi-dates",
+    href: "/ajwa",
   },
   {
     id: "irani-dates",
@@ -187,7 +187,7 @@ const varietySlides: VarietySlide[] = [
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
     imageSrc: `${FEATURE_FOLDER}/irani.jpeg`,
-    href: "/our-dates#irani-dates",
+    href: "/mazafati",
   },
   {
     id: "dry-dates-brown",
@@ -213,7 +213,7 @@ const varietySlides: VarietySlide[] = [
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
     imageSrc: `${FEATURE_FOLDER}/${encodeURIComponent("brown dry dates.jpeg")}`,
-    href: "/our-dates#dried-chuhara",
+    href: "/dry-dates-brown-chuhara",
   },
   {
     id: "dry-dates-yellow",
@@ -239,7 +239,7 @@ const varietySlides: VarietySlide[] = [
     loadingOptions: "Palletized & Non-Palletized Loading",
     moq: "1 × 20-Foot Container (Standard MOQ)",
     imageSrc: `${FEATURE_FOLDER}/${encodeURIComponent("yellow dry dates.jpeg")}`,
-    href: "/our-dates#dried-chuhara",
+    href: "/dry-dates-yellow-chuhara",
   },
 ];
 
@@ -281,7 +281,7 @@ export default function FeaturedAseel() {
       id="featured-aseel"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full overflow-x-hidden bg-[#FBF9F5] py-8 sm:py-11 font-sans"
+      className="relative w-full overflow-x-clip bg-[#FBF9F5] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
         @keyframes featuredImageCardIn {
@@ -327,6 +327,16 @@ export default function FeaturedAseel() {
         .featured-badge-anim {
           animation: featuredBadgePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .featured-img-card-anim,
+          .featured-text-anim,
+          .featured-badge-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
@@ -387,7 +397,8 @@ export default function FeaturedAseel() {
                       alt={`${current.titleGreen} ${current.titleBrown}`}
                       fill
                       sizes="(max-width: 1023px) 92vw, 430px"
-                      priority
+                      priority={activeIndex === 0}
+                      loading={activeIndex === 0 ? "eager" : "lazy"}
                       decoding="async"
                       onError={handleImgError}
                       className="object-cover object-center transition-transform duration-500 ease-out group-hover/card:scale-105"
@@ -442,6 +453,8 @@ export default function FeaturedAseel() {
                       alt={current.flagAlt || "Country Flag"}
                       fill
                       sizes="30px"
+                      loading="lazy"
+                      decoding="async"
                       unoptimized
                       className="object-cover block"
                     />
@@ -464,7 +477,7 @@ export default function FeaturedAseel() {
                 {current.description}
               </p>
 
-              <div className="grid grid-cols-5 divide-x divide-[#E8E2D4] pt-0.5 pb-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-y-2.5 sm:gap-y-0 sm:divide-x sm:divide-[#E8E2D4] pt-0.5 pb-1.5">
                 {current.badges.map((badge, bIdx) => {
                   const Icon = badge.icon;
                   return (

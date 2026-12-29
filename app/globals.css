@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -28,20 +29,26 @@
     background-color: #FBF9F5;
     color: #1A241E;
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
   }
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -74,11 +81,13 @@
 .about-hidden {
   opacity: 0;
   transform: translate3d(0, 16px, 0) scale(0.99);
+  will-change: transform, opacity;
 }
 
 .about-hidden-left {
   opacity: 0;
   transform: translate3d(-18px, 0, 0) scale(0.99);
+  will-change: transform, opacity;
 }
 
 .about-visible {
@@ -90,6 +99,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .about-hidden,
   .about-hidden-left,
   .about-visible,
@@ -97,6 +110,7 @@
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+    will-change: auto;
   }
 }
 

@@ -177,12 +177,12 @@ function FaqCard({
             style={{
               clipPath: "polygon(0% 0%, 100% 0%, 84% 100%, 0% 100%)",
             }}
-            className="flex h-full min-h-[44px] w-[46px] sm:w-[50px] items-center justify-center rounded-l-lg bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[13px] sm:text-[13.5px] font-medium tracking-tight text-white transition-colors duration-200 group-hover:from-[#126825] group-hover:to-[#0A4617]"
+            className="flex h-full min-h-[44px] w-[44px] sm:w-[50px] items-center justify-center rounded-l-lg bg-gradient-to-b from-[#0E561E] to-[#083B13] pr-1.5 text-[12.5px] sm:text-[13.5px] font-medium tracking-tight text-white transition-colors duration-200 group-hover:from-[#126825] group-hover:to-[#0A4617]"
           >
             {item.num}
           </div>
 
-          <div className="flex w-9 sm:w-10 items-center justify-center px-1">
+          <div className="flex w-8 sm:w-10 items-center justify-center px-1">
             <Icon
               strokeWidth={1.45}
               className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#0D4A1A] transition-transform duration-200 group-hover:scale-110"
@@ -239,6 +239,13 @@ export default function FaqSection() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -250,7 +257,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
+      className="w-full overflow-x-clip bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
         @keyframes faqCardEnter {
@@ -279,6 +286,15 @@ export default function FaqSection() {
         }
         .faq-cta-anim {
           animation: faqCtaEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .faq-card-anim,
+          .faq-cta-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
@@ -339,7 +355,7 @@ export default function FaqSection() {
 
         <div
           style={{ animationDelay: mounted ? "260ms" : "0ms" }}
-          className="faq-cta-anim group/bar relative mt-6 flex flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-5 py-3.5 text-white shadow-sm transition-all duration-300 hover:shadow-[0_10px_24px_rgba(12,70,24,0.2)] sm:flex-row sm:items-center sm:justify-between"
+          className="faq-cta-anim group/bar relative mt-6 flex flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-[#0C4618] via-[#125820] to-[#0C4618] px-4 py-3.5 sm:px-5 text-white shadow-sm transition-all duration-300 hover:shadow-[0_10px_24px_rgba(12,70,24,0.2)] sm:flex-row sm:items-center sm:justify-between"
         >
           {/* Subtle Gloss Sweep on Hover */}
           <div
@@ -347,7 +363,7 @@ export default function FaqSection() {
             className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 ease-out group-hover/bar:translate-x-full"
           />
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3 text-left">
+          <div className="relative z-10 flex flex-wrap items-center gap-2.5 sm:gap-3 text-left">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 transition-transform duration-200 group-hover/bar:scale-105">
               <HelpCircle
                 strokeWidth={1.75}
@@ -368,8 +384,8 @@ export default function FaqSection() {
           </div>
 
           <Link
-            href="/contact"
-            className="group/btn relative z-10 inline-flex w-fit shrink-0 items-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-bold text-[#111814] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.98]"
+            href="/contact-us"
+            className="group/btn relative z-10 inline-flex w-full sm:w-fit shrink-0 items-center justify-center gap-2 rounded-lg bg-[#FAF6EE] px-4 py-2 text-[11.5px] font-bold text-[#111814] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.98]"
           >
             <Mail strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0E4D1B]" />
             <span>Contact Our Team</span>

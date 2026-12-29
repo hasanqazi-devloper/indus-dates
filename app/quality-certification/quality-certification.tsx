@@ -218,7 +218,7 @@ function useScrollReveal(threshold = 0.12) {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -327,9 +327,20 @@ function PictureCard({
 export default function QualityAndCertificationsPage() {
   const [selectedCert, setSelectedCert] = useState<CertificateDoc | null>(null);
 
+  useEffect(() => {
+    if (!selectedCert) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedCert(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCert]);
+
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
-      <style jsx>{`
+    <main className="min-h-screen overflow-x-clip bg-[#FBF9F5] text-[#141D17] font-sans">
+      <style>{`
         @keyframes aboutReveal {
           0% {
             opacity: 0;
@@ -380,7 +391,7 @@ export default function QualityAndCertificationsPage() {
 
       {/* 01. HERO BANNER + HOME-STYLE TRUST BAR */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
-        {/* ================= MOBILE LAYOUT (< lg) ================= */}
+        {/* Mobile Layout (< lg) */}
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
@@ -389,7 +400,6 @@ export default function QualityAndCertificationsPage() {
               fill
               priority
               unoptimized
-              decoding="async"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -408,10 +418,10 @@ export default function QualityAndCertificationsPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <p className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Quality &amp; </span>
               <span className="text-[#8F3D19]">Standards</span>
-            </h1>
+            </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
               Certified Export-Grade Inspection &amp; Processing
@@ -462,8 +472,8 @@ export default function QualityAndCertificationsPage() {
           </div>
         </div>
 
-        {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden lg:block overflow-x-hidden">
+        {/* Desktop Layout (>= lg) */}
+        <div className="hidden lg:block overflow-x-clip">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
               src="/hero1.jpeg"
@@ -471,7 +481,6 @@ export default function QualityAndCertificationsPage() {
               fill
               priority
               unoptimized
-              decoding="async"
               sizes="100vw"
               className="object-cover object-[76%_58%]"
             />
@@ -554,7 +563,7 @@ export default function QualityAndCertificationsPage() {
       </header>
 
       {/* 02. OUR QUALITY COMMITMENT */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
         <ScrollReveal direction="left" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -615,7 +624,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 03. DATES SOURCING & ORIGIN */}
-      <section className="w-full border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -704,7 +713,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 04. HARVESTING & POST-HARVEST HANDLING */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -777,7 +786,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 05. QUALITY CONTROL & INSPECTION */}
-      <section className="w-full border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -851,7 +860,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 06. DATE GRADES & CLASSIFICATION */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12 font-sans">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12 font-sans">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8">
             {/* Left Column: Heading + 4 Grade Cards */}
@@ -903,7 +912,6 @@ export default function QualityAndCertificationsPage() {
                           src={grade.image}
                           alt={`Aseel Dates - ${grade.name}`}
                           fill
-                          priority
                           unoptimized
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 18vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -1003,7 +1011,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 07. FOOD SAFETY & HYGIENE STANDARDS */}
-      <section className="w-full border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -1074,7 +1082,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 08. EXPORT-READY PACKAGING & STORAGE */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
             {/* Left Column: Picture Card + Balanced CTA Button */}
@@ -1177,7 +1185,7 @@ export default function QualityAndCertificationsPage() {
       </section>
 
       {/* 09. OEM & PRIVATE LABEL SOLUTIONS */}
-      <section className="w-full border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -1264,7 +1272,7 @@ export default function QualityAndCertificationsPage() {
       {/* 10. CERTIFICATIONS & LAB REPORTS */}
       <section
         id="certifications"
-        className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12"
+        className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12"
       >
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-6 lg:grid-cols-12">
@@ -1374,7 +1382,7 @@ export default function QualityAndCertificationsPage() {
       {/* 11. FINAL CTA */}
       <section
         id="final-cta"
-        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-hidden bg-[#FBF9F5] py-8 lg:py-10 font-sans"
+        className="w-full border-b-[8px] border-[#0E4D1B] overflow-x-clip bg-[#FBF9F5] py-8 lg:py-10 font-sans"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
@@ -1386,7 +1394,6 @@ export default function QualityAndCertificationsPage() {
                   fill
                   unoptimized
                   sizes="(max-width: 1279px) 60vw, 62vw"
-                  decoding="async"
                   className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
                 />
               </div>
@@ -1398,7 +1405,6 @@ export default function QualityAndCertificationsPage() {
                   fill
                   unoptimized
                   sizes="100vw"
-                  decoding="async"
                   className="object-cover object-center"
                 />
               </div>

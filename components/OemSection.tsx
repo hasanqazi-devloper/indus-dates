@@ -58,9 +58,17 @@ const trustBarItems = [
 ];
 
 export default function PrivateLabelSection() {
+  const [imageError, setImageError] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -68,7 +76,7 @@ export default function PrivateLabelSection() {
   return (
     <section
       id="private-label"
-      className="w-full overflow-x-hidden border-b border-[#E5DEC9] bg-[#FBF9F5] py-6 sm:py-8 font-sans"
+      className="w-full overflow-x-clip border-b border-[#E5DEC9] bg-[#FBF9F5] py-6 sm:py-8 font-sans"
     >
       <style jsx>{`
         @keyframes oemCardEnter {
@@ -99,6 +107,15 @@ export default function PrivateLabelSection() {
           animation: oemShowcaseEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1)
             both;
           will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .oem-card-anim,
+          .oem-showcase-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
         }
       `}</style>
 
@@ -193,8 +210,7 @@ export default function PrivateLabelSection() {
             </div>
           </div>
 
-          {/* Right Column: Packaging Lineup Showcase (with CTA inside bottom-left bowl area) + Trust Cards Below (6 cols) */}
-          {/* Right Column: Packaging Lineup Showcase (with CTA below the bowl, no shadow) + Trust Cards Below (6 cols) */}
+          {/* Right Column: Packaging Lineup Showcase + Trust Cards Below (6 cols) */}
           <div
             style={{ animationDelay: mounted ? "120ms" : "0ms" }}
             className="oem-showcase-anim lg:col-span-6 flex flex-col justify-between gap-3"
@@ -206,15 +222,22 @@ export default function PrivateLabelSection() {
               />
 
               <div className="relative h-full w-full">
-                <Image
-                  src={PRIVATE_LABEL_PNG}
-                  alt="Your Brand custom private label dates packaging lineup including 10kg cartons, gift boxes, tubs, and pouches"
-                  fill
-                  priority
-                  decoding="async"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain object-center transition-transform duration-500 ease-out group-hover/box:scale-[1.02]"
-                />
+                {!imageError ? (
+                  <Image
+                    src={PRIVATE_LABEL_PNG}
+                    alt="Your Brand custom private label dates packaging lineup including 10kg cartons, gift boxes, tubs, and pouches"
+                    fill
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    onError={() => setImageError(true)}
+                    className="object-contain object-center transition-transform duration-500 ease-out group-hover/box:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-[#0E4D1B]/55">
+                    <Box className="h-10 w-10" strokeWidth={1.7} />
+                  </div>
+                )}
               </div>
 
               <Link
@@ -236,12 +259,15 @@ export default function PrivateLabelSection() {
                     style={{
                       animationDelay: mounted ? `${180 + idx * 55}ms` : "0ms",
                     }}
-                    className={`oem-card-anim group/trust flex flex-col items-center justify-center rounded-xl border border-[#E6DEC8] bg-white/90 px-2 py-2.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]/45 hover:bg-white hover:shadow-sm ${idx === trustBarItems.length - 1 ? "col-span-2 sm:col-span-1" : ""
-                      }`}
+                    className={`oem-card-anim group/trust flex flex-col items-center justify-center rounded-xl border border-[#E6DEC8] bg-white/90 px-2 py-2.5 text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E4D1B]/45 hover:bg-white hover:shadow-sm ${
+                      idx === trustBarItems.length - 1
+                        ? "col-span-2 sm:col-span-1"
+                        : ""
+                    }`}
                   >
                     <Icon
                       strokeWidth={1.9}
-                      className="h-5.5 w-5 text-[#0E4D1B] transition-transform duration-200 group-hover/trust:scale-110 group-hover/trust:text-[#8F3D19]"
+                      className="h-5 w-5 text-[#0E4D1B] transition-transform duration-200 group-hover/trust:scale-110 group-hover/trust:text-[#8F3D19]"
                     />
                     <span className="mt-1 text-[11px] font-extrabold leading-[1.2] text-[#111814]">
                       {item.line1}

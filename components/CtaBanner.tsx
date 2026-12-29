@@ -29,6 +29,13 @@ export default function ExportCtaBanner() {
   const [mobileImgError, setMobileImgError] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -36,7 +43,7 @@ export default function ExportCtaBanner() {
   return (
     <section
       id="export-cta"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
+      className="w-full overflow-x-clip bg-[#FBF9F5] py-5 sm:py-8 lg:py-9 font-sans"
     >
       <style jsx>{`
         @keyframes ctaBannerEnter {
@@ -67,6 +74,15 @@ export default function ExportCtaBanner() {
           animation: ctaHighlightEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1)
             both;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .cta-banner-anim,
+          .cta-highlight-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
+        }
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -79,7 +95,7 @@ export default function ExportCtaBanner() {
                 alt="Global container ship export banner"
                 fill
                 sizes="(max-width: 1279px) 60vw, 62vw"
-                priority
+                loading="lazy"
                 decoding="async"
                 onError={() => setDesktopImgError(true)}
                 className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
@@ -95,6 +111,7 @@ export default function ExportCtaBanner() {
                 alt="Global container ship export mobile banner"
                 fill
                 sizes="100vw"
+                loading="lazy"
                 decoding="async"
                 onError={() => setMobileImgError(true)}
                 className="object-cover object-center"
@@ -150,7 +167,7 @@ export default function ExportCtaBanner() {
                 {/* Action Buttons Directly Beside Heading */}
                 <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
                   <Link
-                    href="/contact#quote"
+                    href="/contact-us#quote-form"
                     className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
                   >
                     <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
@@ -161,7 +178,7 @@ export default function ExportCtaBanner() {
                   </Link>
 
                   <Link
-                    href="/contact"
+                    href="/contact-us"
                     className="group inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-white/40 bg-[#083814]/90 px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D227]/70 hover:bg-[#0B471A] active:scale-[0.98]"
                   >
                     <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">

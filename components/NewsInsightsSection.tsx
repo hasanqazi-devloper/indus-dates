@@ -49,6 +49,13 @@ export default function NewsInsightsSection() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setMounted(true);
+      return;
+    }
     const raf = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -56,7 +63,7 @@ export default function NewsInsightsSection() {
   return (
     <section
       id="news-insights"
-      className="w-full overflow-x-hidden bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
+      className="w-full overflow-x-clip bg-[#FBF9F5] border-y border-[#EAE4D7] py-8 sm:py-11 font-sans"
     >
       <style jsx>{`
         @keyframes newsCardEnter {
@@ -73,10 +80,18 @@ export default function NewsInsightsSection() {
           animation: newsCardEnter 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+        @media (prefers-reduced-motion: reduce) {
+          .news-card-anim {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+            will-change: auto;
+          }
+        }
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Header Matching Reference */}
+        {/* Centered Header */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 rounded-full bg-[#D9A136]" />
@@ -121,12 +136,13 @@ export default function NewsInsightsSection() {
                 <div>
                   {/* Top Image with Dark Green Category Pill */}
                   <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-[#E7DFC8]">
-                    {!hasImageError && (
+                    {!hasImageError ? (
                       <Image
                         src={article.image}
                         alt={article.title}
                         fill
                         sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                        loading="lazy"
                         decoding="async"
                         onError={() =>
                           setFailedImages((prev) => ({
@@ -136,6 +152,10 @@ export default function NewsInsightsSection() {
                         }
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                       />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#EFE8D6] text-[#0E4D1B]/45">
+                        <Newspaper className="h-9 w-9" strokeWidth={1.6} />
+                      </div>
                     )}
 
                     {/* Subtle Gloss Sweep on Hover */}
@@ -189,7 +209,7 @@ export default function NewsInsightsSection() {
             );
           })}
 
-          {/* 4th Card: Dark Green View More Card Matching Reference */}
+          {/* 4th Card: Dark Green View More Card */}
           <div
             style={{
               background:

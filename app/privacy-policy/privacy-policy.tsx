@@ -35,7 +35,7 @@ function useScrollReveal(threshold = 0.1) {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -258,8 +258,8 @@ function PolicyCard({ section }: { section: PolicySection }) {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#FBF9F5] text-[#141D17] font-sans">
-      <style jsx>{`
+    <main className="min-h-screen overflow-x-clip bg-[#FBF9F5] text-[#141D17] font-sans">
+      <style>{`
         @keyframes aboutReveal {
           0% {
             opacity: 0;
@@ -310,7 +310,7 @@ export default function PrivacyPolicyPage() {
 
       {/* HERO BANNER */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans">
-        {/* ================= MOBILE LAYOUT (< lg) ================= */}
+        {/* Mobile Layout (< lg) */}
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
@@ -318,7 +318,6 @@ export default function PrivacyPolicyPage() {
               alt="Indus Dates palm grove and Pakistani dates"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -337,10 +336,10 @@ export default function PrivacyPolicyPage() {
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
             </div>
 
-            <h1 className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
+            <p className="mt-1.5 font-serif text-[27px] sm:text-[31px] font-bold tracking-[-0.025em] leading-[1.08]">
               <span className="text-[#114E1D]">Privacy </span>
               <span className="text-[#8F3D19]">Policy</span>
-            </h1>
+            </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] text-[#F4B41A] shadow-2xs">
               Your Privacy Matters to Us
@@ -389,15 +388,14 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
 
-        {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-        <div className="hidden lg:block overflow-x-hidden">
+        {/* Desktop Layout (>= lg) */}
+        <div className="hidden lg:block overflow-x-clip">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
               src="/hero.jpg"
               alt="Indus Dates palm grove and Pakistani dates"
               fill
               priority
-              decoding="async"
               sizes="100vw"
               className="object-cover object-[76%_58%]"
             />
@@ -479,7 +477,7 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* POLICY HEADER & EQUAL 2-COLUMN CARDS */}
-      <section className="w-full border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="left">
             <div className="group relative mb-6 grid gap-4 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.1)] lg:grid-cols-12 lg:items-center">

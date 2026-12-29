@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -27,7 +27,7 @@ interface HeroSlide {
   headingLine2Brown?: string;
   headingLine3Brown?: string;
   pillBadge?: string;
-  description: React.ReactNode;
+  description: ReactNode;
   primaryCta: {
     label: string;
     href: string;
@@ -38,6 +38,7 @@ interface HeroSlide {
     href: string;
     withDownloadIcon?: boolean;
     isExternalAnchor?: boolean;
+    downloadHref?: string;
   };
   desktopImage: string;
   mobileImage: string;
@@ -75,9 +76,9 @@ const heroSlides: HeroSlide[] = [
     },
     secondaryCta: {
       label: "Download Product Catalog",
-      href: "#featured-aseel",
+      href: "/catalog.pdf",
+      downloadHref: "/catalog.pdf",
       withDownloadIcon: true,
-      isExternalAnchor: true,
     },
     desktopImage: "/hero1.jpeg",
     mobileImage: "/hero1.jpeg",
@@ -100,7 +101,7 @@ const heroSlides: HeroSlide[] = [
     },
     secondaryCta: {
       label: "Our Origin",
-      href: "/our-dates",
+      href: "/fresh-table-dates",
     },
     desktopImage: "/sec-hero.jpeg",
     mobileImage: "/sec-hero.jpeg",
@@ -118,8 +119,7 @@ const heroSlides: HeroSlide[] = [
       "We focus on careful product handling, quality inspection and reliable storage solutions to maintain product quality and meet international buyer requirements.",
     primaryCta: {
       label: "Our Quality Standards",
-      href: "#specifications",
-      isExternalAnchor: true,
+      href: "/quality-certification",
     },
     secondaryCta: {
       label: "Request a Quote",
@@ -220,12 +220,14 @@ function ActionButton({
   variant,
   withDownloadIcon,
   isExternalAnchor,
+  downloadHref,
 }: {
   label: string;
   href: string;
   variant: "primary" | "secondary";
   withDownloadIcon?: boolean;
   isExternalAnchor?: boolean;
+  downloadHref?: string;
 }) {
   const baseClass =
     variant === "primary"
@@ -249,6 +251,14 @@ function ActionButton({
       />
     </>
   );
+
+  if (downloadHref) {
+    return (
+      <a href={downloadHref} download className={baseClass}>
+        {content}
+      </a>
+    );
+  }
 
   if (isExternalAnchor) {
     return (
@@ -292,7 +302,7 @@ export default function Hero() {
       id="hero"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative z-0 w-full bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
+      className="relative z-0 w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7 font-sans"
     >
       {/* ================= MOBILE LAYOUT (< lg) ================= */}
       <div className="block lg:hidden w-full">
@@ -331,7 +341,7 @@ export default function Hero() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous hero slide"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95 cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -339,7 +349,7 @@ export default function Hero() {
             type="button"
             onClick={handleNext}
             aria-label="Next hero slide"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#111814] shadow-xs transition active:scale-95 cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -406,6 +416,7 @@ export default function Hero() {
                 variant="secondary"
                 withDownloadIcon={current.secondaryCta.withDownloadIcon}
                 isExternalAnchor={current.secondaryCta.isExternalAnchor}
+                downloadHref={current.secondaryCta.downloadHref}
               />
             </div>
           </div>
@@ -456,7 +467,7 @@ export default function Hero() {
       </div>
 
       {/* ================= DESKTOP LAYOUT (>= lg) ================= */}
-      <div className="hidden lg:block overflow-x-hidden">
+      <div className="hidden lg:block overflow-x-clip">
         <div className="relative min-h-[455px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
           {/* Smooth Horizontal Desktop Image Track */}
           <div
@@ -573,6 +584,7 @@ export default function Hero() {
                     variant="secondary"
                     withDownloadIcon={current.secondaryCta.withDownloadIcon}
                     isExternalAnchor={current.secondaryCta.isExternalAnchor}
+                    downloadHref={current.secondaryCta.downloadHref}
                   />
                 </div>
 
