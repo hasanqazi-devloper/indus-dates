@@ -681,7 +681,7 @@ export default function QualityAndCertificationsPage() {
                   </span>
                 </div>
               </div>
-              <div className="flex lg:hidden items-center gap-3 pt-2">
+              {/* <div className="flex lg:hidden items-center gap-3 pt-2">
                 <div className="w-1/2">
                   <PictureCard
                     src="/q&c/map.jpeg"
@@ -696,7 +696,7 @@ export default function QualityAndCertificationsPage() {
                     frameClass="h-24"
                   />
                 </div>
-              </div>
+              </div> */}
             </div>
 
             <div className="lg:col-span-3">
@@ -715,37 +715,37 @@ export default function QualityAndCertificationsPage() {
       {/* 04. HARVESTING & POST-HARVEST HANDLING */}
       <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-[#FBF9F5] py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="grid items-center gap-5 sm:gap-6 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <PictureCard
                 src="/q&c/Harvesting  Post Harvest 2.jpeg"
                 alt="Harvesting dates carefully in Pakistan"
                 tag="Harvest"
                 caption="Careful orchard picking"
-                frameClass="h-[195px]"
+                frameClass="aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:h-[195px]"
               />
             </div>
 
-            <div className="lg:col-span-9 space-y-4">
-              <div className="flex flex-col xl:flex-row xl:items-center gap-4">
-                <div className="xl:w-[40%] space-y-2">
+            <div className="min-w-0 space-y-4 lg:col-span-9">
+              <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
+                <div className="space-y-2 xl:w-[40%]">
                   <div className="flex items-center gap-2.5">
-                    <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
-                    <h2 className="font-sans text-[22px] sm:text-[26px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
+                    <span className="h-[3px] w-8 shrink-0 rounded-full bg-[#D9A136]" />
+                    <h2 className="font-sans text-[22px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B] sm:text-[26px]">
                       Harvesting &amp;{" "}
                       <span className="text-[#8F3D19]">Post-Harvest Handling</span>
                     </h2>
                   </div>
 
                   <div className="inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-1.5 shadow-2xs">
-                    <p className="text-[12.5px] sm:text-[13.5px] font-extrabold text-white leading-tight">
+                    <p className="text-[12.5px] font-extrabold leading-tight text-white sm:text-[13.5px]">
                       Preserving Natural Quality from{" "}
                       <span className="text-[#F4B41A]">Harvest to Processing.</span>
                     </p>
                   </div>
 
                   <div className="border-l-[3px] border-[#0E4D1B] pl-3.5">
-                    <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
+                    <p className="text-[12.5px] leading-[1.48] text-[#2B352E] sm:text-[13.5px]">
                       Careful harvesting and appropriate post-harvest handling play an
                       important role in preserving the natural quality, taste and
                       appearance of dates.
@@ -753,16 +753,16 @@ export default function QualityAndCertificationsPage() {
                   </div>
                 </div>
 
-                <div className="xl:w-[60%] flex items-stretch justify-between gap-1.5 overflow-x-auto py-1">
+                <div className="flex items-stretch justify-between gap-1.5 overflow-x-auto py-1 xl:w-[60%]">
                   {harvestingSteps.map((step, idx) => {
                     const Icon = step.icon;
                     return (
                       <div
                         key={step.label}
-                        className="flex items-center gap-1.5 shrink-0 xl:shrink xl:flex-1"
+                        className="flex shrink-0 items-center gap-1.5 xl:flex-1 xl:shrink"
                       >
                         <div
-                          className={`group flex h-full w-[112px] xl:w-full flex-col items-center justify-center rounded-2xl border border-[#EAE4D7] bg-white px-2 py-3 text-center shadow-[0_2px_6px_rgba(14,77,27,0.05)] ${cardAnim}`}
+                          className={`group flex h-full w-[112px] flex-col items-center justify-center rounded-2xl border border-[#EAE4D7] bg-white px-2 py-3 text-center shadow-[0_2px_6px_rgba(14,77,27,0.05)] xl:w-full ${cardAnim}`}
                         >
                           <Icon
                             strokeWidth={2.1}
@@ -785,41 +785,41 @@ export default function QualityAndCertificationsPage() {
         </ScrollReveal>
       </section>
 
-      {/* 05. QUALITY CONTROL & INSPECTION */}
-      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-10 lg:py-12">
+ {/* 05. QUALITY CONTROL & INSPECTION */}
+      <section className="w-full overflow-x-clip border-b border-[#EAE4D7] bg-white py-8 sm:py-10 lg:py-12">
         <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-3">
+          <div className="grid items-center gap-5 sm:gap-6 lg:grid-cols-12">
+            <div className="w-full min-w-0 lg:col-span-3">
               <PictureCard
                 src="/q&c/Quality Control Inspection 2.jpeg"
                 alt="Quality control inspection of dates"
                 tag="QC Line"
                 caption="Stage-wise sorting checks"
-                frameClass="h-[205px]"
+                frameClass="aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:h-[205px]"
               />
             </div>
 
-            <div className="lg:col-span-9 space-y-4">
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="h-[3px] w-8 rounded-full bg-[#D9A136]" />
-                    <h2 className="font-sans text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B]">
+            <div className="min-w-0 space-y-4 lg:col-span-9">
+              <div className="flex flex-col gap-3 sm:gap-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+                <div className="min-w-0 space-y-2">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <span className="h-[3px] w-6 shrink-0 rounded-full bg-[#D9A136] sm:w-8" />
+                    <h2 className="font-sans text-[20px] font-extrabold leading-tight tracking-[-0.025em] text-[#0E4D1B] sm:text-[28px]">
                       Quality Control &amp;{" "}
                       <span className="text-[#8F3D19]">Inspection</span>
                     </h2>
                   </div>
 
-                  <div className="inline-block rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-4 py-1.5 shadow-2xs">
-                    <p className="text-[13px] sm:text-[14.5px] font-extrabold text-white leading-tight">
+                  <div className="inline-flex max-w-full rounded-full bg-gradient-to-r from-[#072E11] via-[#0E4D1B] to-[#175C23] px-3.5 py-1.5 shadow-2xs sm:px-4">
+                    <p className="text-[12px] font-extrabold leading-snug text-white sm:text-[14.5px]">
                       Careful Inspection at{" "}
                       <span className="text-[#F4B41A]">Every Stage.</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="max-w-md border-l-[3px] border-[#0E4D1B] pl-3.5">
-                  <p className="text-[12.5px] sm:text-[13.5px] leading-[1.48] text-[#2B352E]">
+                <div className="max-w-full border-l-[3px] border-[#0E4D1B] pl-3 sm:max-w-md sm:pl-3.5">
+                  <p className="text-[12.5px] leading-[1.52] text-[#2B352E] sm:text-[13.5px] sm:leading-[1.48]">
                     Our quality control approach focuses on product selection, grading,
                     cleaning, inspection and final packaging checks to support
                     consistent product quality.
@@ -827,29 +827,30 @@ export default function QualityAndCertificationsPage() {
                 </div>
               </div>
 
-              <div className="flex items-stretch justify-between gap-1.5 overflow-x-auto py-1">
+              {/* Mobile: 2-col wrapped flow with step connectors; Tablet/Desktop: horizontal stepper */}
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:flex lg:items-stretch lg:justify-between lg:gap-1.5 lg:overflow-x-auto lg:pb-1 lg:pt-0.5">
                 {qcStages.map((stage, idx) => (
                   <div
                     key={stage.step}
-                    className="flex items-center gap-1.5 shrink-0 lg:shrink lg:flex-1"
+                    className="flex min-w-0 flex-col items-center gap-2 lg:flex-1 lg:flex-row lg:gap-1.5"
                   >
                     <div
-                      className={`group flex h-full w-[176px] lg:w-full flex-col justify-between rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] p-3 shadow-[0_2px_6px_rgba(14,77,27,0.05)] ${cardAnim}`}
+                      className={`group flex h-full w-full flex-col justify-between rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] p-3.5 shadow-[0_2px_6px_rgba(14,77,27,0.05)] sm:p-3 ${cardAnim}`}
                     >
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-start gap-2.5 lg:gap-2">
                         <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0E4D1B] text-[11px] font-extrabold text-[#F4B41A] transition-transform duration-300 group-hover:scale-110">
                           {stage.step}
                         </span>
-                        <h3 className="text-[12px] font-extrabold leading-tight text-[#111814]">
+                        <h3 className="text-[12.5px] font-extrabold leading-snug text-[#111814] lg:text-[12px] lg:leading-tight">
                           {stage.title}
                         </h3>
                       </div>
-                      <p className="mt-2 text-[11px] leading-[1.35] text-[#2B352E]">
+                      <p className="mt-2 text-[11.5px] leading-[1.45] text-[#2B352E] lg:text-[11px] lg:leading-[1.35]">
                         {stage.desc}
                       </p>
                     </div>
                     {idx < qcStages.length - 1 && (
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#8F3D19]" />
+                      <ArrowRight className="h-4 w-4 shrink-0 rotate-90 text-[#8F3D19] sm:hidden lg:rotate-0" />
                     )}
                   </div>
                 ))}
@@ -1062,9 +1063,8 @@ export default function QualityAndCertificationsPage() {
                     >
                       <Icon
                         strokeWidth={2.2}
-                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${
-                          isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
-                        }`}
+                        className={`h-8 w-8 transition-transform duration-300 group-hover:scale-110 ${isPest ? "text-[#8F3D19]" : "text-[#0E4D1B]"
+                          }`}
                       />
                       <h3 className="mt-2 text-[12px] font-extrabold leading-tight text-[#111814]">
                         {item.title}
@@ -1488,13 +1488,12 @@ export default function QualityAndCertificationsPage() {
                         return (
                           <div
                             key={item.label}
-                            className={`group/item flex items-center gap-1.5 text-left ${
-                              idx === 0
+                            className={`group/item flex items-center gap-1.5 text-left ${idx === 0
                                 ? "sm:pr-2.5"
                                 : idx === 3
                                   ? "sm:pl-2.5"
                                   : "sm:px-2.5"
-                            }`}
+                              }`}
                           >
                             <Icon
                               strokeWidth={2}
