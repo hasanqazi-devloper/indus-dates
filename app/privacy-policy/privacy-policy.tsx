@@ -314,7 +314,7 @@ export default function PrivacyPolicyPage() {
         <div className="block lg:hidden w-full">
           <div className="relative h-[215px] sm:h-[250px] w-full overflow-hidden bg-[#072E11]">
             <Image
-              src="/mobile-hero.jpg"
+              src="/hero1.jpeg"
               alt="Indus Dates palm grove and Pakistani dates"
               fill
               priority
@@ -392,7 +392,7 @@ export default function PrivacyPolicyPage() {
         <div className="hidden lg:block overflow-x-clip">
           <div className="relative min-h-[320px] xl:min-h-[340px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11]">
             <Image
-              src="/hero.jpg"
+              src="/hero1.jpeg"
               alt="Indus Dates palm grove and Pakistani dates"
               fill
               priority

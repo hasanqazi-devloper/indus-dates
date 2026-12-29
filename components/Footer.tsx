@@ -489,7 +489,7 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-start md:pl-4">
+            <div className="flex items-start md:pl-4">
                 <div className="flex w-fit max-w-full items-start gap-2 border-t border-white/20 pt-2.5 transition-colors duration-200 hover:border-[#F2D16B]/50">
                   <Factory className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2D16B]" />
                   <div>
@@ -497,7 +497,10 @@ export default function Footer() {
                       Dates Processing Plant:{" "}
                     </span>
                     <span className="text-[#DCE8DE]">
-                      Near Asia’s Largest Dates &amp; Chuhara Market, <br />
+                      Near Asia’s Largest Dates &amp; Chuhara Market,
+                      <span className="hidden md:inline">
+                        <br />
+                      </span>{" "}
                       N-5 National Highway, Rohri - 65170, District Sukkur,
                       Sindh, Pakistan.
                     </span>

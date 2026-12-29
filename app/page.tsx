@@ -26,10 +26,11 @@ export default function IndusDatesHomePage() {
       <ComplianceSection />
       <CertificationsSection />
       <QuoteSection />
-      <CtaBanner />
       <FaqSection />
       <TestimonialsSection />
       <NewsInsightsSection />
+      <CtaBanner />
+
     </div>
   );
 }
