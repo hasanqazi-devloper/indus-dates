@@ -191,8 +191,8 @@ export default function ExportCtaBanner() {
               </div>
 
               {/* Bottom 4-Item Tight Trust Strip */}
-              <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
-                <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
+            <div className="mt-3 w-full max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-2 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30 sm:w-fit sm:py-1.5">
+                <div className="grid grid-cols-1 gap-1.5 divide-y divide-white/15 xs:grid-cols-2 xs:gap-x-3 xs:gap-y-2 xs:divide-y-0 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
                   {highlights.map((item, idx) => {
                     const Icon = item.icon;
                     return (
@@ -201,19 +201,21 @@ export default function ExportCtaBanner() {
                         style={{
                           animationDelay: mounted ? `${idx * 70}ms` : "0ms",
                         }}
-                        className={`cta-highlight-anim group/item flex items-center gap-1.5 text-left ${
+                        className={`cta-highlight-anim group/item flex min-w-0 items-center gap-2 text-left ${
+                          idx > 0 ? "pt-1.5 xs:pt-0" : ""
+                        } ${
                           idx === 0
-                            ? "sm:pr-2.5"
+                            ? "sm:pr-2.5 sm:pt-0"
                             : idx === highlights.length - 1
-                              ? "sm:pl-2.5"
-                              : "sm:px-2.5"
+                              ? "sm:pl-2.5 sm:pt-0"
+                              : "sm:px-2.5 sm:pt-0"
                         }`}
                       >
                         <Icon
                           strokeWidth={2}
-                          className="h-5 w-5 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110"
+                          className="h-4 w-4 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110 sm:h-5 sm:w-5"
                         />
-                        <span className="whitespace-nowrap text-[12px] font-bold leading-none text-white">
+                        <span className="text-[11px] font-bold leading-snug text-white sm:whitespace-nowrap sm:text-[12px] sm:leading-none">
                           {item.label}
                         </span>
                       </div>

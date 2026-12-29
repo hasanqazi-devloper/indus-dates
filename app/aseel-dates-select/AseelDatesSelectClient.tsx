@@ -548,8 +548,8 @@ export default function AseelDatesSelectClient() {
                     type="button"
                     onClick={() => setActiveImgIndex(idx)}
                     className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-20 ${activeImgIndex === idx
-                        ? "border-[#D9A136] shadow-sm"
-                        : "border-[#EAE4D7] opacity-80 hover:opacity-100"
+                      ? "border-[#D9A136] shadow-sm"
+                      : "border-[#EAE4D7] opacity-80 hover:opacity-100"
                       }`}
                   >
                     <Image
@@ -1005,8 +1005,8 @@ export default function AseelDatesSelectClient() {
                   </div>
                 </div>
 
-                <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
+                <div className="mt-3 w-full max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-2 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30 sm:w-fit sm:py-1.5">
+                  <div className="grid grid-cols-1 gap-1.5 divide-y divide-white/15 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-y-0 sm:divide-white/20">
                     {[
                       { icon: Award, label: "Export Quality" },
                       { icon: Package, label: "Private Label (OEM)" },
@@ -1017,7 +1017,8 @@ export default function AseelDatesSelectClient() {
                       return (
                         <div
                           key={item.label}
-                          className={`group/item flex items-center gap-1.5 text-left ${idx === 0
+                          className={`group/item flex min-w-0 items-center gap-2 text-left ${idx > 0 ? "pt-1.5 sm:pt-0" : ""
+                            } ${idx === 0
                               ? "sm:pr-2.5"
                               : idx === 3
                                 ? "sm:pl-2.5"
@@ -1026,9 +1027,9 @@ export default function AseelDatesSelectClient() {
                         >
                           <Icon
                             strokeWidth={2}
-                            className="h-5 w-5 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110"
+                            className="h-4 w-4 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110 sm:h-5 sm:w-5"
                           />
-                          <span className="whitespace-nowrap text-[12px] font-bold leading-none text-white">
+                          <span className="text-[11px] font-bold leading-snug text-white sm:whitespace-nowrap sm:text-[12px] sm:leading-none">
                             {item.label}
                           </span>
                         </div>

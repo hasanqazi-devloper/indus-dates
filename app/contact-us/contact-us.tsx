@@ -1369,10 +1369,10 @@ export default function ContactUsPage() {
                     </div>
 
                     <h2 className="mt-1.5 text-[23px] font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
-                      LET&apos;S BUILD A SUCCESSFUL
+                      Let&apos;s Build a Successful
                       <br />
                       <span className="text-[#F5D227]">
-                        BUSINESS PARTNERSHIP
+                        Business Partnership
                       </span>
                     </h2>
 
@@ -1410,8 +1410,8 @@ export default function ContactUsPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 w-fit max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-1.5 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30">
-                  <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-white/20">
+                <div className="mt-3 w-full max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-2 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30 sm:w-fit sm:py-1.5">
+                  <div className="grid grid-cols-1 gap-1.5 divide-y divide-white/15 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-y-0 sm:divide-white/20">
                     {[
                       { icon: Handshake, label: "Long-Term Partnerships" },
                       { icon: Container, label: "Bulk & FCL Supply" },
@@ -1422,19 +1422,19 @@ export default function ContactUsPage() {
                       return (
                         <div
                           key={item.label}
-                          className={`group/item flex items-center gap-1.5 text-left ${
-                            idx === 0
+                          className={`group/item flex min-w-0 items-center gap-2 text-left ${idx > 0 ? "pt-1.5 sm:pt-0" : ""
+                            } ${idx === 0
                               ? "sm:pr-2.5"
                               : idx === 3
                                 ? "sm:pl-2.5"
                                 : "sm:px-2.5"
-                          }`}
+                            }`}
                         >
                           <Icon
                             strokeWidth={2}
-                            className="h-5 w-5 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110"
+                            className="h-4 w-4 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110 sm:h-5 sm:w-5"
                           />
-                          <span className="whitespace-nowrap text-[12px] font-bold leading-none text-white">
+                          <span className="text-[11px] font-bold leading-snug text-white sm:whitespace-nowrap sm:text-[12px] sm:leading-none">
                             {item.label}
                           </span>
                         </div>
