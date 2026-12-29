@@ -410,9 +410,9 @@ export default function Navbar() {
             <span className={underlineClass("/")} />
           </Link>
 
-          <Link href="/about-us" className={navLinkClass("/about-us")}>
+          <Link href="/about" className={navLinkClass("/about")}>
             <span>About Us</span>
-            <span className={underlineClass("/about-us")} />
+            <span className={underlineClass("/about")} />
           </Link>
 
           {/* Our Dates Cascading Dropdown */}
