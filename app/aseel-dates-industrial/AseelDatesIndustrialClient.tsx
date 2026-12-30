@@ -1,9 +1,1047 @@
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Aseel Dates Industrial",
-};
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Container,
+  Globe,
+  Handshake,
+  Home,
+  Infinity as InfinityIcon,
+  Layers,
+  Leaf,
+  Package,
+  ShieldCheck,
+  Ship,
+  Sparkles,
+} from "lucide-react";
 
-export default function aseeldatesindustrialPage() {
-  return <main>{/* Aseel Dates Industrial */}</main>;
+function useScrollReveal(threshold = 0.1) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return { ref, visible };
+}
+
+function ScrollReveal({
+  children,
+  className = "",
+  delay = 0,
+  direction = "up",
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  direction?: "up" | "left";
+}) {
+  const { ref, visible } = useScrollReveal();
+  const hiddenClass =
+    direction === "left" ? "about-hidden-left" : "about-hidden";
+  const visibleClass =
+    direction === "left" ? "about-visible-left" : "about-visible";
+
+  return (
+    <div
+      ref={ref}
+      style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      className={`h-full ${visible ? visibleClass : hiddenClass} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+const HERO_HIGHLIGHTS = [
+  { label: "Premium Select\nGrade", icon: Award },
+  { label: "Naturally\nSweet", icon: Sparkles },
+  { label: "Bulk Supply\n(FCL Only)", icon: Ship },
+  { label: "Worldwide\nExport", icon: Globe },
+];
+
+const GALLERY_IMAGES = [
+  {
+    src: "/hero.jpg",
+    alt: "Aseel Dates Select Grade – Main View",
+    label: "Select Grade",
+  },
+  {
+    src: "/dates/aseel-pitted.png",
+    alt: "Pitted Aseel Dates – Pit Removed",
+    label: "Pitted",
+  },
+  {
+    src: "/dates/aseel-unpitted.png",
+    alt: "Un-Pitted Aseel Dates – Natural Pit Intact",
+    label: "Un-Pitted",
+  },
+  {
+    src: "/mobile-hero.jpg",
+    alt: "Aseel Dates Select Grade Bulk Export",
+    label: "Bulk Export",
+  },
+];
+
+const KEY_FEATURES = [
+  { icon: Sparkles, label: "Naturally\nSweet" },
+  { icon: Award, label: "Premium\nSelect Grade" },
+  { icon: ShieldCheck, label: "Hygienic\nProcessing" },
+  { icon: Package, label: "Multiple\nPackaging Options" },
+  { icon: Layers, label: "Pitted & Un-Pitted\nOptions" },
+  { icon: InfinityIcon, label: "Bulk Export\n(FCL Only)" },
+];
+
+const BULK_PACKAGING = [
+  "10 KG Export Carton",
+  "12.5 KG Export Carton",
+  "20 KG Export Carton",
+  "Custom Packaging Upon Request",
+];
+
+const RETAIL_PACKAGING = [
+  "500 g Pouch",
+  "1 KG Box",
+  "2 KG Box",
+  "Custom Private Label Packaging",
+];
+
+const PRODUCT_SPECS = [
+  { label: "Product Name", value: "Aseel Dates – Select Grade" },
+  { label: "Origin", value: "Pakistan" },
+  { label: "Growing Region", value: "Khairpur, Sindh" },
+  { label: "Variety", value: "Aseel" },
+  { label: "Grade", value: "Select" },
+  { label: "Product Category", value: "Conventional Dates" },
+  { label: "Product Form", value: "Pitted / Un-pitted" },
+  { label: "Product Type", value: "Semi-Dry" },
+  { label: "Colour", value: "Brown to Dark Brown" },
+  { label: "Taste", value: "Naturally Sweet" },
+  { label: "Texture", value: "Soft, Semi-Dry" },
+  { label: "Pitted Fruit Count", value: "75–85 Pieces per lb" },
+  { label: "Un-Pitted Fruit Count", value: "60–65 Pieces per lb" },
+  { label: "Moisture", value: "Supplier Target Below 16%" },
+  { label: "Total Aflatoxin", value: "≤ 4 PPB" },
+  { label: "pH", value: "5.0–6.5" },
+  { label: "Water Activity (Aw)", value: "≤ 0.65" },
+  { label: "Salmonella", value: "Absent in 25g" },
+  { label: "E. coli", value: "≤ 10 CFU/g" },
+  { label: "Yeast & Mold", value: "≤ 1,000 CFU/g" },
+  { label: "Total Plate Count (TPC)", value: "≤ 10,000 CFU/g" },
+  { label: "Listeria monocytogenes", value: "Absent in 25g" },
+  { label: "Coliform", value: "≤ 10 CFU/g" },
+  { label: "Shelf Life", value: "To Be Confirmed" },
+  { label: "Storage", value: "Cool & Dry Place" },
+  { label: "Packaging", value: "Bulk Cartons / Retail Pouches" },
+  { label: "Private Label", value: "Available Upon Agreement" },
+  {
+    label: "Minimum Order Quantity (MOQ)",
+    value: "1 × 40-Foot Container (Standard MOQ); 20-Foot Container (Available on Request)",
+  },
+];
+
+const KEY_BENEFITS = [
+  "Rich in Natural Energy",
+  "Source of Dietary Fibre",
+  "Naturally Sweet Flavour",
+  "Contains Naturally Occurring Minerals",
+  "Versatile for Food Manufacturing",
+];
+
+const APPLICATIONS = [
+  {
+    title: "Direct Consumption",
+    description:
+      "Suitable for everyday consumption, retail distribution and whole-fruit applications.",
+    img: "/mobile-hero.jpg",
+  },
+  {
+    title: "Food & Beverage Industry",
+    description:
+      "Suitable for selected food formulations, dairy applications and date-based products.",
+    img: "/dates/aseel-pitted.png",
+  },
+  {
+    title: "Bakery & Confectionery",
+    description:
+      "Ideal for bakery products, confectionery, chocolate applications and sweet preparations.",
+    img: "/dates/aseel-unpitted.png",
+  },
+  {
+    title: "Snacks & Healthy Foods",
+    description:
+      "Suitable for snack bars, cereals and date-based snack products.",
+    img: "/hero.jpg",
+  },
+];
+
+const RELATED_DATES = [
+  {
+    title: "Aseel Dates – GAQ",
+    href: "/our-dates/pakistani-dates/aseel-dates/gaq",
+    img: "/dates/aseel-pitted.png",
+  },
+  {
+    title: "Aseel Dates – FAQ",
+    href: "/our-dates/pakistani-dates/aseel-dates/faq",
+    img: "/dates/aseel-unpitted.png",
+  },
+  {
+    title: "Begum Jungi (BJ)",
+    href: "/our-dates/pakistani-dates/begum-jungi",
+    img: "/mobile-hero.jpg",
+  },
+  {
+    title: "Turbat Mix (T-Mix)",
+    href: "/our-dates/pakistani-dates/turbat-mix",
+    img: "/hero.jpg",
+  },
+];
+
+export default function AseelDatesSelectClient() {
+  const [activeImgIndex, setActiveImgIndex] = useState(0);
+
+  const handlePrev = () => {
+    setActiveImgIndex((prev) =>
+      prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setActiveImgIndex((prev) =>
+      prev === GALLERY_IMAGES.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const activeImage = GALLERY_IMAGES[activeImgIndex];
+
+  return (
+    <main className="min-h-screen w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
+      <style>{`
+        @keyframes aboutReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        @keyframes aboutRevealLeft {
+          0% {
+            opacity: 0;
+            transform: translate3d(-18px, 0, 0) scale(0.99);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+        }
+        .about-hidden {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.99);
+        }
+        .about-hidden-left {
+          opacity: 0;
+          transform: translate3d(-18px, 0, 0) scale(0.99);
+        }
+        .about-visible {
+          animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        .about-visible-left {
+          animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: transform, opacity;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-hidden,
+          .about-hidden-left,
+          .about-visible,
+          .about-visible-left {
+            opacity: 1 !important;
+            transform: none !important;
+            animation: none !important;
+          }
+        }
+      `}</style>
+
+      {/* Breadcrumb Strip */}
+      {/* <nav
+        aria-label="Breadcrumb"
+        className="border-b border-[#EAE4D7] bg-white"
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto whitespace-nowrap px-4 py-2.5 text-[11.5px] font-semibold text-[#5C665F] sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 hover:text-[#0E4D1B]"
+          >
+            <Home className="h-3.5 w-3.5 text-[#0E4D1B]" />
+            <span>Home</span>
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-[#9AA39D]" />
+          <Link href="/our-dates" className="hover:text-[#0E4D1B]">
+            Our Dates
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-[#9AA39D]" />
+          <Link
+            href="/our-dates/pakistani-dates"
+            className="hover:text-[#0E4D1B]"
+          >
+            Pakistani Dates
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-[#9AA39D]" />
+          <Link
+            href="/our-dates/pakistani-dates/aseel-dates"
+            className="hover:text-[#0E4D1B]"
+          >
+            Aseel Dates
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-[#9AA39D]" />
+          <span className="font-bold text-[#7A3B12]">Select Grade</span>
+        </div>
+      </nav> */}
+
+      {/* 1. Site-Consistent Hero Banner */}
+      <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7">
+        {/* MOBILE LAYOUT (< lg) */}
+        <div className="block w-full lg:hidden">
+          <div className="relative h-[215px] w-full overflow-hidden bg-[#072E11] sm:h-[250px]">
+            <Image
+              src="/hero1.jpeg"
+              alt="Aseel Dates Select Grade Pakistani Export"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-[#072E11]/85 via-[#072E11]/35 to-transparent"
+            />
+          </div>
+
+          <div className="relative z-20 mx-auto max-w-xl px-4 pt-2 text-center">
+            <div className="inline-flex items-center justify-center gap-2">
+              <span className="h-[2px] w-4 bg-[#E6A03C]" />
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#111814]">
+                PAKISTANI DATES
+              </span>
+              <span className="h-[2px] w-4 bg-[#E6A03C]" />
+            </div>
+
+            <p className="mt-1.5 font-serif text-[28px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[32px]">
+              <span className="text-[#114E1D]">Aseel Dates </span>
+              <span className="text-[#8F3D19]">Select Grade</span>
+            </p>
+
+            <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold text-[#F4B41A] shadow-2xs sm:text-[11px]">
+              Premium Pakistani Aseel Dates
+            </div>
+
+            <p className="mt-1.5 text-[11.5px] font-bold text-[#0E4D1B]">
+              Premium Quality · Naturally Sweet · Semi-Dry Dates · Export Ready
+            </p>
+
+            <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#1C2620]">
+              Carefully selected from Pakistan&apos;s renowned date-growing
+              regions, offering naturally sweet flavour, characteristic brown
+              colour and semi-dry texture for international wholesalers,
+              distributors and food businesses.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <Link
+                href="/contact-us#quote-form"
+                className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+              >
+                <span>Request a Quote</span>
+                <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+              </Link>
+              <a
+                href="#specs"
+                className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+              >
+                <span>View Specifications</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+              </a>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3 text-left shadow-2xs">
+              {HERO_HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="group/mob flex items-center gap-2.5 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] px-2.5 py-2 transition-colors duration-200 hover:border-[#D9A136]/60"
+                  >
+                    <Icon
+                      strokeWidth={1.9}
+                      className="h-5 w-5 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/mob:scale-110"
+                    />
+                    <span className="whitespace-pre-line text-[11px] font-extrabold leading-tight text-[#111814]">
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* DESKTOP LAYOUT (>= lg) */}
+        <div className="hidden lg:block">
+          <div className="relative min-h-[320px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11] xl:min-h-[340px]">
+            <Image
+              src="/hero1.jpeg"
+              alt="Aseel Dates Select Grade palm grove and export selection"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[76%_58%]"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[5]"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(6,44,15,0.97) 0%, rgba(10,64,22,0.92) 36%, rgba(10,64,22,0.48) 54%, rgba(10,64,22,0) 68%)",
+              }}
+            />
+
+            <div className="relative z-10 mx-auto flex min-h-[320px] max-w-7xl items-center px-14 pt-6 pb-12 xl:min-h-[340px]">
+              <div className="about-visible max-w-[510px] space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="h-[2px] w-5 bg-[#E6A03C]" />
+                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#F4B41A]">
+                    PAKISTANI DATES
+                  </span>
+                </div>
+
+                <h1 className="font-serif text-[40px] font-bold leading-[1.08] tracking-[-0.025em] xl:text-[44px]">
+                  <span className="text-white">Aseel Dates </span>
+                  <span className="text-[#F4B41A]">Select Grade</span>
+                </h1>
+
+                <div className="inline-block rounded-full border border-[#F4B41A]/35 bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold text-[#F4B41A] shadow-2xs">
+                  Premium Pakistani Aseel Dates
+                </div>
+
+                <p className="text-[11.5px] font-bold tracking-wide text-[#F5D227]">
+                  Premium Quality · Naturally Sweet · Semi-Dry Dates · Export Ready
+                </p>
+
+                <p className="text-[13px] leading-[1.48] text-[#E5EFE7]">
+                  Carefully selected from Pakistan&apos;s renowned date-growing
+                  regions, offering naturally sweet flavour, characteristic brown
+                  colour and semi-dry texture for international wholesalers,
+                  distributors and food businesses.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <Link
+                    href="/contact-us#quote-form"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#F4B41A]/40 bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
+                  >
+                    <span>Request a Quote</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                  </Link>
+                  <a
+                    href="#specs"
+                    className="group/btn inline-flex items-center gap-1.5 rounded-md border border-white/50 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4B41A] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+                  >
+                    <span>View Specifications</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-20 mx-auto -mt-7 max-w-6xl px-8">
+            <div className="grid grid-cols-4 divide-x divide-[#EAE4D7] rounded-xl border border-[#EAE4D7] bg-white px-2 py-3 shadow-[0_4px_16px_rgba(10,41,18,0.05)] transition-shadow duration-300 hover:shadow-[0_10px_24px_rgba(10,41,18,0.08)]">
+              {HERO_HIGHLIGHTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="group/desk flex items-center justify-center gap-2.5 px-3.5 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <Icon
+                      strokeWidth={1.9}
+                      className="h-7 w-7 shrink-0 text-[#175C23] transition-transform duration-200 group-hover/desk:scale-110 group-hover/desk:text-[#8F3D19]"
+                    />
+                    <span className="whitespace-pre-line text-[11.5px] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#111814] transition-colors duration-200 group-hover/desk:text-[#0E4D1B]">
+                      {item.label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* 2. Product Overview & Gallery + Pitted / Un-Pitted Cards */}
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Gallery */}
+          <ScrollReveal direction="left" className="lg:col-span-6">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:h-[360px]">
+              <Image
+                src={activeImage.src}
+                alt={activeImage.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center transition-all duration-300"
+              />
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous image"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+
+              <div className="grid flex-1 grid-cols-4 gap-2">
+                {GALLERY_IMAGES.map((img, idx) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setActiveImgIndex(idx)}
+                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-20 ${activeImgIndex === idx
+                      ? "border-[#D9A136] shadow-sm"
+                      : "border-[#EAE4D7] opacity-80 hover:opacity-100"
+                      }`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="140px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next image"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </ScrollReveal>
+
+          {/* Overview & Variant Cards */}
+          <ScrollReveal className="lg:col-span-6">
+            <div className="flex items-center gap-2.5">
+              <span className="h-[3px] w-7 rounded-full bg-[#D9A136]" />
+              <h2 className="font-sans text-[26px] font-extrabold tracking-tight text-[#0E4D1B] sm:text-[32px]">
+                Aseel Dates –{" "}
+                <span className="text-[#8F3D19]">Select Grade</span>
+              </h2>
+            </div>
+
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-[#2B352E]">
+              Our Aseel Dates – Select Grade are sourced from Pakistan,
+              particularly the renowned Khairpur region of Sindh. Recognized for
+              their naturally sweet taste, oval shape and brown to dark-brown
+              appearance, these semi-dry dates are suitable for retail,
+              wholesale distribution and food manufacturing.
+            </p>
+            <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#2B352E]">
+              Available in Pitted and Un-Pitted forms, they offer versatile
+              applications for direct consumption, bakery, confectionery, snack
+              bars, cereals and industrial food processing.
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {/* Pitted Card */}
+              <article className="group relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <div className="relative mx-auto h-32 w-full">
+                  <Image
+                    src="/dates/aseel-pitted.png"
+                    alt="Pitted Aseel Dates"
+                    fill
+                    sizes="240px"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="mt-2 rounded-lg bg-[#FAF6EE] border border-[#EAE4D7] py-1.5 text-center text-[13px] font-extrabold text-[#0E4D1B]">
+                  Pitted Aseel Dates
+                </div>
+                <ul className="mt-3 space-y-1.5 text-[12px] font-semibold text-[#1A241E]">
+                  {[
+                    "Pit Removed",
+                    "Ready for Food Applications",
+                    "Suitable for Industrial Processing",
+                    "Ideal for Bakery & Confectionery",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0E4D1B]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+
+              {/* Un-Pitted Card */}
+              <article className="group relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <div className="relative mx-auto h-32 w-full">
+                  <Image
+                    src="/dates/aseel-unpitted.png"
+                    alt="Un-Pitted Aseel Dates"
+                    fill
+                    sizes="240px"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="mt-2 rounded-lg bg-[#FEF3C7] border border-[#E6A03C]/35 py-1.5 text-center text-[13px] font-extrabold text-[#7A3B12]">
+                  Un-Pitted Aseel Dates
+                </div>
+                <ul className="mt-3 space-y-1.5 text-[12px] font-semibold text-[#1A241E]">
+                  {[
+                    "Natural Pit Intact",
+                    "Whole-Fruit Form",
+                    "Suitable for Retail & Wholesale",
+                    "Ideal for Direct Consumption",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#8F3D19]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 3. Key Features Bar */}
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[#EAE4D7]">
+          {KEY_FEATURES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                className="flex flex-col items-center gap-1.5 px-2 text-center"
+              >
+                <Icon className="h-6 w-6 text-[#0E4D1B]" />
+                <span className="whitespace-pre-line text-[11.5px] font-extrabold leading-tight text-[#141C17]">
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. Packaging Options + Product Specification Sheet */}
+      <section
+        id="specs"
+        className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
+      >
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          {/* Packaging Options */}
+          <ScrollReveal className="lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
+                <h2 className="font-serif text-[20px] font-bold">
+                  Packaging Options
+                </h2>
+                <p className="text-[11.5px] text-[#DCECD9]">
+                  Flexible Packaging for Global Markets
+                </p>
+              </div>
+
+              <div className="space-y-4 p-5">
+                <div className="relative h-44 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
+                  <Image
+                    src="/dates/packaging-showcase.jpg"
+                    alt="Indus Dates Bulk and Retail Packaging Options"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3.5">
+                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#0E4D1B]">
+                    Bulk Export Packaging
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
+                    {BULK_PACKAGING.map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0E4D1B]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3.5">
+                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#8F3D19]">
+                    Retail Packaging
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
+                    {RETAIL_PACKAGING.map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#8F3D19]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="text-[11.5px] font-medium italic text-[#5C665F]">
+                  Packaging availability is subject to confirmation for the
+                  selected product form.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Product Specification Sheet */}
+          <ScrollReveal delay={80} className="lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
+                <h2 className="font-serif text-[20px] font-bold">
+                  Product Specification Sheet | Aseel Dates – Select Grade
+                </h2>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse text-left text-[12.5px]">
+                  <thead>
+                    <tr className="border-b border-[#EAE4D7] bg-[#FAF6EE] text-[#0E4D1B]">
+                      <th className="px-4 py-2.5 font-extrabold">Parameter</th>
+                      <th className="px-4 py-2.5 font-extrabold">
+                        Specification
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#EFEAE0]">
+                    {PRODUCT_SPECS.map((row) => (
+                      <tr key={row.label} className="hover:bg-[#FCFBF8]">
+                        <td className="px-4 py-2 font-extrabold text-[#141C17]">
+                          {row.label}
+                        </td>
+                        <td className="px-4 py-2 font-semibold text-[#2B352E]">
+                          {row.value}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="border-t border-[#EAE4D7] bg-[#FAF6EE] px-5 py-3.5 text-[11.5px] leading-[1.6] text-[#2B352E]">
+                <p className="font-extrabold text-[#0E4D1B]">
+                  Note: Quality &amp; Compliance
+                </p>
+                <p className="mt-0.5">
+                  Product specifications are for reference only and are based on
+                  supplier data. Final specifications are confirmed through
+                  sample approval, independent SGS laboratory testing and
+                  Certificate of Analysis (COA) verification, subject to buyer
+                  requirements and destination-market regulations.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 5. Key Benefits + Applications / Ideal Use */}
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <ScrollReveal className="lg:col-span-4">
+            <div className="h-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
+                <h2 className="font-serif text-[19px] font-bold">
+                  Key Benefits
+                </h2>
+              </div>
+              <ul className="space-y-2.5 p-5 text-[13px] font-semibold text-[#1A241E]">
+                {KEY_BENEFITS.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0E4D1B]" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal delay={80} className="lg:col-span-8">
+            <div className="h-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
+                <h2 className="font-serif text-[19px] font-bold">
+                  Applications / Ideal Use
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
+                {APPLICATIONS.map((app) => (
+                  <article
+                    key={app.title}
+                    className="flex flex-col rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3 text-center transition-all hover:border-[#D9A136]"
+                  >
+                    <div className="relative h-24 w-full overflow-hidden rounded-lg bg-white">
+                      <Image
+                        src={app.img}
+                        alt={app.title}
+                        fill
+                        sizes="180px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <h3 className="mt-2.5 text-[12.5px] font-extrabold leading-tight text-[#0E4D1B]">
+                      {app.title}
+                    </h3>
+                    <p className="mt-1 text-[11.5px] leading-[1.45] text-[#2B352E]">
+                      {app.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 6. Explore More Pakistani Dates */}
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-1 border-b-2 border-[#EAE4D7] pb-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-2">
+            <Leaf className="h-5 w-5 text-[#0E4D1B]" />
+            <h2 className="font-serif text-[24px] font-bold text-[#0E4D1B] sm:text-[28px]">
+              Explore Our Premium{" "}
+              <span className="text-[#8F3D19]">Pakistani Dates</span>
+            </h2>
+          </div>
+          <p className="text-[12.5px] font-medium text-[#5C665F]">
+            Discover our range of carefully selected Pakistani dates for
+            international wholesale and export markets.
+          </p>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {RELATED_DATES.map((item) => (
+            <article
+              key={item.title}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 text-center shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <div className="relative mx-auto h-32 w-full">
+                <Image
+                  src={item.img}
+                  alt={item.title}
+                  fill
+                  sizes="240px"
+                  className="object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <h3 className="mt-3 text-[14px] font-extrabold text-[#141C17]">
+                {item.title}
+              </h3>
+              <Link
+                href={item.href}
+                className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0E4D1B] px-4 py-2 text-[12px] font-bold text-white transition hover:bg-[#093813]"
+              >
+                <span>View Product</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. Site-Consistent Final CTA Banner */}
+      <section
+        id="export-cta"
+        className="w-full overflow-x-clip bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
+            <div className="pointer-events-none hidden h-full w-[58%] select-none lg:absolute lg:top-0 lg:right-0 lg:block lg:w-[60%] xl:w-[62%]">
+              <Image
+                src="/cta-banner.jpg"
+                alt="Container vessel at port for bulk export"
+                fill
+                sizes="(max-width: 1279px) 60vw, 62vw"
+                loading="lazy"
+                decoding="async"
+                className="object-cover object-[85%_center] transition-transform duration-700 ease-out group-hover/banner:scale-[1.03]"
+              />
+            </div>
+
+            <div className="pointer-events-none absolute inset-0 block h-full w-full scale-105 select-none opacity-25 lg:hidden">
+              <Image
+                src="/cta-mobile.jpg"
+                alt="Container vessel at port for bulk export"
+                fill
+                sizes="100vw"
+                loading="lazy"
+                decoding="async"
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div
+              aria-hidden="true"
+              style={{
+                background:
+                  "linear-gradient(90deg, #062C0F 0%, #0A4016 42%, rgba(10,64,22,0.85) 54%, rgba(10,64,22,0.12) 68%, rgba(10,64,22,0.0) 100%)",
+              }}
+              className="pointer-events-none absolute inset-0 z-0"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-1000 ease-out group-hover/banner:translate-x-full"
+            />
+
+            <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:px-9 lg:py-7">
+              <div className="w-full max-w-full space-y-4 lg:w-fit">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-5">
+                  <div className="max-w-[420px] text-left">
+                    <div className="flex items-center gap-2">
+                      <span className="h-[2.5px] w-4 rounded-full bg-[#E11D2A] transition-all duration-300 group-hover/banner:w-6" />
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/95 sm:text-[11px]">
+                        BULK EXPORT &amp; FCL ORDERS
+                      </span>
+                    </div>
+
+                    <h2 className="mt-1.5 font-serif text-[23px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
+                      Request a Quote for Aseel Dates – Select Grade
+                    </h2>
+
+                    <p className="mt-1.5 text-[11.5px] font-medium leading-[1.45] text-[#E5EFE7] sm:text-[12.5px]">
+                      Looking to source premium Aseel Dates from Pakistan?
+                      Connect with Indus Dates for competitive wholesale pricing,
+                      customized packaging and reliable export supply.
+                    </p>
+                  </div>
+
+                  <div className="hidden h-24 w-[1px] shrink-0 bg-white/25 lg:block" />
+
+                  <div className="flex shrink-0 flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
+                    <Link
+                      href="/contact-us#quote-form"
+                      className="group/btn inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-[#FF6B74]/70 bg-gradient-to-r from-[#E11D2A] to-[#B9121D] px-4 py-2.5 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
+                        <Handshake className="h-3.5 w-3.5 shrink-0 text-white transition-transform duration-200 group-hover/btn:-translate-y-0.5" />
+                        <span>Request a Quote</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    </Link>
+
+                    <Link
+                      href="/contact-us"
+                      className="group/btn inline-flex min-w-[205px] items-center justify-between gap-3 rounded-lg border border-white/40 bg-[#083814]/90 px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F5D227]/70 hover:bg-[#0B471A] active:scale-[0.98]"
+                    >
+                      <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.04em] sm:text-[11.5px]">
+                        <Container className="h-3.5 w-3.5 shrink-0 text-[#86EFAC] transition-transform duration-200 group-hover/btn:scale-110" />
+                        <span>Contact Export Team</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="mt-3 w-full max-w-full rounded-lg border border-white/20 bg-[#06280E]/85 px-2.5 py-2 backdrop-blur-[2px] transition-colors duration-200 group-hover/banner:border-white/30 sm:w-fit sm:py-1.5">
+                  <div className="grid grid-cols-1 gap-1.5 divide-y divide-white/15 sm:flex sm:items-center sm:gap-0 sm:divide-x sm:divide-y-0 sm:divide-white/20">
+                    {[
+                      { icon: Award, label: "Export Quality" },
+                      { icon: Package, label: "Private Label (OEM)" },
+                      { icon: Ship, label: "Worldwide Shipping" },
+                      { icon: ShieldCheck, label: "Dedicated Export Support" },
+                    ].map((item, idx) => {
+                      const Icon = item.icon;
+                      return (
+                        <div
+                          key={item.label}
+                          className={`group/item flex min-w-0 items-center gap-2 text-left ${idx > 0 ? "pt-1.5 sm:pt-0" : ""
+                            } ${idx === 0
+                              ? "sm:pr-2.5"
+                              : idx === 3
+                                ? "sm:pl-2.5"
+                                : "sm:px-2.5"
+                            }`}
+                        >
+                          <Icon
+                            strokeWidth={2}
+                            className="h-4 w-4 shrink-0 text-[#F5D227] transition-transform duration-200 group-hover/item:scale-110 sm:h-5 sm:w-5"
+                          />
+                          <span className="text-[11px] font-bold leading-snug text-white sm:whitespace-nowrap sm:text-[12px] sm:leading-none">
+                            {item.label}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
