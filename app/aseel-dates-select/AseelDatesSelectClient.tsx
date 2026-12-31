@@ -209,7 +209,20 @@ const KEY_FEATURES = [
   { icon: Layers, label: "Pitted & Un-Pitted\nOptions" },
   { icon: InfinityIcon, label: "Bulk Export\n(FCL Only)" },
 ];
-
+const QUICK_SPECS = [
+  {
+    label: "Origin & Region",
+    value: "Khairpur, Sindh Pakistan",
+  },
+  {
+    label: "Count & Moisture",
+    value: "75–85/lb • Pitted • Below 16%",
+  },
+  {
+    label: "Standard MOQ",
+    value: "1 × 40ft FCL",
+  },
+];
 const BULK_PACKAGING = [
   "10 KG Export Carton",
   "12.5 KG Export Carton",
@@ -224,20 +237,20 @@ const RETAIL_PACKAGING = [
   "Custom Private Label Packaging",
 ];
 
-const QUICK_SPECS = [
-  {
-    label: "Origin & Region",
-    value: "Pakistan · Khairpur, Sindh",
-  },
-  {
-    label: "Count & Moisture",
-    value: "75–85/lb Pitted · < 16% Target",
-  },
-  {
-    label: "Standard MOQ",
-    value: "1 × 40ft FCL (20ft on Request)",
-  },
-];
+// const QUICK_SPECS = [
+//   {
+//     label: "Origin & Region",
+//     value: "Pakistan · Khairpur, Sindh",
+//   },
+//   {
+//     label: "Count & Moisture",
+//     value: "75–85/lb Pitted · < 16% Target",
+//   },
+//   {
+//     label: "Standard MOQ",
+//     value: "1 × 40ft FCL (20ft on Request)",
+//   },
+// ];
 
 const PRODUCT_SPECS = [
   { label: "Product Name", value: "Aseel Dates – Select Grade" },
@@ -641,7 +654,7 @@ export default function AseelDatesSelectClient() {
         </div>
       </header>
 
-     {/* 2. Product Overview & Gallery */}
+      {/* 2. Product Overview & Gallery */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
           {/* Gallery */}
@@ -672,11 +685,10 @@ export default function AseelDatesSelectClient() {
                     key={img.src}
                     type="button"
                     onClick={() => setActiveImgIndex(idx)}
-                    className={`relative h-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-16 ${
-                      activeImgIndex === idx
+                    className={`relative h-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-16 ${activeImgIndex === idx
                         ? "border-[#D9A136] shadow-sm"
                         : "border-[#EAE4D7] opacity-80 hover:opacity-100"
-                    }`}
+                      }`}
                   >
                     <Image
                       src={img.src}
@@ -810,7 +822,7 @@ export default function AseelDatesSelectClient() {
         </div>
       </section>
 
-      {/* 4. Product Specification Sheet & 5. Packaging & Supply Options */}
+   {/* 4. Product Specification Sheet & 5. Packaging & Supply Options */}
       <section
         id="specs"
         className="mx-auto max-w-7xl space-y-6 px-4 pb-10 sm:px-6 lg:px-8"
@@ -827,9 +839,10 @@ export default function AseelDatesSelectClient() {
                 />
 
                 <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
-                  Key commercial parameters for Aseel Dates – Select Grade are
-                  summarized below. Expand the sheet here for full lab values or
-                  request the complete COA directly on WhatsApp.
+                  Explore the key commercial specifications of Aseel Dates –
+                  Select Grade, including origin, size, moisture and export
+                  requirements. View the product specifications below or contact
+                  us on WhatsApp to request the complete specification sheet.
                 </p>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -860,8 +873,9 @@ export default function AseelDatesSelectClient() {
                       {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${sheetOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 transition-transform ${
+                        sheetOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -962,8 +976,11 @@ export default function AseelDatesSelectClient() {
                 />
 
                 <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
-                  Flexible bulk export cartons and retail private-label formats
-                  designed for international wholesale and distribution needs.
+                  Explore flexible packaging options for Aseel Dates – Select
+                  Grade, including export bulk cartons, retail formats and
+                  private-label solutions. Contact us to discuss your packaging
+                  requirements and explore customized solutions for your
+                  business.
                 </p>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -972,7 +989,7 @@ export default function AseelDatesSelectClient() {
                       Bulk Export Packaging
                     </p>
                     <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
-                      10, 12.5 &amp; 20 KG Cartons
+                      10 KG, 12.5 KG &amp; 20 KG Cartons
                     </p>
                   </div>
                   <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
@@ -980,7 +997,7 @@ export default function AseelDatesSelectClient() {
                       Retail Packaging
                     </p>
                     <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
-                      500 g Pouch · 1 &amp; 2 KG Box
+                      500 g Pouch · 1 KG &amp; 2 KG Box
                     </p>
                   </div>
                   <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
@@ -1006,8 +1023,9 @@ export default function AseelDatesSelectClient() {
                         : "View Packaging Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${packagingOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 transition-transform ${
+                        packagingOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -1245,7 +1263,7 @@ export default function AseelDatesSelectClient() {
         </ScrollReveal>
       </section>
 
-    {/* 9. Export Documentation & 10. Quality Assurance & Certifications */}
+      {/* 9. Export Documentation & 10. Quality Assurance & Certifications */}
       <section
         id="export-docs-certifications"
         aria-label="Export documentation and certifications for Aseel Dates – Select Grade"
