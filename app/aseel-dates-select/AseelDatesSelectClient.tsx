@@ -674,11 +674,10 @@ export default function AseelDatesSelectClient() {
                     key={img.src}
                     type="button"
                     onClick={() => setActiveImgIndex(idx)}
-                    className={`relative h-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-20 ${
-                      activeImgIndex === idx
+                    className={`relative h-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-20 ${activeImgIndex === idx
                         ? "border-[#D9A136] shadow-sm"
                         : "border-[#EAE4D7] opacity-80 hover:opacity-100"
-                    }`}
+                      }`}
                   >
                     <Image
                       src={img.src}
@@ -860,9 +859,8 @@ export default function AseelDatesSelectClient() {
                       {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        sheetOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform ${sheetOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -1007,9 +1005,8 @@ export default function AseelDatesSelectClient() {
                         : "View Packaging Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        packagingOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform ${packagingOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -1132,99 +1129,116 @@ export default function AseelDatesSelectClient() {
       >
         <ScrollReveal>
           <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] lg:p-6">
-            <div className="flex flex-col gap-2 border-b border-[#EAE4D7] pb-4 sm:flex-row sm:items-end sm:justify-between">
+            {/* Heading */}
+            <div>
               <SectionHeading
                 eyebrow="EXPORT & SUPPLY PROCESS"
                 title="Export Order"
                 accent="Process"
               />
-              <p className="text-[13px] font-medium text-[#5C665F]">
+              <p className="mt-1.5 text-[13px] font-medium text-[#2B352E] sm:text-[14px]">
                 A simple process from initial inquiry to international shipment.
               </p>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {EXPORT_STEPS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.step}
-                    className="flex items-start gap-3 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-4 transition-colors hover:border-[#D9A136]"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0E4D1B] text-white">
-                      <Icon className="h-5 w-5 text-[#F4B41A]" />
-                    </div>
-                    <div>
-                      <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-[#7A3B12]">
-                        {item.step}.
-                      </p>
-                      <h3 className="text-[13.5px] font-extrabold text-[#141C17]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-[12px] leading-[1.5] text-[#2B352E]">
+            {/* Top Grid: Left Ship Image + Right 6 Steps (3x2) */}
+            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+              <div className="lg:col-span-4">
+                <div className="relative h-56 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-64 lg:h-full lg:min-h-[252px]">
+                  <Image
+                    src="/cta-banner.jpg"
+                    alt="Container vessel at port for bulk export"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+                {EXPORT_STEPS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="flex flex-col justify-start rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/80 p-3.5 transition-colors hover:border-[#D9A136] hover:bg-white"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#0E4D1B]/20 bg-[#0E4D1B]/10 text-[#0E4D1B]">
+                          <Icon className="h-4 w-4 text-[#0E4D1B]" />
+                        </div>
+                        <h3 className="text-[12.5px] font-extrabold leading-[1.25] text-[#141C17]">
+                          <span className="text-[#0E4D1B]">{item.step}.</span>{" "}
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-[11.5px] leading-[1.48] text-[#2B352E]">
                         {item.description}
                       </p>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom Strip: 3 Terms + 2 CTA Buttons */}
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/55 p-3.5 xl:flex-row xl:items-center xl:justify-between">
+              <div className="grid grid-cols-1 gap-3 divide-y divide-[#EAE4D7] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="flex items-start gap-2.5 pt-0 sm:px-2 first:sm:pl-0">
+                  <Container className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div>
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Minimum Order Quantity (MOQ)
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                      1 × 40-Foot Container (Standard MOQ)
+                      <br />
+                      20-Foot Container (Available on Request).
+                    </p>
                   </div>
-                );
-              })}
-            </div>
+                </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3.5">
-                <Container className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]" />
-                <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#7A3B12]">
-                    Minimum Order Quantity (MOQ)
-                  </p>
-                  <p className="mt-0.5 text-[12px] font-semibold text-[#141C17]">
-                    1 × 40-Foot Container (Standard MOQ)
-                  </p>
-                  <p className="text-[11.5px] text-[#2B352E]">
-                    20-Foot Container (Available on Request).
-                  </p>
+                <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
+                  <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div>
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Shipping Timeline
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                      Confirmed according to order and shipping arrangements.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
+                  <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div>
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Payment Terms
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                      As mutually agreed.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3.5">
-                <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]" />
-                <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#7A3B12]">
-                    Shipping Timeline
-                  </p>
-                  <p className="mt-0.5 text-[12px] font-semibold text-[#141C17]">
-                    Confirmed according to order and shipping arrangements.
-                  </p>
-                </div>
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center xl:shrink-0">
+                <Link
+                  href="/contact-us#quote-form"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#093813]"
+                >
+                  <span>Request a Quote</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
+                </Link>
+                <Link
+                  href="/contact-us"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0E4D1B]/30 bg-white px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:border-[#0E4D1B] hover:bg-[#FAF6EE]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                  <span>Contact Export Team</span>
+                </Link>
               </div>
-
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#EAE4D7] bg-white p-3.5">
-                <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-[#0E4D1B]" />
-                <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#7A3B12]">
-                    Payment Terms
-                  </p>
-                  <p className="mt-0.5 text-[12px] font-semibold text-[#141C17]">
-                    As mutually agreed.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
-              <Link
-                href="/contact-us#quote-form"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0E4D1B] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#093813]"
-              >
-                <span>Request a Quote</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
-              </Link>
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#7A3B12]/60 bg-[#FAF6EE] px-5 py-2.5 text-xs font-bold text-[#7A3B12] transition hover:border-[#7A3B12] hover:bg-white"
-              >
-                <span>Contact Export Team</span>
-              </Link>
             </div>
           </div>
         </ScrollReveal>
@@ -1500,15 +1514,13 @@ export default function AseelDatesSelectClient() {
                       return (
                         <div
                           key={item.label}
-                          className={`group/item flex min-w-0 items-center gap-2 text-left ${
-                            idx > 0 ? "pt-1.5 sm:pt-0" : ""
-                          } ${
-                            idx === 0
+                          className={`group/item flex min-w-0 items-center gap-2 text-left ${idx > 0 ? "pt-1.5 sm:pt-0" : ""
+                            } ${idx === 0
                               ? "sm:pr-2.5"
                               : idx === 3
                                 ? "sm:pl-2.5"
                                 : "sm:px-2.5"
-                          }`}
+                            }`}
                         >
                           <Icon
                             strokeWidth={2}
