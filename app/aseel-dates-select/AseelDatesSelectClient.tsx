@@ -69,11 +69,19 @@ function ScrollReveal({
   className = "",
   delay = 0,
   direction = "up",
+  onMouseEnter,
+  onMouseLeave,
+  onFocusCapture,
+  onBlurCapture,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   direction?: "up" | "left";
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+  onFocusCapture?: () => void;
+  onBlurCapture?: () => void;
 }) {
   const { ref, visible } = useScrollReveal();
   const hiddenClass =
@@ -85,6 +93,10 @@ function ScrollReveal({
     <div
       ref={ref}
       style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onFocusCapture={onFocusCapture}
+      onBlurCapture={onBlurCapture}
       className={`h-full ${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
@@ -180,22 +192,22 @@ const HERO_HIGHLIGHTS = [
 
 const GALLERY_IMAGES = [
   {
-    src: "/dates/01.Main Card Pitted Aseel Dates Select.jpeg",
+    src: "/dates/3.   Aseel Dates Select.jpeg",
     alt: "Aseel Dates Select Grade – Main View",
     label: "Select Grade",
   },
   {
-    src: "/dates/02.   Main Card Un-Pitted Aseel Dates Select.jpeg",
+    src: "/dates/5.   Pitted Aseel Dates Select   2.jpeg",
     alt: "Pitted Aseel Dates – Pit Removed",
     label: "Pitted",
   },
   {
-    src: "/dates/3.   Aseel Dates Select.jpeg",
+    src: "/dates/01.Main Card Pitted Aseel Dates Select.jpeg",
     alt: "Un-Pitted Aseel Dates – Natural Pit Intact",
     label: "Un-Pitted",
   },
   {
-    src: "/dates/5.   Pitted Aseel Dates Select   2.jpeg",
+    src: "/dates/7.   UN-Pitted Aseel Dates Select 2.jpeg",
     alt: "Aseel Dates Select Grade Bulk Export",
     label: "Bulk Export",
   },
@@ -207,7 +219,7 @@ const KEY_FEATURES = [
   { icon: ShieldCheck, label: "Hygienic\nProcessing" },
   { icon: Package, label: "Multiple\nPackaging Options" },
   { icon: Layers, label: "Pitted & Un-Pitted\nOptions" },
-  { icon: InfinityIcon, label: "Bulk Export\n(FCL Only)" },
+  { icon: Ship, label: "Bulk Export\n(FCL Only)" },
 ];
 const QUICK_SPECS = [
   {
@@ -220,7 +232,7 @@ const QUICK_SPECS = [
   },
   {
     label: "Standard MOQ",
-    value: "1 × 40ft FCL",
+    value: "1 × 40ft FCL ,  1 × 20ft FCL ",
   },
 ];
 const BULK_PACKAGING = [
@@ -236,21 +248,6 @@ const RETAIL_PACKAGING = [
   "2 KG Box",
   "Custom Private Label Packaging",
 ];
-
-// const QUICK_SPECS = [
-//   {
-//     label: "Origin & Region",
-//     value: "Pakistan · Khairpur, Sindh",
-//   },
-//   {
-//     label: "Count & Moisture",
-//     value: "75–85/lb Pitted · < 16% Target",
-//   },
-//   {
-//     label: "Standard MOQ",
-//     value: "1 × 40ft FCL (20ft on Request)",
-//   },
-// ];
 
 const PRODUCT_SPECS = [
   { label: "Product Name", value: "Aseel Dates – Select Grade" },
@@ -387,29 +384,91 @@ const RELATED_DATES = [
 
 export default function AseelDatesSelectClient() {
   const [activeImgIndex, setActiveImgIndex] = useState(0);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const [timerResetKey, setTimerResetKey] = useState(0);
   const [packagingOpen, setPackagingOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [failedCerts, setFailedCerts] = useState<Record<string, boolean>>({});
 
   const loopCertLogos = [...CERT_SLIDER_LOGOS, ...CERT_SLIDER_LOGOS];
 
+  useEffect(() => {
+    if (GALLERY_IMAGES.length <= 1 || isGalleryPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveImgIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [isGalleryPaused, timerResetKey]);
+
   const handlePrev = () => {
     setActiveImgIndex((prev) =>
       prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1
     );
+    setTimerResetKey((k) => k + 1);
   };
 
   const handleNext = () => {
     setActiveImgIndex((prev) =>
       prev === GALLERY_IMAGES.length - 1 ? 0 : prev + 1
     );
+    setTimerResetKey((k) => k + 1);
   };
 
   const activeImage = GALLERY_IMAGES[activeImgIndex];
 
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
-      <style>{`
+    <style>{`
+        @keyframes specBtnBumpWiggle {
+          0%, 76%, 100% {
+            transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+          }
+          79% {
+            transform: translate3d(0, -4px, 0) scale(1.035) rotate(-1.4deg);
+          }
+          83% {
+            transform: translate3d(0, 1px, 0) scale(0.985) rotate(1.4deg);
+          }
+          87% {
+            transform: translate3d(0, -3px, 0) scale(1.02) rotate(-1deg);
+          }
+          91% {
+            transform: translate3d(0, 0, 0) scale(1) rotate(0.8deg);
+          }
+          95% {
+            transform: translate3d(0, -1.5px, 0) scale(1.01) rotate(-0.4deg);
+          }
+        }
+
+        @keyframes specBtnShine {
+          0%, 72% {
+            transform: translateX(-140%) skewX(-20deg);
+          }
+          100% {
+            transform: translateX(260%) skewX(-20deg);
+          }
+        }
+
+        @keyframes specBtnNudge {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(2px);
+          }
+        }
+
+        @keyframes specBtnPulse {
+          0%, 100% {
+            box-shadow: 0 4px 12px rgba(122, 59, 18, 0.25), 0 0 0 0 rgba(244, 180, 26, 0.45);
+          }
+          50% {
+            box-shadow: 0 6px 16px rgba(122, 59, 18, 0.35), 0 0 0 6px rgba(244, 180, 26, 0);
+          }
+        }
+
         @keyframes aboutReveal {
           0% {
             opacity: 0;
@@ -420,6 +479,7 @@ export default function AseelDatesSelectClient() {
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
+
         @keyframes aboutRevealLeft {
           0% {
             opacity: 0;
@@ -430,36 +490,74 @@ export default function AseelDatesSelectClient() {
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
+
         @keyframes docsCertMarquee {
-          0% { transform: translate3d(0%, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
+          0% {
+            transform: translate3d(0%, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
         }
+
+        .spec-btn-bump {
+          animation: specBtnBumpWiggle 2.8s ease-in-out infinite;
+          transform-origin: center center;
+          will-change: transform;
+        }
+
+        .spec-btn-bump:hover {
+          animation-play-state: paused;
+        }
+
+        .spec-btn-attract {
+          animation: specBtnPulse 2.4s ease-in-out infinite;
+        }
+
+        .spec-btn-shine {
+          animation: specBtnShine 3.2s ease-in-out infinite;
+        }
+
+        .spec-btn-nudge {
+          animation: specBtnNudge 1.4s ease-in-out infinite;
+        }
+
         .about-hidden {
           opacity: 0;
           transform: translate3d(0, 16px, 0) scale(0.99);
         }
+
         .about-hidden-left {
           opacity: 0;
           transform: translate3d(-18px, 0, 0) scale(0.99);
         }
+
         .about-visible {
           animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+
         .about-visible-left {
           animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+
         .docs-cert-track {
           display: flex;
           width: max-content;
           animation: docsCertMarquee 32s linear infinite;
           will-change: transform;
         }
+
         .docs-cert-wrap:hover .docs-cert-track {
           animation-play-state: paused;
         }
+
         @media (prefers-reduced-motion: reduce) {
+          .spec-btn-bump,
+          .spec-btn-attract,
+          .spec-btn-shine,
+          .spec-btn-nudge,
           .about-hidden,
           .about-hidden-left,
           .about-visible,
@@ -655,11 +753,18 @@ export default function AseelDatesSelectClient() {
       </header>
 
       {/* 2. Product Overview & Gallery */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           {/* Gallery */}
-          <ScrollReveal direction="left" className="flex flex-col lg:col-span-6">
-            <div className="relative h-[260px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:h-[340px] lg:flex-1 lg:min-h-[340px]">
+          <ScrollReveal
+            direction="left"
+            onMouseEnter={() => setIsGalleryPaused(true)}
+            onMouseLeave={() => setIsGalleryPaused(false)}
+            onFocusCapture={() => setIsGalleryPaused(true)}
+            onBlurCapture={() => setIsGalleryPaused(false)}
+            className="flex h-full flex-col lg:col-span-6"
+          >
+            <div className="relative min-h-[260px] w-full flex-1 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:min-h-[340px]">
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}
@@ -674,18 +779,21 @@ export default function AseelDatesSelectClient() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous image"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="grid flex-1 grid-cols-4 gap-2">
+              <div className="grid flex-1 grid-cols-4 gap-2.5">
                 {GALLERY_IMAGES.map((img, idx) => (
                   <button
                     key={img.src}
                     type="button"
-                    onClick={() => setActiveImgIndex(idx)}
-                    className={`relative h-14 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-16 ${activeImgIndex === idx
+                    onClick={() => {
+                      setActiveImgIndex(idx);
+                      setTimerResetKey((k) => k + 1);
+                    }}
+                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-20 lg:h-[88px] ${activeImgIndex === idx
                         ? "border-[#D9A136] shadow-sm"
                         : "border-[#EAE4D7] opacity-80 hover:opacity-100"
                       }`}
@@ -705,7 +813,7 @@ export default function AseelDatesSelectClient() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next image"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -713,32 +821,32 @@ export default function AseelDatesSelectClient() {
           </ScrollReveal>
 
           {/* Overview & Variant Cards */}
-          <ScrollReveal className="flex flex-col justify-between lg:col-span-6">
+          <ScrollReveal className="flex h-full flex-col justify-between lg:col-span-6">
             <div>
               <SectionHeading title="Aseel Dates –" accent="Select Grade" />
 
-              <p className="mt-2.5 text-[13px] leading-[1.6] text-[#2B352E]">
+              <p className="mt-2 text-[12.5px] leading-[1.55] text-[#2B352E]">
                 Our Aseel Dates – Select Grade are sourced from Pakistan,
                 particularly the renowned Khairpur region of Sindh. Recognized for
                 their naturally sweet taste, oval shape and brown to dark-brown
                 appearance, these semi-dry dates are suitable for retail,
                 wholesale distribution and food manufacturing.
               </p>
-              <p className="mt-2 text-[13px] leading-[1.6] text-[#2B352E]">
+              <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#2B352E]">
                 Available in Pitted and Un-Pitted forms, they offer versatile
                 applications for direct consumption, bakery, confectionery, snack
                 bars, cereals and industrial food processing.
               </p>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {/* Pitted Card */}
               <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
+                <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
                     src="/dates/5.   Pitted Aseel Dates Select   2.jpeg"
                     alt="Pitted Aseel Dates"
@@ -747,10 +855,10 @@ export default function AseelDatesSelectClient() {
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-2 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] py-1 text-center text-[12.5px] font-extrabold text-[#0E4D1B]">
+                <div className="mt-2 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] py-1 text-center text-[12px] font-extrabold text-[#0E4D1B]">
                   Pitted Aseel Dates
                 </div>
-                <ul className="mt-2.5 space-y-1 text-[11.5px] font-semibold text-[#1A241E]">
+                <ul className="mt-2 space-y-1 text-[11px] font-semibold text-[#1A241E]">
                   {[
                     "Pit Removed",
                     "Ready for Food Applications",
@@ -771,7 +879,7 @@ export default function AseelDatesSelectClient() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
+                <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
                     src="/dates/6.   UN-Pitted Aseel Dates Select  1.jpeg"
                     alt="Un-Pitted Aseel Dates"
@@ -780,10 +888,10 @@ export default function AseelDatesSelectClient() {
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-2 rounded-lg border border-[#E6A03C]/35 bg-[#FEF3C7] py-1 text-center text-[12.5px] font-extrabold text-[#7A3B12]">
+                <div className="mt-2 rounded-lg border border-[#E6A03C]/35 bg-[#FEF3C7] py-1 text-center text-[12px] font-extrabold text-[#7A3B12]">
                   Un-Pitted Aseel Dates
                 </div>
-                <ul className="mt-2.5 space-y-1 text-[11.5px] font-semibold text-[#1A241E]">
+                <ul className="mt-2 space-y-1 text-[11px] font-semibold text-[#1A241E]">
                   {[
                     "Natural Pit Intact",
                     "Whole-Fruit Form",
@@ -822,7 +930,7 @@ export default function AseelDatesSelectClient() {
         </div>
       </section>
 
-   {/* 4. Product Specification Sheet & 5. Packaging & Supply Options */}
+      {/* 4. Product Specification Sheet & 5. Packaging & Supply Options */}
       <section
         id="specs"
         className="mx-auto max-w-7xl space-y-6 px-4 pb-10 sm:px-6 lg:px-8"
@@ -841,8 +949,7 @@ export default function AseelDatesSelectClient() {
                 <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
                   Explore the key commercial specifications of Aseel Dates –
                   Select Grade, including origin, size, moisture and export
-                  requirements. View the product specifications below or contact
-                  us on WhatsApp to request the complete specification sheet.
+                  requirements. View the product specifications below and contact our team to request the complete product specification sheet and further details.
                 </p>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -862,22 +969,22 @@ export default function AseelDatesSelectClient() {
                 </div>
 
                 <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button
-                    type="button"
-                    aria-expanded={sheetOpen}
-                    onClick={() => setSheetOpen((prev) => !prev)}
-                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#7A3B12] px-4 py-2.5 text-xs font-bold text-white transition hover:brightness-105"
-                  >
-                    <FileSpreadsheet className="h-4 w-4 text-[#F4B41A]" />
-                    <span>
-                      {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        sheetOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+                <button
+  type="button"
+  aria-expanded={sheetOpen}
+  onClick={() => setSheetOpen((prev) => !prev)}
+  className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${
+    !sheetOpen ? "spec-btn-bump" : ""
+  }`}
+>
+  <FileSpreadsheet className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/spec:scale-110" />
+  <span>{sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}</span>
+  <ChevronDown
+    className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${
+      sheetOpen ? "rotate-180" : ""
+    }`}
+  />
+</button>
 
                   <a
                     href={buildWaLink(
@@ -1023,9 +1130,8 @@ export default function AseelDatesSelectClient() {
                         : "View Packaging Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        packagingOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform ${packagingOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
