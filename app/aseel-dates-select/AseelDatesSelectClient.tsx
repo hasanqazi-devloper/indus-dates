@@ -201,22 +201,22 @@ const HERO_HIGHLIGHTS = [
 
 const GALLERY_IMAGES = [
   {
-    src: "/dates/3.   Aseel Dates Select.jpeg",
+    src: "/dates/aseel-select/3.   Aseel Dates Select.jpeg",
     alt: "Aseel Dates Select Grade – Main View",
     label: "Select Grade",
   },
   {
-    src: "/dates/5.   Pitted Aseel Dates Select   2.jpeg",
+    src: "/dates/aseel-select/5.   Pitted Aseel Dates Select   2.jpeg",
     alt: "Pitted Aseel Dates – Pit Removed",
     label: "Pitted",
   },
   {
-    src: "/dates/01.Main Card Pitted Aseel Dates Select.jpeg",
+    src: "/dates/aseel-select/01.Main Card Pitted Aseel Dates Select.jpeg",
     alt: "Un-Pitted Aseel Dates – Natural Pit Intact",
     label: "Un-Pitted",
   },
   {
-    src: "/dates/7.   UN-Pitted Aseel Dates Select 2.jpeg",
+    src: "/dates/aseel-select/7.   UN-Pitted Aseel Dates Select 2.jpeg",
     alt: "Aseel Dates Select Grade Bulk Export",
     label: "Bulk Export",
   },
@@ -348,25 +348,25 @@ const APPLICATIONS = [
     title: "Direct Consumption",
     description:
       "Suitable for everyday consumption, retail distribution and whole-fruit applications.",
-    img: "/mobile-hero.jpg",
+    img: "/dates/aseel-select/Direct Consumption Indus Dates.jpeg",
   },
   {
     title: "Food & Beverage Industry",
     description:
       "Suitable for selected food formulations, dairy applications and date-based products.",
-    img: "/dates/aseel-pitted.png",
+    img: "/dates/aseel-select/Food Beverage Industry Indus Dates.jpeg",
   },
   {
     title: "Bakery & Confectionery",
     description:
       "Ideal for bakery products, confectionery, chocolate applications and sweet preparations.",
-    img: "/dates/aseel-unpitted.png",
+    img: "/dates/aseel-select/Bakery  Confectionery Indus Dates.jpeg",
   },
   {
     title: "Snacks & Healthy Foods",
     description:
       "Suitable for snack bars, cereals and date-based snack products.",
-    img: "/hero.jpg",
+    img: "/dates/aseel-select/Snaks  Healthy Foods Indus Dates.jpeg",
   },
 ];
 
@@ -374,12 +374,12 @@ const RELATED_DATES = [
   {
     title: "Aseel Dates – GAQ",
     href: "/our-dates/pakistani-dates/aseel-dates/gaq",
-    img: "/dates/aseel-pitted.png",
+    img: "/dates/aseel-select/aseel-pitted.png",
   },
   {
     title: "Aseel Dates – FAQ",
     href: "/our-dates/pakistani-dates/aseel-dates/faq",
-    img: "/dates/aseel-unpitted.png",
+    img: "/dates/aseel-select/aseel-unpitted.png",
   },
   {
     title: "Begum Jungi (BJ)",
@@ -588,7 +588,7 @@ export default function AseelDatesSelectClient() {
         <div className="block w-full lg:hidden">
           <div className="relative h-[215px] w-full overflow-hidden bg-[#072E11] sm:h-[250px]">
             <Image
-              src="/dates/00.   Hero Banner Aseel Dates Select.jpeg"
+              src="/dates/aseel-select/00.   Hero Banner Aseel Dates Select.jpeg"
               alt="Aseel Dates Select Grade Pakistani Export"
               fill
               priority
@@ -673,7 +673,7 @@ export default function AseelDatesSelectClient() {
         <div className="hidden lg:block">
           <div className="relative min-h-[320px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11] xl:min-h-[340px]">
             <Image
-              src="/hero1.jpeg"
+              src="/dates/aseel-select/00.   Hero Banner Aseel Dates Select.jpeg"
               alt="Aseel Dates Select Grade palm grove and export selection"
               fill
               priority
@@ -860,7 +860,7 @@ export default function AseelDatesSelectClient() {
                 />
                 <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/5.   Pitted Aseel Dates Select   2.jpeg"
+                    src="/dates/aseel-select/5.   Pitted Aseel Dates Select   2.jpeg"
                     alt="Pitted Aseel Dates"
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
@@ -893,7 +893,7 @@ export default function AseelDatesSelectClient() {
                 />
                 <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/6.   UN-Pitted Aseel Dates Select  1.jpeg"
+                    src="/dates/aseel-select/6.   UN-Pitted Aseel Dates Select  1.jpeg"
                     alt="Un-Pitted Aseel Dates"
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
@@ -1016,14 +1016,12 @@ export default function AseelDatesSelectClient() {
                 </div>
               </div>
 
-              <div className="order-1 lg:order-2 lg:col-span-5">
-                <div className="relative h-52 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-60">
-                  <Image
-                    src="/q&c/Quality Control Inspection 2.jpeg"
-                    alt="Quality control inspection for Aseel Dates Select Grade"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
+         <div className="order-1 lg:order-2 lg:col-span-5">
+                <div className="mx-auto w-fit max-w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
+                  <img
+                    src="/dates/aseel-select/Product Specification Sheet.jpeg"
+                    alt="Product Specification Sheet for Aseel Dates Select Grade"
+                    className="block max-h-[260px] w-auto max-w-full object-contain"
                   />
                 </div>
               </div>
