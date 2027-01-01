@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -16,7 +17,6 @@ import {
   FileSpreadsheet,
   Globe,
   Handshake,
-  Infinity as InfinityIcon,
   Layers,
   Leaf,
   MessageCircle,
@@ -24,6 +24,7 @@ import {
   ShieldCheck,
   Ship,
   Sparkles,
+  Wallet,
 } from "lucide-react";
 
 function useScrollReveal(threshold = 0.1) {
@@ -67,11 +68,19 @@ function ScrollReveal({
   className = "",
   delay = 0,
   direction = "up",
+  onMouseEnter,
+  onMouseLeave,
+  onFocusCapture,
+  onBlurCapture,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   direction?: "up" | "left";
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
+  onFocusCapture?: () => void;
+  onBlurCapture?: () => void;
 }) {
   const { ref, visible } = useScrollReveal();
   const hiddenClass =
@@ -83,9 +92,51 @@ function ScrollReveal({
     <div
       ref={ref}
       style={{ animationDelay: visible ? `${delay}ms` : "0ms" }}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onFocusCapture={onFocusCapture}
+      onBlurCapture={onBlurCapture}
       className={`h-full ${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
+    </div>
+  );
+}
+
+function SectionHeading({
+  title,
+  accent,
+  eyebrow,
+  as = "h2",
+  className = "",
+}: {
+  title: string;
+  accent?: string;
+  eyebrow?: string;
+  as?: "h1" | "h2";
+  className?: string;
+}) {
+  const Tag = as;
+
+  return (
+    <div className={className}>
+      {eyebrow ? (
+        <p className="mb-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
+          {eyebrow}
+        </p>
+      ) : null}
+      <div className="flex items-center gap-2.5">
+        <span className="h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+        <Tag className="font-sans text-[24px] font-extrabold tracking-tight text-[#0E4D1B] sm:text-[30px] lg:text-[32px]">
+          {title}
+          {accent ? (
+            <>
+              {" "}
+              <span className="text-[#8F3D19]">{accent}</span>
+            </>
+          ) : null}
+        </Tag>
+      </div>
     </div>
   );
 }
@@ -99,14 +150,22 @@ function buildWaLink(text: string) {
 const CERTIFICATION_FOLDER = "/certification";
 
 const EXPORT_DOCS_CHECKLIST = [
+  "Proforma Invoice (PI)",
+  "Sales Contract / Purchase Order",
   "Commercial Invoice",
-  "Phytosanitary Certificate (when required)",
   "Packing List",
-  "Health Certificate (when required)",
-  "Bill of Lading / Air Waybill",
-  "Fumigation Certificate (when required)",
-  "Certificate of Origin",
-  "COA & SGS Inspection (on request)",
+  "Export Goods Declaration (GD)",
+  "Certificate of Origin (COO)",
+  "Phytosanitary Certificate",
+  "Fumigation Certificate",
+  "Certificate of Analysis (COA)",
+  "Weight Certificate",
+  "Quality Certificate",
+  "Halal & Kosher Certificate",
+  "Insurance Certificate (for CIF shipments)",
+  "Bill of Lading (B/L) – Sea Freight",
+  "Air Waybill (AWB) – Air Freight",
+  "Other Destination-Specific Certificates",
 ];
 
 const CERT_SLIDER_LOGOS = [
@@ -116,50 +175,75 @@ const CERT_SLIDER_LOGOS = [
   { id: "iso9001", fileName: "ISO.png", label: "ISO 9001:2015" },
   { id: "haccp", fileName: "4.HACCP.png", label: "HACCP" },
   { id: "brcgs", fileName: "5.BRCGS.png", label: "BRCGS" },
+  { id: "usda-organic", fileName: "usda.jpeg", label: "USDA Organic" },
   { id: "fda", fileName: "6.FDA.png", label: "FDA" },
   { id: "ocs", fileName: "7.ORGANIC CONTENT STANDARD.png", label: "OCS" },
+  {
+    id: "phytosanitary",
+    fileName: "8.PHYTOSANITARY CERTIFICATE.png",
+    label: "PHYTOSANITARY",
+  },
+  { id: "nafsa", fileName: "9.NAFSA.png", label: "NAFSA" },
+  { id: "coo", fileName: "origin.png", label: "COO" },
   { id: "gmp", fileName: "10.GOOD MANUFACTURING PRACTICE.png", label: "GMP" },
   { id: "fssc22000", fileName: "11.FSSC 22000.png", label: "FSSC 22000" },
+  { id: "pcsir", fileName: "12.PCSIR.png", label: "PCSIR" },
+  { id: "nmip", fileName: "13.NMIP.png", label: "NMIP" },
   { id: "sgs", fileName: "14.SGS.png", label: "SGS" },
 ];
 
 const HERO_HIGHLIGHTS = [
-  { label: "Premium Select\nGrade", icon: Award },
-  { label: "Naturally\nSweet", icon: Sparkles },
+  { label: "Industrial Grade\nSupply", icon: Award },
+  { label: "Processing-Oriented\nQuality", icon: Sparkles },
   { label: "Bulk Supply\n(FCL Only)", icon: Ship },
   { label: "Worldwide\nExport", icon: Globe },
 ];
 
 const GALLERY_IMAGES = [
   {
-    src: "/hero.jpg",
-    alt: "Aseel Dates Select Grade – Main View",
-    label: "Select Grade",
+    src: "/dates/industrial/00.   Aseel Dates Industrial Main Product Page Image.jpeg",
+    alt: "Aseel Dates Industrial Grade – Main View",
+    label: "Industrial Grade",
   },
   {
-    src: "/dates/aseel-pitted.png",
+    src: "/dates/industrial/03.   Aseel Dates Industrial.jpeg",
     alt: "Pitted Aseel Dates – Pit Removed",
     label: "Pitted",
   },
   {
-    src: "/dates/aseel-unpitted.png",
+    src: "/dates/industrial/07.   Un-Pitted Aseel Dates Industrial 2.jpeg",
     alt: "Un-Pitted Aseel Dates – Natural Pit Intact",
     label: "Un-Pitted",
   },
   {
-    src: "/mobile-hero.jpg",
-    alt: "Aseel Dates Select Grade Bulk Export",
+    src: "/dates/industrial/06.   Un-Pitted Aseel Dates Industrial 1.jpeg",
+    alt: "Aseel Dates Industrial Grade Bulk Export",
     label: "Bulk Export",
   },
 ];
 
 const KEY_FEATURES = [
   { icon: Sparkles, label: "Naturally\nSweet" },
-  { icon: Award, label: "Premium\nSelect Grade" },
-  { icon: ShieldCheck, label: "Hygienic\nProcessing" },
+  { icon: Award, label: "Industrial\nGrade" },
+  { icon: ShieldCheck, label: "Processing-Oriented\nSupply" },
   { icon: Package, label: "Multiple\nPackaging Options" },
   { icon: Layers, label: "Pitted & Un-Pitted\nOptions" },
-  { icon: InfinityIcon, label: "Bulk Export\n(FCL Only)" },
+  { icon: Ship, label: "Bulk Export\n(FCL Only)" },
+];
+
+const QUICK_SPECS = [
+  {
+    label: "Origin & Region",
+    value: "Khairpur, Sindh Pakistan",
+  },
+  {
+    label: "Count & Moisture",
+    value: "120–130/lb · Pitted · Below 16%",
+  },
+  {
+    label: "Standard MOQ",
+    value: "1 × 40ft FCL · 1 × 20ft FCL",
+  },
 ];
 
 const BULK_PACKAGING = [
@@ -176,36 +260,21 @@ const RETAIL_PACKAGING = [
   "Custom Private Label Packaging",
 ];
 
-const QUICK_SPECS = [
-  {
-    label: "Origin & Region",
-    value: "Pakistan · Khairpur, Sindh",
-  },
-  {
-    label: "Count & Moisture",
-    value: "75–85/lb Pitted · < 16% Target",
-  },
-  {
-    label: "Standard MOQ",
-    value: "1 × 40ft FCL (20ft on Request)",
-  },
-];
-
 const PRODUCT_SPECS = [
-  { label: "Product Name", value: "Aseel Dates – Select Grade" },
+  { label: "Product Name", value: "Aseel Dates – Industrial Grade" },
   { label: "Origin", value: "Pakistan" },
   { label: "Growing Region", value: "Khairpur, Sindh" },
   { label: "Variety", value: "Aseel" },
-  { label: "Grade", value: "Select" },
+  { label: "Grade", value: "Industrial" },
   { label: "Product Category", value: "Conventional Dates" },
-  { label: "Product Form", value: "Pitted / Un-pitted" },
+  { label: "Product Form", value: "Pitted / Un-Pitted" },
   { label: "Product Type", value: "Semi-Dry" },
   { label: "Colour", value: "Brown to Dark Brown" },
   { label: "Taste", value: "Naturally Sweet" },
-  { label: "Texture", value: "Soft, Semi-Dry" },
-  { label: "Pitted Fruit Count", value: "75–85 Pieces per lb" },
-  { label: "Un-Pitted Fruit Count", value: "60–65 Pieces per lb" },
-  { label: "Moisture", value: "Supplier Target Below 16%" },
+  { label: "Texture", value: "Soft to Semi-Dry" },
+  { label: "Pitted Fruit Count", value: "120–130 Pieces per lb" },
+  { label: "Un-Pitted Fruit Count", value: "75–85 Pieces per lb" },
+  { label: "Moisture", value: "Below 16%" },
   { label: "Total Aflatoxin", value: "≤ 4 PPB" },
   { label: "pH", value: "5.0–6.5" },
   { label: "Water Activity (Aw)", value: "≤ 0.65" },
@@ -215,106 +284,147 @@ const PRODUCT_SPECS = [
   { label: "Total Plate Count (TPC)", value: "≤ 10,000 CFU/g" },
   { label: "Listeria monocytogenes", value: "Absent in 25g" },
   { label: "Coliform", value: "≤ 10 CFU/g" },
-  { label: "Shelf Life", value: "To Be Confirmed" },
+  { label: "Shelf Life", value: "24 Months" },
   { label: "Storage", value: "Cool & Dry Place" },
-  { label: "Packaging", value: "Bulk Cartons / Retail Pouches" },
+  { label: "Packaging", value: "Bulk Cartons / Customized Packaging" },
   { label: "Private Label", value: "Available Upon Agreement" },
   {
     label: "Minimum Order Quantity (MOQ)",
-    value: "1 × 40-Foot Container (Standard MOQ); 20-Foot Container (Available on Request)",
+    value:
+      "1 × 40-Foot Container (Standard MOQ); 1 × 20-Foot Container (Available on Request)",
   },
 ];
 
-const EXPORT_FEATURES = [
-  "FCL Container Supply (20ft & 40ft)",
-  "SGS Inspection & COA Support",
-  "Private Label (OEM) & Custom Cartons",
-  "Export Docs (Phytosanitary, COO, B/L)",
-];
-
 const EXPORT_STEPS = [
-  { step: "01", title: "Inquiry & Specs", icon: ClipboardCheck },
-  { step: "02", title: "Sample & COA", icon: FileCheck2 },
-  { step: "03", title: "Packing & QC", icon: Container },
-  { step: "04", title: "Port Dispatch", icon: Ship },
+  {
+    step: "01",
+    title: "Inquiry & Requirements",
+    description: "Share your product, quantity and packaging requirements.",
+    icon: ClipboardCheck,
+  },
+  {
+    step: "02",
+    title: "Quotation & Specifications",
+    description: "Receive pricing and product specifications.",
+    icon: FileSpreadsheet,
+  },
+  {
+    step: "03",
+    title: "Sample & Order Confirmation",
+    description: "Approve samples and confirm your order.",
+    icon: FileCheck2,
+  },
+  {
+    step: "04",
+    title: "Processing & Quality Inspection",
+    description: "Product grading, quality checks and export packaging.",
+    icon: ShieldCheck,
+  },
+  {
+    step: "05",
+    title: "Customs Clearance & Shipment",
+    description: "Export documentation and FCL shipment arrangements.",
+    icon: Container,
+  },
+  {
+    step: "06",
+    title: "Shipping Documents & Support",
+    description: "Receive shipping documents and shipment updates.",
+    icon: Ship,
+  },
 ];
 
 const KEY_BENEFITS = [
-  "Rich in Natural Energy",
-  "Source of Dietary Fibre",
-  "Naturally Sweet Flavour",
-  "Contains Naturally Occurring Minerals",
-  "Versatile for Food Manufacturing",
+  "Food Processing Applications",
+  "Date Paste Production",
+  "Date Syrup Processing",
+  "Bakery Ingredient Use",
+  "Confectionery Applications",
+  "Industrial Food Formulations",
 ];
 
 const APPLICATIONS = [
   {
-    title: "Direct Consumption",
+    title: "Date Paste & Ingredients",
     description:
-      "Suitable for everyday consumption, retail distribution and whole-fruit applications.",
-    img: "/mobile-hero.jpg",
+      "Suitable for date paste, date-based ingredients and industrial food formulations.",
+    img: "/dates/aseel-select/Direct Consumption Indus Dates.jpeg",
   },
   {
     title: "Food & Beverage Industry",
     description:
-      "Suitable for selected food formulations, dairy applications and date-based products.",
-    img: "/dates/aseel-pitted.png",
+      "Suitable for selected food formulations, syrups and date-based products.",
+    img: "/dates/aseel-select/Food Beverage Industry Indus Dates.jpeg",
   },
   {
     title: "Bakery & Confectionery",
     description:
-      "Ideal for bakery products, confectionery, chocolate applications and sweet preparations.",
-    img: "/dates/aseel-unpitted.png",
+      "Ideal for bakery fillings, confectionery, chocolate applications and sweet preparations.",
+    img: "/dates/aseel-select/Bakery  Confectionery Indus Dates.jpeg",
   },
   {
-    title: "Snacks & Healthy Foods",
+    title: "Snacks & Food Manufacturing",
     description:
-      "Suitable for snack bars, cereals and date-based snack products.",
-    img: "/hero.jpg",
+      "Suitable for snack bars, cereals and other industrial food-processing applications.",
+    img: "/dates/aseel-select/Snaks  Healthy Foods Indus Dates.jpeg",
   },
 ];
 
 const RELATED_DATES = [
   {
+    title: "Aseel Dates – Select Grade",
+    href: "/our-dates/pakistani-dates/aseel-dates/select",
+    img: "/dates/aseel-select/aseel-pitted.png",
+  },
+  {
     title: "Aseel Dates – GAQ",
     href: "/our-dates/pakistani-dates/aseel-dates/gaq",
-    img: "/dates/aseel-pitted.png",
+    img: "/dates/aseel-select/aseel-unpitted.png",
   },
   {
     title: "Aseel Dates – FAQ",
     href: "/our-dates/pakistani-dates/aseel-dates/faq",
-    img: "/dates/aseel-unpitted.png",
+    img: "/mobile-hero.jpg",
   },
   {
     title: "Begum Jungi (BJ)",
     href: "/our-dates/pakistani-dates/begum-jungi",
-    img: "/mobile-hero.jpg",
-  },
-  {
-    title: "Turbat Mix (T-Mix)",
-    href: "/our-dates/pakistani-dates/turbat-mix",
     img: "/hero.jpg",
   },
 ];
 
-export default function AseelDatesSelectClient() {
+export default function AseelDatesIndustrialClient() {
   const [activeImgIndex, setActiveImgIndex] = useState(0);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
+  const [timerResetKey, setTimerResetKey] = useState(0);
   const [packagingOpen, setPackagingOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [failedCerts, setFailedCerts] = useState<Record<string, boolean>>({});
 
   const loopCertLogos = [...CERT_SLIDER_LOGOS, ...CERT_SLIDER_LOGOS];
 
+  useEffect(() => {
+    if (GALLERY_IMAGES.length <= 1 || isGalleryPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveImgIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [isGalleryPaused, timerResetKey]);
+
   const handlePrev = () => {
     setActiveImgIndex((prev) =>
       prev === 0 ? GALLERY_IMAGES.length - 1 : prev - 1
     );
+    setTimerResetKey((k) => k + 1);
   };
 
   const handleNext = () => {
     setActiveImgIndex((prev) =>
       prev === GALLERY_IMAGES.length - 1 ? 0 : prev + 1
     );
+    setTimerResetKey((k) => k + 1);
   };
 
   const activeImage = GALLERY_IMAGES[activeImgIndex];
@@ -322,6 +432,27 @@ export default function AseelDatesSelectClient() {
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
       <style>{`
+        @keyframes specBtnBumpWiggle {
+          0%, 76%, 100% {
+            transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+          }
+          79% {
+            transform: translate3d(0, -4px, 0) scale(1.035) rotate(-1.4deg);
+          }
+          83% {
+            transform: translate3d(0, 1px, 0) scale(0.985) rotate(1.4deg);
+          }
+          87% {
+            transform: translate3d(0, -3px, 0) scale(1.02) rotate(-1deg);
+          }
+          91% {
+            transform: translate3d(0, 0, 0) scale(1) rotate(0.8deg);
+          }
+          95% {
+            transform: translate3d(0, -1.5px, 0) scale(1.01) rotate(-0.4deg);
+          }
+        }
+
         @keyframes aboutReveal {
           0% {
             opacity: 0;
@@ -332,6 +463,7 @@ export default function AseelDatesSelectClient() {
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
+
         @keyframes aboutRevealLeft {
           0% {
             opacity: 0;
@@ -342,36 +474,59 @@ export default function AseelDatesSelectClient() {
             transform: translate3d(0, 0, 0) scale(1);
           }
         }
+
         @keyframes docsCertMarquee {
-          0% { transform: translate3d(0%, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
+          0% {
+            transform: translate3d(0%, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
         }
+
+        .spec-btn-bump {
+          animation: specBtnBumpWiggle 2.8s ease-in-out infinite;
+          transform-origin: center center;
+          will-change: transform;
+        }
+
+        .spec-btn-bump:hover {
+          animation-play-state: paused;
+        }
+
         .about-hidden {
           opacity: 0;
           transform: translate3d(0, 16px, 0) scale(0.99);
         }
+
         .about-hidden-left {
           opacity: 0;
           transform: translate3d(-18px, 0, 0) scale(0.99);
         }
+
         .about-visible {
           animation: aboutReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+
         .about-visible-left {
           animation: aboutRevealLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
           will-change: transform, opacity;
         }
+
         .docs-cert-track {
           display: flex;
           width: max-content;
-          animation: docsCertMarquee 32s linear infinite;
+          animation: docsCertMarquee 38s linear infinite;
           will-change: transform;
         }
+
         .docs-cert-wrap:hover .docs-cert-track {
           animation-play-state: paused;
         }
+
         @media (prefers-reduced-motion: reduce) {
+          .spec-btn-bump,
           .about-hidden,
           .about-hidden-left,
           .about-visible,
@@ -385,14 +540,14 @@ export default function AseelDatesSelectClient() {
         }
       `}</style>
 
-      {/* 1. Site-Consistent Hero Banner */}
+      {/* 1. Hero Banner */}
       <header className="relative w-full overflow-x-clip bg-[#FBF9F5] pb-6 lg:pb-7">
         {/* MOBILE LAYOUT (< lg) */}
         <div className="block w-full lg:hidden">
           <div className="relative h-[215px] w-full overflow-hidden bg-[#072E11] sm:h-[250px]">
             <Image
-              src="/hero1.jpeg"
-              alt="Aseel Dates Select Grade Pakistani Export"
+              src="/dates/industrial/00.   Hero Banner Aseel Dates Industrial.jpeg"
+              alt="Aseel Dates Industrial Grade Pakistani Export"
               fill
               priority
               sizes="100vw"
@@ -404,7 +559,7 @@ export default function AseelDatesSelectClient() {
             />
           </div>
 
-          <div className="relative z-20 mx-auto max-w-xl px-4 pt-2 text-center">
+          <div className="relative z-20 mx-auto max-w-xl px-4 pt-3 text-center">
             <div className="inline-flex items-center justify-center gap-2">
               <span className="h-[2px] w-4 bg-[#E6A03C]" />
               <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#111814]">
@@ -415,35 +570,35 @@ export default function AseelDatesSelectClient() {
 
             <p className="mt-1.5 font-serif text-[28px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[32px]">
               <span className="text-[#114E1D]">Aseel Dates </span>
-              <span className="text-[#8F3D19]">Select Grade</span>
+              <span className="text-[#8F3D19]">Industrial Grade</span>
             </p>
 
             <div className="mt-2 inline-block rounded-full bg-[#7A3B12] px-3.5 py-1 text-[10.5px] font-bold text-[#F4B41A] shadow-2xs sm:text-[11px]">
-              Premium Pakistani Aseel Dates
+              Cost-Effective Pakistani Aseel Dates
             </div>
 
             <p className="mt-1.5 text-[11.5px] font-bold text-[#0E4D1B]">
-              Premium Quality · Naturally Sweet · Semi-Dry Dates · Export Ready
+              Industrial Grade · Naturally Sweet · Processing Suitable · Bulk Export Ready
             </p>
 
             <p className="mt-1.5 text-[12.5px] leading-[1.5] text-[#1C2620]">
-              Carefully selected from Pakistan&apos;s renowned date-growing
-              regions, offering naturally sweet flavour, characteristic brown
-              colour and semi-dry texture for international wholesalers,
-              distributors and food businesses.
+              Sourced from Pakistan&apos;s renowned date-growing region of
+              Khairpur, offering naturally sweet flavour and characteristic brown
+              colour for industrial processors, food manufacturers and
+              international bulk buyers.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-4 flex flex-col items-stretch gap-2.5 sm:flex-row sm:justify-center">
               <Link
                 href="/contact-us#quote-form"
-                className="group/btn inline-flex items-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
+                className="group/btn inline-flex items-center justify-center gap-1.5 rounded-md bg-gradient-to-b from-[#176124] to-[#0E4619] px-4 py-2.5 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:scale-[0.98]"
               >
                 <span>Request a Quote</span>
                 <ArrowRight className="h-3.5 w-3.5 text-white transition-transform duration-200 group-hover/btn:translate-x-1" />
               </Link>
               <a
                 href="#specs"
-                className="group/btn inline-flex items-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
+                className="group/btn inline-flex items-center justify-center gap-1.5 rounded-md border border-[#7A3B12]/60 bg-white/95 px-3.5 py-2.5 text-xs font-bold text-[#7A3B12] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7A3B12] hover:bg-white hover:shadow-sm active:scale-[0.98]"
               >
                 <span>View Specifications</span>
                 <ArrowRight className="h-3.5 w-3.5 text-[#7A3B12] transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -476,8 +631,8 @@ export default function AseelDatesSelectClient() {
         <div className="hidden lg:block">
           <div className="relative min-h-[320px] w-full overflow-hidden border-b border-[#1E4725] bg-[#072E11] xl:min-h-[340px]">
             <Image
-              src="/hero1.jpeg"
-              alt="Aseel Dates Select Grade palm grove and export selection"
+              src="/dates/industrial/00.   Hero Banner Aseel Dates Industrial.jpeg"
+              alt="Aseel Dates Industrial Grade palm grove and export selection"
               fill
               priority
               sizes="100vw"
@@ -504,22 +659,22 @@ export default function AseelDatesSelectClient() {
 
                 <h1 className="font-serif text-[40px] font-bold leading-[1.08] tracking-[-0.025em] xl:text-[44px]">
                   <span className="text-white">Aseel Dates </span>
-                  <span className="text-[#F4B41A]">Select Grade</span>
+                  <span className="text-[#F4B41A]">Industrial Grade</span>
                 </h1>
 
                 <div className="inline-block rounded-full border border-[#F4B41A]/35 bg-[#7A3B12] px-3.5 py-1 text-[11px] font-bold text-[#F4B41A] shadow-2xs">
-                  Premium Pakistani Aseel Dates
+                  Cost-Effective Pakistani Aseel Dates
                 </div>
 
                 <p className="text-[11.5px] font-bold tracking-wide text-[#F5D227]">
-                  Premium Quality · Naturally Sweet · Semi-Dry Dates · Export Ready
+                  Industrial Grade · Naturally Sweet · Processing Suitable · Bulk Export Ready
                 </p>
 
                 <p className="text-[13px] leading-[1.48] text-[#E5EFE7]">
-                  Carefully selected from Pakistan&apos;s renowned date-growing
-                  regions, offering naturally sweet flavour, characteristic brown
-                  colour and semi-dry texture for international wholesalers,
-                  distributors and food businesses.
+                  Sourced from Pakistan&apos;s renowned date-growing region of
+                  Khairpur, offering naturally sweet flavour and characteristic
+                  brown colour for industrial processors, food manufacturers and
+                  international bulk buyers.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -566,12 +721,19 @@ export default function AseelDatesSelectClient() {
         </div>
       </header>
 
-      {/* 2. Product Overview & Gallery + Pitted / Un-Pitted Cards */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      {/* 2. Product Overview & Gallery */}
+      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-7">
           {/* Gallery */}
-          <ScrollReveal direction="left" className="lg:col-span-6">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:h-[360px]">
+          <ScrollReveal
+            direction="left"
+            onMouseEnter={() => setIsGalleryPaused(true)}
+            onMouseLeave={() => setIsGalleryPaused(false)}
+            onFocusCapture={() => setIsGalleryPaused(true)}
+            onBlurCapture={() => setIsGalleryPaused(false)}
+            className="flex h-full flex-col lg:col-span-6"
+          >
+            <div className="relative min-h-[260px] w-full flex-1 overflow-hidden rounded-2xl border border-[#EAE4D7] bg-[#FAF6EE] shadow-[0_6px_18px_rgba(16,42,23,0.05)] sm:min-h-[340px]">
               <Image
                 src={activeImage.src}
                 alt={activeImage.alt}
@@ -586,18 +748,21 @@ export default function AseelDatesSelectClient() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous image"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="grid flex-1 grid-cols-4 gap-2">
+              <div className="grid flex-1 grid-cols-4 gap-2.5">
                 {GALLERY_IMAGES.map((img, idx) => (
                   <button
                     key={img.src}
                     type="button"
-                    onClick={() => setActiveImgIndex(idx)}
-                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-white transition-all sm:h-20 ${
+                    onClick={() => {
+                      setActiveImgIndex(idx);
+                      setTimerResetKey((k) => k + 1);
+                    }}
+                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-20 lg:h-[88px] ${
                       activeImgIndex === idx
                         ? "border-[#D9A136] shadow-sm"
                         : "border-[#EAE4D7] opacity-80 hover:opacity-100"
@@ -608,7 +773,7 @@ export default function AseelDatesSelectClient() {
                       alt={img.alt}
                       fill
                       sizes="140px"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </button>
                 ))}
@@ -618,7 +783,7 @@ export default function AseelDatesSelectClient() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next image"
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0E4D1B] text-white shadow-sm transition hover:bg-[#093813]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -626,55 +791,52 @@ export default function AseelDatesSelectClient() {
           </ScrollReveal>
 
           {/* Overview & Variant Cards */}
-          <ScrollReveal className="lg:col-span-6">
-            <div className="flex items-center gap-2.5">
-              <span className="h-[3px] w-7 rounded-full bg-[#D9A136]" />
-              <h2 className="font-sans text-[26px] font-extrabold tracking-tight text-[#0E4D1B] sm:text-[32px]">
-                Aseel Dates –{" "}
-                <span className="text-[#8F3D19]">Select Grade</span>
-              </h2>
+          <ScrollReveal className="flex h-full flex-col justify-between lg:col-span-6">
+            <div>
+              <SectionHeading title="Aseel Dates –" accent="Industrial Grade" />
+
+              <p className="mt-2 text-[12.5px] leading-[1.55] text-[#2B352E]">
+                Our Aseel Dates – Industrial Grade are sourced from Pakistan,
+                particularly the renowned Khairpur region of Sindh. Recognized for
+                their naturally sweet taste and characteristic brown to dark-brown
+                appearance, these dates are suitable for industrial processing,
+                bulk supply and commercial food manufacturing.
+              </p>
+              <p className="mt-1.5 text-[12.5px] leading-[1.55] text-[#2B352E]">
+                Available in Pitted and Un-Pitted forms, they offer versatile
+                applications for date paste, bakery fillings, confectionery,
+                snack bars, syrups and other industrial food-processing
+                applications.
+              </p>
             </div>
 
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-[#2B352E]">
-              Our Aseel Dates – Select Grade are sourced from Pakistan,
-              particularly the renowned Khairpur region of Sindh. Recognized for
-              their naturally sweet taste, oval shape and brown to dark-brown
-              appearance, these semi-dry dates are suitable for retail,
-              wholesale distribution and food manufacturing.
-            </p>
-            <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#2B352E]">
-              Available in Pitted and Un-Pitted forms, they offer versatile
-              applications for direct consumption, bakery, confectionery, snack
-              bars, cereals and industrial food processing.
-            </p>
-
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {/* Pitted Card */}
-              <article className="group relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
+              <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
-                <div className="relative mx-auto h-32 w-full">
+                <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/aseel-pitted.png"
+                    src="/dates/industrial/01.   Main Card Pitted Aseel Dates Industrial.jpeg"
                     alt="Pitted Aseel Dates"
                     fill
-                    sizes="240px"
-                    className="object-contain"
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-2 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] py-1.5 text-center text-[13px] font-extrabold text-[#0E4D1B]">
+                <div className="mt-2 rounded-lg border border-[#EAE4D7] bg-[#FAF6EE] py-1 text-center text-[12px] font-extrabold text-[#0E4D1B]">
                   Pitted Aseel Dates
                 </div>
-                <ul className="mt-3 space-y-1.5 text-[12px] font-semibold text-[#1A241E]">
+                <ul className="mt-2 space-y-1 text-[11px] font-semibold text-[#1A241E]">
                   {[
                     "Pit Removed",
-                    "Ready for Food Applications",
-                    "Suitable for Industrial Processing",
+                    "Convenient for Industrial Processing",
+                    "Suitable for Date Paste & Fillings",
                     "Ideal for Bakery & Confectionery",
                   ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
+                    <li key={item} className="flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0E4D1B]" />
                       <span>{item}</span>
                     </li>
@@ -683,31 +845,31 @@ export default function AseelDatesSelectClient() {
               </article>
 
               {/* Un-Pitted Card */}
-              <article className="group relative overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-4 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
+              <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-3 shadow-[0_6px_18px_rgba(16,42,23,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9A136] hover:shadow-[0_12px_24px_rgba(14,77,27,0.11)]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0E4D1B] via-[#D9A136] to-[#8F3D19] transition-transform duration-300 group-hover:scale-x-100"
                 />
-                <div className="relative mx-auto h-32 w-full">
+                <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/aseel-unpitted.png"
+                    src="/dates/industrial/02.   Main Card Un-Pitted  Aseel Dates Industrial.jpeg"
                     alt="Un-Pitted Aseel Dates"
                     fill
-                    sizes="240px"
-                    className="object-contain"
+                    sizes="(max-width: 640px) 100vw, 280px"
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="mt-2 rounded-lg border border-[#E6A03C]/35 bg-[#FEF3C7] py-1.5 text-center text-[13px] font-extrabold text-[#7A3B12]">
+                <div className="mt-2 rounded-lg border border-[#E6A03C]/35 bg-[#FEF3C7] py-1 text-center text-[12px] font-extrabold text-[#7A3B12]">
                   Un-Pitted Aseel Dates
                 </div>
-                <ul className="mt-3 space-y-1.5 text-[12px] font-semibold text-[#1A241E]">
+                <ul className="mt-2 space-y-1 text-[11px] font-semibold text-[#1A241E]">
                   {[
                     "Natural Pit Intact",
                     "Whole-Fruit Form",
-                    "Suitable for Retail & Wholesale",
-                    "Ideal for Direct Consumption",
+                    "Suitable for Bulk Processing",
+                    "Ideal for Wholesale & Food Manufacturing",
                   ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
+                    <li key={item} className="flex items-center gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#8F3D19]" />
                       <span>{item}</span>
                     </li>
@@ -739,165 +901,27 @@ export default function AseelDatesSelectClient() {
         </div>
       </section>
 
-      {/* 4. Compact Packaging & Specification Sheet Blocks (Expandable + WhatsApp) */}
+      {/* 4. Product Specification Sheet & 5. Packaging & Supply Options */}
       <section
         id="specs"
         className="mx-auto max-w-7xl space-y-6 px-4 pb-10 sm:px-6 lg:px-8"
       >
-        {/* Packaging Options Content Block */}
         <ScrollReveal>
           <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
             <div className="grid grid-cols-1 items-center gap-6 p-5 lg:grid-cols-12 lg:p-6">
-              <div className="lg:col-span-5">
-                <div className="relative h-52 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-60">
-                  <Image
-                    src="/dates/packaging-showcase.jpg"
-                    alt="Indus Dates Bulk and Retail Packaging Options"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-3.5 lg:col-span-7">
-                <div className="inline-flex items-center gap-2">
-                  <span className="h-[3px] w-6 rounded-full bg-[#D9A136]" />
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7A3B12]">
-                    Export &amp; Retail Formats
-                  </span>
-                </div>
-
-                <h2 className="font-serif text-[24px] font-bold text-[#0E4D1B] sm:text-[28px]">
-                  Packaging Options
-                </h2>
-
-                <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
-                  Flexible bulk cartons and private-label retail packs tailored
-                  for international transit, wholesale distribution and shelf-life
-                  requirements.
-                </p>
-
-                <div className="grid gap-2.5 sm:grid-cols-3">
-                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] font-bold text-[#7A3B12]">
-                      Bulk Cartons
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
-                      10, 12.5 &amp; 20 KG Export
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] font-bold text-[#7A3B12]">
-                      Retail &amp; OEM
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
-                      500g, 1KG, 2KG &amp; Pouches
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
-                    <p className="text-[11px] font-bold text-[#7A3B12]">
-                      Shipment Mode
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
-                      FCL Container Ready
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <button
-                    type="button"
-                    aria-expanded={packagingOpen}
-                    onClick={() => setPackagingOpen((prev) => !prev)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#0E4D1B] bg-white px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:bg-[#FAF6EE]"
-                  >
-                    <span>
-                      {packagingOpen
-                        ? "Hide Packaging Formats"
-                        : "View Packaging Sheet"}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        packagingOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <a
-                    href={buildWaLink(
-                      "Assalam-o-Alaikum, please share the complete Packaging Options sheet for Aseel Dates – Select Grade."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#093813]"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#F4B41A]" />
-                    <span>Get Complete Sheet on WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {packagingOpen && (
-              <div className="grid gap-4 border-t border-[#EAE4D7] bg-[#FAF6EE] p-5 sm:grid-cols-2 lg:px-6">
-                <div className="rounded-xl border border-[#EAE4D7] bg-white p-4">
-                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#0E4D1B]">
-                    Bulk Export Packaging
-                  </h3>
-                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
-                    {BULK_PACKAGING.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0E4D1B]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-[#EAE4D7] bg-white p-4">
-                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#8F3D19]">
-                    Retail Packaging
-                  </h3>
-                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
-                    {RETAIL_PACKAGING.map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#8F3D19]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <p className="text-[11.5px] font-medium italic text-[#5C665F] sm:col-span-2">
-                  Packaging availability is subject to confirmation for the
-                  selected product form.
-                </p>
-              </div>
-            )}
-          </div>
-        </ScrollReveal>
-
-        {/* Product Specification Sheet Content Block */}
-        <ScrollReveal delay={80}>
-          <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
-            <div className="grid grid-cols-1 items-center gap-6 p-5 lg:grid-cols-12 lg:p-6">
               <div className="order-2 space-y-3.5 lg:order-1 lg:col-span-7">
-                <div className="inline-flex items-center gap-2">
-                  <span className="h-[3px] w-6 rounded-full bg-[#D9A136]" />
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7A3B12]">
-                    Technical Snapshot
-                  </span>
-                </div>
-
-                <h2 className="font-serif text-[24px] font-bold text-[#0E4D1B] sm:text-[28px]">
-                  Product Specification Sheet | Aseel Dates – Select Grade
-                </h2>
+                <SectionHeading
+                  eyebrow="Aseel Dates – Industrial Grade"
+                  title="Product Specification"
+                  accent="Sheet"
+                />
 
                 <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
-                  Key commercial parameters are summarized below. Expand the
-                  sheet here for full lab values or request the complete COA and
-                  specification sheet directly on WhatsApp.
+                  Explore the key commercial specifications of Aseel Dates –
+                  Industrial Grade, including origin, size, moisture and export
+                  requirements. View the product specifications below and contact
+                  our team to request the complete product specification sheet
+                  and further details.
                 </p>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -916,19 +940,21 @@ export default function AseelDatesSelectClient() {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                   <button
                     type="button"
                     aria-expanded={sheetOpen}
                     onClick={() => setSheetOpen((prev) => !prev)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#7A3B12] px-4 py-2.5 text-xs font-bold text-white transition hover:brightness-105"
+                    className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${
+                      !sheetOpen ? "spec-btn-bump" : ""
+                    }`}
                   >
-                    <FileSpreadsheet className="h-4 w-4 text-[#F4B41A]" />
+                    <FileSpreadsheet className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/spec:scale-110" />
                     <span>
                       {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
+                      className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${
                         sheetOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -936,11 +962,11 @@ export default function AseelDatesSelectClient() {
 
                   <a
                     href={buildWaLink(
-                      "Assalam-o-Alaikum, please send the complete Product Specification Sheet & COA for Aseel Dates – Select Grade."
+                      "Assalam-o-Alaikum, please send the complete Product Specification Sheet & COA for Aseel Dates – Industrial Grade."
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#0E4D1B] bg-[#FAF6EE] px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:bg-[#EAE4D7]/50"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0E4D1B] bg-[#FAF6EE] px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:bg-[#EAE4D7]/50"
                   >
                     <MessageCircle className="h-4 w-4 text-[#0E4D1B]" />
                     <span>Get Complete Sheet on WhatsApp</span>
@@ -949,13 +975,11 @@ export default function AseelDatesSelectClient() {
               </div>
 
               <div className="order-1 lg:order-2 lg:col-span-5">
-                <div className="relative h-52 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-60">
-                  <Image
-                    src="/q&c/Quality Control Inspection 2.jpeg"
-                    alt="Quality control inspection for Aseel Dates Select Grade"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center"
+                <div className="mx-auto w-fit max-w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]">
+                  <img
+                    src="/dates/aseel-select/Product Specification Sheet.jpeg"
+                    alt="Product Specification Sheet for Aseel Dates Industrial Grade"
+                    className="block max-h-[260px] w-auto max-w-full object-contain"
                   />
                 </div>
               </div>
@@ -1006,17 +1030,155 @@ export default function AseelDatesSelectClient() {
             )}
           </div>
         </ScrollReveal>
+
+        {/* Packaging & Supply Options */}
+        <ScrollReveal delay={80}>
+          <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
+            <div className="grid grid-cols-1 items-center gap-6 p-5 lg:grid-cols-12 lg:p-6">
+              <div className="lg:col-span-5">
+                <div className="relative h-52 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-60">
+                  <Image
+                    src="/indus-packing.jpeg"
+                    alt="Indus Dates Bulk and Retail Packaging Options"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-3.5 lg:col-span-7">
+                <SectionHeading
+                  eyebrow="Flexible Packaging for Global Markets"
+                  title="Packaging &"
+                  accent="Supply Options"
+                />
+
+                <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
+                  Explore flexible packaging options for Aseel Dates – Industrial
+                  Grade, including export bulk cartons, retail formats and
+                  private-label solutions. Contact us to discuss your packaging
+                  requirements and explore customized solutions for your
+                  business.
+                </p>
+
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
+                    <p className="text-[11px] font-bold text-[#7A3B12]">
+                      Bulk Export Packaging
+                    </p>
+                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
+                      10 KG, 12.5 KG &amp; 20 KG Cartons
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
+                    <p className="text-[11px] font-bold text-[#7A3B12]">
+                      Retail Packaging
+                    </p>
+                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
+                      500 g Pouch · 1 KG &amp; 2 KG Box
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] p-3">
+                    <p className="text-[11px] font-bold text-[#7A3B12]">
+                      Customization
+                    </p>
+                    <p className="mt-0.5 text-[12px] font-extrabold text-[#141C17]">
+                      Custom &amp; Private Label
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                  <button
+                    type="button"
+                    aria-expanded={packagingOpen}
+                    onClick={() => setPackagingOpen((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#0E4D1B] bg-white px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:bg-[#FAF6EE]"
+                  >
+                    <span>
+                      {packagingOpen
+                        ? "Hide Packaging Formats"
+                        : "View Packaging Sheet"}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${
+                        packagingOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <a
+                    href={buildWaLink(
+                      "Assalam-o-Alaikum, please share the complete Packaging Options sheet for Aseel Dates – Industrial Grade."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#093813]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#F4B41A]" />
+                    <span>Get Complete Sheet on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {packagingOpen && (
+              <div className="grid gap-4 border-t border-[#EAE4D7] bg-[#FAF6EE] p-5 sm:grid-cols-2 lg:px-6">
+                <div className="rounded-xl border border-[#EAE4D7] bg-white p-4">
+                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#0E4D1B]">
+                    Bulk Export Packaging
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
+                    {BULK_PACKAGING.map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0E4D1B]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-[#EAE4D7] bg-white p-4">
+                  <h3 className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#8F3D19]">
+                    Retail Packaging
+                  </h3>
+                  <ul className="mt-2 space-y-1.5 text-[12.5px] font-semibold text-[#2B352E]">
+                    {RETAIL_PACKAGING.map((item) => (
+                      <li key={item} className="flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#8F3D19]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="text-[11.5px] font-medium italic text-[#5C665F] sm:col-span-2">
+                  Packaging availability is subject to confirmation for the
+                  selected product form.
+                </p>
+              </div>
+            )}
+          </div>
+        </ScrollReveal>
       </section>
 
-      {/* 5. Key Benefits + Applications / Ideal Use */}
+      {/* 6. Why Choose Our Aseel Dates? + 7. Applications / Ideal Uses */}
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <ScrollReveal className="lg:col-span-4">
             <div className="h-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
-              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
-                <h2 className="font-serif text-[19px] font-bold">
-                  Key Benefits
-                </h2>
+              <div className="border-b border-[#EAE4D7] bg-[#FAF6EE] px-5 py-4">
+                <p className="mb-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
+                  KEY BENEFITS
+                </p>
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-[13px] h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+                  <h2 className="font-sans text-[24px] font-extrabold leading-[1.15] tracking-tight text-[#0E4D1B] sm:text-[26px]">
+                    Why Choose Our{" "}
+                    <span className="text-[#8F3D19]">Aseel Dates?</span>
+                  </h2>
+                </div>
               </div>
               <ul className="space-y-2.5 p-5 text-[13px] font-semibold text-[#1A241E]">
                 {KEY_BENEFITS.map((benefit) => (
@@ -1031,10 +1193,8 @@ export default function AseelDatesSelectClient() {
 
           <ScrollReveal delay={80} className="lg:col-span-8">
             <div className="h-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
-              <div className="bg-gradient-to-r from-[#062C0F] via-[#0E4D1B] to-[#072E11] px-5 py-3.5 text-white">
-                <h2 className="font-serif text-[19px] font-bold">
-                  Applications / Ideal Use
-                </h2>
+              <div className="border-b border-[#EAE4D7] bg-[#FAF6EE] px-5 py-4">
+                <SectionHeading title="Applications /" accent="Ideal Uses" />
               </div>
               <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
                 {APPLICATIONS.map((app) => (
@@ -1065,164 +1225,175 @@ export default function AseelDatesSelectClient() {
         </div>
       </section>
 
-      {/* 5B. Export Features & Process Sheet Block (Reusable Across All Pages) */}
+      {/* 8. Export Order Process */}
       <section
         id="export-process"
         className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
       >
         <ScrollReveal>
-          <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
-            <div className="grid grid-cols-1 items-center gap-6 p-5 lg:grid-cols-12 lg:p-6">
-              <div className="lg:col-span-5">
-                <div className="relative h-56 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-64 lg:h-72">
+          <div className="overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] lg:p-6">
+            <div>
+              <SectionHeading
+                eyebrow="EXPORT & SUPPLY PROCESS"
+                title="Export Order"
+                accent="Process"
+              />
+              <p className="mt-1.5 text-[13px] font-medium text-[#2B352E] sm:text-[14px]">
+                A simple process from initial inquiry to international shipment.
+              </p>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+              <div className="lg:col-span-4">
+                <div className="relative h-56 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-64 lg:h-full lg:min-h-[252px]">
                   <Image
                     src="/cta-banner.jpg"
-                    alt="Indus Dates export shipment and container logistics"
+                    alt="Container vessel at port for bulk export"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover object-center"
                   />
-                  <div className="absolute bottom-3 left-3 rounded-full bg-[#072E11]/90 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#F4B41A] backdrop-blur-[2px]">
-                    End-to-End Export Support
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:col-span-8">
+                {EXPORT_STEPS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="flex flex-col justify-start rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/80 p-3.5 transition-colors hover:border-[#D9A136] hover:bg-white"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#0E4D1B]/20 bg-[#0E4D1B]/10 text-[#0E4D1B]">
+                          <Icon className="h-4 w-4 text-[#0E4D1B]" />
+                        </div>
+                        <h3 className="text-[12.5px] font-extrabold leading-[1.25] text-[#141C17]">
+                          <span className="text-[#0E4D1B]">{item.step}.</span>{" "}
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2 text-[11.5px] leading-[1.48] text-[#2B352E]">
+                        {item.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/55 p-3.5 xl:flex-row xl:items-center xl:justify-between xl:gap-5">
+              <div className="grid grid-cols-1 gap-3 divide-y divide-[#EAE4D7] sm:grid-cols-3 sm:divide-x sm:divide-y-0 xl:flex-1 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.75fr)]">
+                <div className="flex items-start gap-2.5 pt-0 sm:px-2 first:sm:pl-0">
+                  <Container className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Minimum Order Quantity (MOQ)
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
+                      1 × 40-Foot Container (Standard MOQ)
+                      <br />1 × 20-Foot Container (Available on Request)
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
+                  <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Shipping Timeline
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
+                      Confirmed according to order and shipping arrangements.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
+                  <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
+                  <div className="min-w-0">
+                    <p className="text-[12px] font-extrabold text-[#141C17]">
+                      Payment Terms
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
+                      As mutually agreed.
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-4 lg:col-span-7">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2">
-                    <span className="h-[3px] w-6 rounded-full bg-[#D9A136]" />
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#7A3B12]">
-                      Export Features &amp; Process Sheet
-                    </span>
-                  </div>
-
-                  <h2 className="font-serif text-[24px] font-bold leading-tight text-[#0E4D1B] sm:text-[28px]">
-                    How We Handle Your Export Shipment
-                  </h2>
-
-                  <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
-                    From sourcing and grading to SGS lab verification, container
-                    loading and export documentation, we manage every stage for
-                    reliable international delivery.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {EXPORT_FEATURES.map((feature) => (
-                    <div
-                      key={feature}
-                      className="flex items-start gap-2 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] px-3 py-2 text-[12px] font-semibold text-[#1A241E]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0E4D1B]" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {EXPORT_STEPS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.step}
-                        className="flex flex-col items-center rounded-xl border border-[#EAE4D7] bg-white px-2.5 py-2.5 text-center"
-                      >
-                        <Icon className="h-4 w-4 text-[#0E4D1B]" />
-                        <span className="mt-1 text-[10px] font-extrabold text-[#7A3B12]">
-                          STEP {item.step}
-                        </span>
-                        <span className="mt-0.5 text-[11px] font-bold leading-tight text-[#141C17]">
-                          {item.title}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href={buildWaLink(
-                      "Assalam-o-Alaikum, please share the complete Export Features & Process Sheet for Aseel Dates – Select Grade."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#0E4D1B] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#093813]"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#F4B41A]" />
-                    <span>Get Complete Export Sheet on WhatsApp</span>
-                  </a>
-                  <span className="text-[11.5px] font-medium text-[#5C665F]">
-                    Includes Incoterms, documentation checklist &amp; FCL loading details.
-                  </span>
-                </div>
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center xl:shrink-0">
+                <Link
+                  href="/contact-us#quote-form"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0E4D1B] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#093813]"
+                >
+                  <span>Request a Quote</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
+                </Link>
+                <Link
+                  href="/contact-us"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#0E4D1B]/30 bg-white px-3.5 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:border-[#0E4D1B] hover:bg-[#FAF6EE]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0E4D1B]" />
+                  <span>Contact Export Team</span>
+                </Link>
               </div>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 5C. Export Documentation + Quality & Certifications Logo Slider */}
+      {/* 9. Export Documentation & 10. Quality Assurance & Certifications */}
       <section
         id="export-docs-certifications"
-        aria-label="Export documentation and certifications for Aseel Dates – Select Grade"
+        aria-label="Export documentation and certifications for Aseel Dates – Industrial Grade"
         className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
       >
         <ScrollReveal>
-          <div className="grid grid-cols-1 gap-5 rounded-2xl border border-[#EAE4D7] bg-white p-5 shadow-[0_6px_18px_rgba(16,42,23,0.05)] lg:grid-cols-12 lg:items-stretch lg:gap-0 lg:p-0">
-            {/* Left: Export Documentation Checklist */}
-            <div className="flex flex-col justify-between border-b border-[#EAE4D7] pb-5 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-6">
-              <div>
-                <div className="flex items-center gap-2">
-                  <FileCheck2 className="h-4 w-4 text-[#0E4D1B]" />
-                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
-                    Complete Export Documentation Support
-                  </span>
-                </div>
+          <div className="grid grid-cols-1 rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)] lg:grid-cols-12 lg:items-stretch">
+            <div className="flex flex-col border-b border-[#EAE4D7] p-5 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0">
+              <SectionHeading
+                eyebrow="Complete Export Documentation Support"
+                title="Export"
+                accent="Documentations"
+              />
 
-                <h2 className="mt-1 font-serif text-[22px] font-bold text-[#0E4D1B] sm:text-[24px]">
-                  Export Documentation
-                </h2>
+              <ul className="mt-4 grid grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-2">
+                {EXPORT_DOCS_CHECKLIST.map((doc) => (
+                  <li
+                    key={doc}
+                    className="flex items-start gap-2 text-[12px] font-semibold leading-snug text-[#1A241E]"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0E4D1B]" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
 
-                <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
-                  {EXPORT_DOCS_CHECKLIST.map((doc) => (
-                    <li
-                      key={doc}
-                      className="flex items-start gap-2 text-[12px] font-semibold leading-snug text-[#1A241E]"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0E4D1B]" />
-                      <span>{doc}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEAE0] pt-3">
-                <span className="text-[11px] font-medium text-[#5C665F]">
-                  Prepared per destination customs rules
+              <div className="mt-auto flex min-h-[48px] items-center gap-2 border-t border-[#EFEAE0] pt-4 text-[11.5px] font-medium leading-snug text-[#5C665F]">
+                <FileCheck2 className="h-4 w-4 shrink-0 text-[#0E4D1B]" />
+                <span>
+                  Export Documentation Tailored to Each Country&apos;s Customs
+                  Regulations &amp; Import Requirements.
                 </span>
-                <Link
-                  href="/quality-certification"
-                  className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0E4D1B] hover:text-[#8F3D19]"
-                >
-                  <span>All Certifications</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
               </div>
             </div>
 
-            {/* Right: Certifications Logo Slider */}
-            <div className="flex flex-col justify-between overflow-hidden lg:col-span-7 lg:p-6">
-              <div className="text-center lg:text-left">
-                <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
-                  International Quality Standards for Global Markets
-                </span>
-                <h2 className="mt-1 font-serif text-[22px] font-bold text-[#0E4D1B] sm:text-[24px]">
-                  Quality &amp; Certifications
-                </h2>
+            <div className="flex flex-col overflow-hidden p-5 sm:p-6 lg:col-span-6">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-2 h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+                <div>
+                  <p className="mb-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
+                    International Quality Standards for Global Markets
+                  </p>
+                  <h2 className="font-sans text-[24px] font-extrabold leading-[1.14] tracking-tight text-[#0E4D1B] sm:text-[30px] lg:text-[32px]">
+                    Quality Assurance &amp;{" "}
+                    <span className="text-[#8F3D19]">Certifications</span>
+                  </h2>
+                </div>
               </div>
 
-              <div className="docs-cert-wrap relative mt-4 w-full overflow-hidden py-1">
+              <div className="docs-cert-wrap relative mt-5 w-full overflow-hidden py-1">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent"
@@ -1244,9 +1415,9 @@ export default function AseelDatesSelectClient() {
                       <div
                         key={key}
                         aria-hidden={!isFirstSet}
-                        className="flex h-[132px] w-[172px] shrink-0 flex-col items-center justify-between rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] px-3 py-3 text-center transition-colors hover:border-[#0E4D1B] hover:bg-white sm:h-[144px] sm:w-[196px]"
+                        className="flex h-[156px] w-[178px] shrink-0 flex-col items-center justify-between rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] px-3.5 py-3.5 text-center transition-colors hover:border-[#0E4D1B] hover:bg-white sm:h-[172px] sm:w-[208px]"
                       >
-                        <div className="flex h-[84px] w-full items-center justify-center sm:h-[94px]">
+                        <div className="flex h-[102px] w-full items-center justify-center sm:h-[114px]">
                           {!failedCerts[key] ? (
                             <img
                               src={src}
@@ -1259,7 +1430,7 @@ export default function AseelDatesSelectClient() {
                                   [key]: true,
                                 }))
                               }
-                              className="h-16 w-auto max-w-full object-contain sm:h-20"
+                              className="h-20 w-auto max-w-full object-contain sm:h-24"
                             />
                           ) : (
                             <span className="text-[11px] font-extrabold text-[#0E4D1B]">
@@ -1276,27 +1447,41 @@ export default function AseelDatesSelectClient() {
                 </div>
               </div>
 
-              <p className="mt-3 text-center text-[11px] font-medium text-[#5C665F] lg:text-left">
-                Hover on logos to pause · Verified against shipment batch &amp; buyer specs
-              </p>
+              <div className="mt-auto flex min-h-[48px] flex-col gap-3 border-t border-[#EFEAE0] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[11.5px] font-medium leading-snug text-[#5C665F]">
+                  Quality Assured, Certifications Aligned with Buyer
+                  Specifications.
+                </p>
+                <Link
+                  href="/quality-certification"
+                  className="group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-[#F4B41A]/40 bg-gradient-to-b from-[#1E7A2F] to-[#114E1D] px-4 py-2 text-xs font-bold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-md active:scale-[0.98]"
+                >
+                  <span>All Certifications</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A] transition-transform duration-200 group-hover/btn:translate-x-1" />
+                </Link>
+              </div>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* 6. Explore More Pakistani Dates */}
-      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-1 border-b-2 border-[#EAE4D7] pb-3 sm:flex-row sm:items-end sm:justify-between">
+      {/* 11. Explore More Pakistani Dates */}
+      <section className="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-2 border-b-2 border-[#EAE4D7] pb-3.5">
           <div className="flex items-center gap-2">
-            <Leaf className="h-5 w-5 text-[#0E4D1B]" />
-            <h2 className="font-serif text-[24px] font-bold text-[#0E4D1B] sm:text-[28px]">
-              Explore Our Premium{" "}
-              <span className="text-[#8F3D19]">Pakistani Dates</span>
-            </h2>
+            <Leaf className="h-5 w-5 shrink-0 text-[#0E4D1B]" />
+            <div className="flex items-center gap-2.5">
+              <span className="h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+              <h2 className="font-sans text-[24px] font-extrabold tracking-tight text-[#0E4D1B] sm:text-[28px] lg:whitespace-nowrap lg:text-[32px]">
+                Explore Our Premium{" "}
+                <span className="text-[#8F3D19]">Pakistani Dates</span>
+              </h2>
+            </div>
           </div>
           <p className="text-[12.5px] font-medium text-[#5C665F]">
-            Discover our range of carefully selected Pakistani dates for
-            international wholesale and export markets.
+            Discover our diverse selection of premium Pakistani dates, carefully
+            sourced and selected to meet the requirements of international export
+            markets.
           </p>
         </div>
 
@@ -1334,10 +1519,10 @@ export default function AseelDatesSelectClient() {
         </div>
       </section>
 
-      {/* 7. Site-Consistent Final CTA Banner */}
+      {/* 12. Request a Quote CTA Banner */}
       <section
         id="export-cta"
-        className="w-full overflow-x-clip bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
+        className="w-full overflow-x-clip bg-[#FBF9F5] pt-2 pb-5 font-sans sm:pt-3 sm:pb-7 lg:pt-4 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
@@ -1391,12 +1576,14 @@ export default function AseelDatesSelectClient() {
                     </div>
 
                     <h2 className="mt-1.5 font-serif text-[23px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
-                      Request a Quote for Aseel Dates – Select Grade
+                      Request a Quote for Aseel Dates –{" "}
+                      <span className="text-[#F4B41A]">Industrial Grade</span>
                     </h2>
 
                     <p className="mt-1.5 text-[11.5px] font-medium leading-[1.45] text-[#E5EFE7] sm:text-[12.5px]">
-                      Looking to source premium Aseel Dates from Pakistan?
-                      Connect with Indus Dates for competitive wholesale pricing,
+                      Looking to source cost-effective Pakistani Aseel Dates for
+                      industrial processing or bulk food manufacturing? Connect
+                      with Indus Dates for competitive wholesale pricing,
                       customized packaging and reliable export supply.
                     </p>
                   </div>
