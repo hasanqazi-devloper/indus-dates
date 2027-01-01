@@ -201,7 +201,7 @@ const HERO_HIGHLIGHTS = [
 
 const GALLERY_IMAGES = [
   {
-    src: "/dates/aseel-gaq/01.   Main Card Pitted Aseel Dates GAQ.jpeg",
+    src: "/dates/aseel-gaq/00.   Aseel Dates GAQ Main Product Page Image.jpeg",
     alt: "Aseel Dates GAQ Grade – Main View",
     label: "GAQ Grade",
   },
@@ -894,7 +894,7 @@ export default function AseelDatesGaqClient() {
                 />
                 <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/aseel-gaq/08   Un-Pitted Aseel Dates GAQ   3.jpeg"
+                    src="/dates/aseel-gaq/06.   Un-Pitted Aseel Dates GAQ 1.jpeg"
                     alt="Un-Pitted Aseel Dates"
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
