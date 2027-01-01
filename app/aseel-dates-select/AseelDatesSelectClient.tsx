@@ -175,10 +175,20 @@ const CERT_SLIDER_LOGOS = [
   { id: "iso9001", fileName: "ISO.png", label: "ISO 9001:2015" },
   { id: "haccp", fileName: "4.HACCP.png", label: "HACCP" },
   { id: "brcgs", fileName: "5.BRCGS.png", label: "BRCGS" },
+  { id: "usda-organic", fileName: "usda.jpeg", label: "USDA Organic" },
   { id: "fda", fileName: "6.FDA.png", label: "FDA" },
   { id: "ocs", fileName: "7.ORGANIC CONTENT STANDARD.png", label: "OCS" },
+  {
+    id: "phytosanitary",
+    fileName: "8.PHYTOSANITARY CERTIFICATE.png",
+    label: "PHYTOSANITARY",
+  },
+  { id: "nafsa", fileName: "9.NAFSA.png", label: "NAFSA" },
+  { id: "coo", fileName: "origin.png", label: "COO" },
   { id: "gmp", fileName: "10.GOOD MANUFACTURING PRACTICE.png", label: "GMP" },
   { id: "fssc22000", fileName: "11.FSSC 22000.png", label: "FSSC 22000" },
+  { id: "pcsir", fileName: "12.PCSIR.png", label: "PCSIR" },
+  { id: "nmip", fileName: "13.NMIP.png", label: "NMIP" },
   { id: "sgs", fileName: "14.SGS.png", label: "SGS" },
 ];
 
@@ -546,7 +556,7 @@ export default function AseelDatesSelectClient() {
         .docs-cert-track {
           display: flex;
           width: max-content;
-          animation: docsCertMarquee 32s linear infinite;
+          animation: docsCertMarquee 38s linear infinite;
           will-change: transform;
         }
 
@@ -794,10 +804,11 @@ export default function AseelDatesSelectClient() {
                       setActiveImgIndex(idx);
                       setTimerResetKey((k) => k + 1);
                     }}
-                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-20 lg:h-[88px] ${activeImgIndex === idx
-                      ? "border-[#D9A136] shadow-sm"
-                      : "border-[#EAE4D7] opacity-80 hover:opacity-100"
-                      }`}
+                    className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-20 lg:h-[88px] ${
+                      activeImgIndex === idx
+                        ? "border-[#D9A136] shadow-sm"
+                        : "border-[#EAE4D7] opacity-80 hover:opacity-100"
+                    }`}
                   >
                     <Image
                       src={img.src}
@@ -976,16 +987,18 @@ export default function AseelDatesSelectClient() {
                     type="button"
                     aria-expanded={sheetOpen}
                     onClick={() => setSheetOpen((prev) => !prev)}
-                    className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${!sheetOpen ? "spec-btn-bump" : ""
-                      }`}
+                    className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${
+                      !sheetOpen ? "spec-btn-bump" : ""
+                    }`}
                   >
                     <FileSpreadsheet className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/spec:scale-110" />
                     <span>
                       {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${sheetOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${
+                        sheetOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -1133,8 +1146,9 @@ export default function AseelDatesSelectClient() {
                         : "View Packaging Sheet"}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${packagingOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 transition-transform ${
+                        packagingOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -1502,7 +1516,7 @@ export default function AseelDatesSelectClient() {
       </section>
 
       {/* 11. Explore More Pakistani Dates */}
-      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-2 border-b-2 border-[#EAE4D7] pb-3.5">
           <div className="flex items-center gap-2">
             <Leaf className="h-5 w-5 shrink-0 text-[#0E4D1B]" />
@@ -1558,7 +1572,7 @@ export default function AseelDatesSelectClient() {
       {/* 12. Request a Quote CTA Banner */}
       <section
         id="export-cta"
-        className="w-full overflow-x-clip bg-[#FBF9F5] py-5 font-sans sm:py-8 lg:py-9"
+        className="w-full overflow-x-clip bg-[#FBF9F5] pt-2 pb-5 font-sans sm:pt-3 sm:pb-7 lg:pt-4 lg:pb-8"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="group/banner relative overflow-hidden rounded-2xl border border-[#1E4725] bg-[#072E11] text-white shadow-[0_12px_28px_rgba(7,46,17,0.18)] transition-shadow duration-300 hover:shadow-[0_18px_36px_rgba(7,46,17,0.25)] sm:rounded-3xl">
@@ -1662,13 +1676,15 @@ export default function AseelDatesSelectClient() {
                       return (
                         <div
                           key={item.label}
-                          className={`group/item flex min-w-0 items-center gap-2 text-left ${idx > 0 ? "pt-1.5 sm:pt-0" : ""
-                            } ${idx === 0
+                          className={`group/item flex min-w-0 items-center gap-2 text-left ${
+                            idx > 0 ? "pt-1.5 sm:pt-0" : ""
+                          } ${
+                            idx === 0
                               ? "sm:pr-2.5"
                               : idx === 3
                                 ? "sm:pl-2.5"
                                 : "sm:px-2.5"
-                            }`}
+                          }`}
                         >
                           <Icon
                             strokeWidth={2}
