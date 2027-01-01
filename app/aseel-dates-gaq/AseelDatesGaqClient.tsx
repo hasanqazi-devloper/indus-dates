@@ -211,7 +211,7 @@ const GALLERY_IMAGES = [
     label: "Pitted",
   },
   {
-    src: "/dates/aseel-gaq/03.   Pitted Aseel Dates GAQ   1.jpeg",
+    src: "/dates/aseel-gaq/08   Un-Pitted Aseel Dates GAQ   3.jpeg",
     alt: "Un-Pitted Aseel Dates GAQ – Natural Pit Intact",
     label: "Un-Pitted", 
   },
@@ -861,7 +861,7 @@ export default function AseelDatesGaqClient() {
                 />
                 <div className="relative h-28 w-full overflow-hidden rounded-xl border border-[#EAE4D7] bg-[#FAF6EE] sm:h-32">
                   <Image
-                    src="/dates/aseel-gaq/07.   Un-Pitted Aseel Dates GAQ 2.jpeg"
+                    src="/dates/aseel-gaq/03.   Pitted Aseel Dates GAQ   1.jpeg"
                     alt="Pitted Aseel Dates"
                     fill
                     sizes="(max-width: 640px) 100vw, 280px"
