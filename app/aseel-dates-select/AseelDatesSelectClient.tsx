@@ -201,7 +201,7 @@ const HERO_HIGHLIGHTS = [
 
 const GALLERY_IMAGES = [
   {
-    src: "/dates/aseel-select/3.   Aseel Dates Select.jpeg",
+    src: "/dates/aseel-select/00.   Aseel Dates Select Main Product Page Image-200kb.jpeg",
     alt: "Aseel Dates Select Grade – Main View",
     label: "Select Grade",
   },
