@@ -24,7 +24,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-const LEFT_DATES_IMAGE = "/mobile-hero.jpg";
+const LEFT_DATES_IMAGE = "/00.   Aseel Dates Select Main Product Page Image-200kb.jpeg";
 
 const leftBadges = [
   { icon: Award, line1: "Premium", line2: "Quality" },
@@ -210,7 +210,7 @@ export default function ExportQuotationSection() {
               </div>
             </div>
 
-            <div className="group/photo relative mt-auto h-48 w-full overflow-hidden bg-[#EFECE4] sm:h-52 lg:h-56">
+         <div className="group/photo relative mt-auto h-52 w-full overflow-hidden rounded-2xl border-t border-[#E5DEC9] bg-[#EFECE4] sm:h-56 lg:h-60">
               {!imageError ? (
                 <Image
                   src={LEFT_DATES_IMAGE}
@@ -227,14 +227,6 @@ export default function ExportQuotationSection() {
                   <Package className="h-10 w-10" strokeWidth={1.6} />
                 </div>
               )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover/left:translate-x-full"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#F3EFE6] to-transparent"
-              />
             </div>
           </div>
 
@@ -571,7 +563,7 @@ export default function ExportQuotationSection() {
                         className="h-4 w-4 shrink-0 text-[#111814]"
                       />
                       <span>
-                        Your information is 100% secure
+                        Your information is kept confidential & secure 
                         <br />
                         and will only be used for business communication.
                       </span>
