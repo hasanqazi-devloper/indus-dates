@@ -242,7 +242,7 @@ const QUICK_SPECS = [
   },
   {
     label: "Standard MOQ",
-    value: "1 × 40ft FCL (Standard) · 1 × 20ft FCL (On Request)",
+    value: "1 × 40ft FCL · 1 × 20ft FCL",
   },
 ];
 
