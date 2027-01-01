@@ -17,7 +17,6 @@ import {
   FileSpreadsheet,
   Globe,
   Handshake,
-  Infinity as InfinityIcon,
   Layers,
   Leaf,
   MessageCircle,
@@ -221,6 +220,7 @@ const KEY_FEATURES = [
   { icon: Layers, label: "Pitted & Un-Pitted\nOptions" },
   { icon: Ship, label: "Bulk Export\n(FCL Only)" },
 ];
+
 const QUICK_SPECS = [
   {
     label: "Origin & Region",
@@ -232,9 +232,10 @@ const QUICK_SPECS = [
   },
   {
     label: "Standard MOQ",
-    value: "1 × 40ft FCL ,  1 × 20ft FCL ",
+    value: "1 × 40ft FCL , 1 × 20ft FCL",
   },
 ];
+
 const BULK_PACKAGING = [
   "10 KG Export Carton",
   "12.5 KG Export Carton",
@@ -420,7 +421,7 @@ export default function AseelDatesSelectClient() {
 
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-[#FBF9F5] font-sans text-[#141C17]">
-    <style>{`
+      <style>{`
         @keyframes specBtnBumpWiggle {
           0%, 76%, 100% {
             transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
@@ -794,8 +795,8 @@ export default function AseelDatesSelectClient() {
                       setTimerResetKey((k) => k + 1);
                     }}
                     className={`relative h-16 cursor-pointer overflow-hidden rounded-xl border-2 bg-[#FAF6EE] transition-all sm:h-20 lg:h-[88px] ${activeImgIndex === idx
-                        ? "border-[#D9A136] shadow-sm"
-                        : "border-[#EAE4D7] opacity-80 hover:opacity-100"
+                      ? "border-[#D9A136] shadow-sm"
+                      : "border-[#EAE4D7] opacity-80 hover:opacity-100"
                       }`}
                   >
                     <Image
@@ -949,7 +950,9 @@ export default function AseelDatesSelectClient() {
                 <p className="text-[13.5px] leading-[1.6] text-[#2B352E]">
                   Explore the key commercial specifications of Aseel Dates –
                   Select Grade, including origin, size, moisture and export
-                  requirements. View the product specifications below and contact our team to request the complete product specification sheet and further details.
+                  requirements. View the product specifications below and contact
+                  our team to request the complete product specification sheet
+                  and further details.
                 </p>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
@@ -969,22 +972,22 @@ export default function AseelDatesSelectClient() {
                 </div>
 
                 <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-                <button
-  type="button"
-  aria-expanded={sheetOpen}
-  onClick={() => setSheetOpen((prev) => !prev)}
-  className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${
-    !sheetOpen ? "spec-btn-bump" : ""
-  }`}
->
-  <FileSpreadsheet className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/spec:scale-110" />
-  <span>{sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}</span>
-  <ChevronDown
-    className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${
-      sheetOpen ? "rotate-180" : ""
-    }`}
-  />
-</button>
+                  <button
+                    type="button"
+                    aria-expanded={sheetOpen}
+                    onClick={() => setSheetOpen((prev) => !prev)}
+                    className={`group/spec inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#F4B41A]/50 bg-gradient-to-b from-[#964917] to-[#6B320E] px-5 py-2.5 text-xs font-extrabold text-white shadow-[0_6px_16px_rgba(122,59,18,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.97] ${!sheetOpen ? "spec-btn-bump" : ""
+                      }`}
+                  >
+                    <FileSpreadsheet className="h-4 w-4 text-[#F4B41A] transition-transform duration-200 group-hover/spec:scale-110" />
+                    <span>
+                      {sheetOpen ? "Close Spec Sheet" : "View Spec Sheet"}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-[#F4B41A] transition-transform duration-300 ${sheetOpen ? "rotate-180" : ""
+                        }`}
+                    />
+                  </button>
 
                   <a
                     href={buildWaLink(
@@ -1196,11 +1199,16 @@ export default function AseelDatesSelectClient() {
           <ScrollReveal className="lg:col-span-4">
             <div className="h-full overflow-hidden rounded-2xl border border-[#EAE4D7] bg-white shadow-[0_6px_18px_rgba(16,42,23,0.05)]">
               <div className="border-b border-[#EAE4D7] bg-[#FAF6EE] px-5 py-4">
-                <SectionHeading
-                  eyebrow="KEY BENEFITS"
-                  title="Why Choose Our"
-                  accent="Aseel Dates?"
-                />
+                <p className="mb-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#7A3B12]">
+                  KEY BENEFITS
+                </p>
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-[13px] h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+                  <h2 className="font-sans text-[24px] font-extrabold leading-[1.15] tracking-tight text-[#0E4D1B] sm:text-[26px]">
+                    Why Choose Our{" "}
+                    <span className="text-[#8F3D19]">Aseel Dates?</span>
+                  </h2>
+                </div>
               </div>
               <ul className="space-y-2.5 p-5 text-[13px] font-semibold text-[#1A241E]">
                 {KEY_BENEFITS.map((benefit) => (
@@ -1307,29 +1315,29 @@ export default function AseelDatesSelectClient() {
             </div>
 
             {/* Bottom Strip: 3 Terms + 2 CTA Buttons */}
-            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/55 p-3.5 xl:flex-row xl:items-center xl:justify-between">
-              <div className="grid grid-cols-1 gap-3 divide-y divide-[#EAE4D7] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#EAE4D7] bg-[#FAF6EE]/55 p-3.5 xl:flex-row xl:items-center xl:justify-between xl:gap-5">
+              <div className="grid grid-cols-1 gap-3 divide-y divide-[#EAE4D7] sm:grid-cols-3 sm:divide-x sm:divide-y-0 xl:flex-1 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1.05fr)_minmax(0,0.75fr)]">
                 <div className="flex items-start gap-2.5 pt-0 sm:px-2 first:sm:pl-0">
                   <Container className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-extrabold text-[#141C17]">
                       Minimum Order Quantity (MOQ)
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
                       1 × 40-Foot Container (Standard MOQ)
                       <br />
-                      1 × 20-Foot Container (Available on Request).
+                      1 × 20-Foot Container (On Request)
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
                   <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-extrabold text-[#141C17]">
                       Shipping Timeline
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
                       Confirmed according to order and shipping arrangements.
                     </p>
                   </div>
@@ -1337,11 +1345,11 @@ export default function AseelDatesSelectClient() {
 
                 <div className="flex items-start gap-2.5 pt-2.5 sm:px-3 sm:pt-0">
                   <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-[#8F3D19]" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[12px] font-extrabold text-[#141C17]">
                       Payment Terms
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-[1.4] text-[#2B352E]">
+                    <p className="mt-0.5 text-[11px] leading-[1.45] text-[#2B352E]">
                       As mutually agreed.
                     </p>
                   </div>
@@ -1351,14 +1359,14 @@ export default function AseelDatesSelectClient() {
               <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center xl:shrink-0">
                 <Link
                   href="/contact-us#quote-form"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0E4D1B] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#093813]"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0E4D1B] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#093813]"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#F4B41A]" />
                 </Link>
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#0E4D1B]/30 bg-white px-4 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:border-[#0E4D1B] hover:bg-[#FAF6EE]"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#0E4D1B]/30 bg-white px-3.5 py-2.5 text-xs font-bold text-[#0E4D1B] transition hover:border-[#0E4D1B] hover:bg-[#FAF6EE]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#0E4D1B]" />
                   <span>Contact Export Team</span>
@@ -1495,14 +1503,21 @@ export default function AseelDatesSelectClient() {
 
       {/* 11. Explore More Pakistani Dates */}
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-2 border-b-2 border-[#EAE4D7] pb-3.5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2 border-b-2 border-[#EAE4D7] pb-3.5">
           <div className="flex items-center gap-2">
             <Leaf className="h-5 w-5 shrink-0 text-[#0E4D1B]" />
-            <SectionHeading title="Explore Our Premium" accent="Pakistani Dates" />
+            <div className="flex items-center gap-2.5">
+              <span className="h-[3px] w-7 shrink-0 rounded-full bg-[#D9A136]" />
+              <h2 className="font-sans text-[24px] font-extrabold tracking-tight text-[#0E4D1B] sm:text-[28px] lg:whitespace-nowrap lg:text-[32px]">
+                Explore Our Premium{" "}
+                <span className="text-[#8F3D19]">Pakistani Dates</span>
+              </h2>
+            </div>
           </div>
           <p className="text-[12.5px] font-medium text-[#5C665F]">
-            Discover our range of carefully selected Pakistani dates for
-            international wholesale and export markets.
+            Discover our diverse selection of premium Pakistani dates, carefully
+            sourced and selected to meet the requirements of international export
+            markets.
           </p>
         </div>
 
@@ -1597,7 +1612,8 @@ export default function AseelDatesSelectClient() {
                     </div>
 
                     <h2 className="mt-1.5 font-serif text-[23px] font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-[29px] xl:text-[32px]">
-                      Request a Quote for Aseel Dates – Select Grade
+                      Request a Quote for Aseel Dates –{" "}
+                      <span className="text-[#F4B41A]">Select Grade</span>
                     </h2>
 
                     <p className="mt-1.5 text-[11.5px] font-medium leading-[1.45] text-[#E5EFE7] sm:text-[12.5px]">
